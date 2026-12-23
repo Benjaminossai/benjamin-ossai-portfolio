@@ -16,13 +16,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1f3fe0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      (function () {
-        var t; try { t = localStorage.getItem('theme') } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        document.documentElement.dataset.theme = t
-      })()
-    </script>
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="root"></div>

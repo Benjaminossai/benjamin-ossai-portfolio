@@ -6,5 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 // for hosts that cannot serve real page paths.
 export default defineConfig(({ mode }) => ({
   base: mode === 'embed' ? './' : '/',
+  // Keep every font and image as a file: the security policy blocks data: fonts.
+  build: { assetsInlineLimit: 0 },
   plugins: [react(), tailwindcss()],
 }))
