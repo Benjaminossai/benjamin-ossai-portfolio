@@ -44,6 +44,8 @@ function cityMart(): Data[] {
       rows: CITYMART.store.map(([n, r]) => [n, naira(r), share(r), pct((100 * r) / CITYMART.store[0][1])]), total: ['Total', naira(CITYMART.total), '100%', ''] },
     { title: 'By day of the week', narrow: true, note: 'Revenue for the whole period, added up by weekday.', head: ['Day', 'Revenue', 'Share of revenue'],
       rows: CITYMART.weekday.map(([n, r]) => [n, naira(r), share(r)]), total: ['Total', naira(CITYMART.total), '100%'] },
+    { title: 'By payment method', note: 'After merging the six labels in the raw data into three methods.', head: ['Method', 'Revenue', 'Share of revenue'],
+      rows: CITYMART.payment.map(([n, r]) => [n, naira(r), share(r)]), total: ['Total', naira(CITYMART.total), '100%'] },
   ]
 }
 
@@ -54,7 +56,7 @@ function swift(): Data[] {
   return [
     { title: 'By zone', note: 'Late orders were delivered after the promised time. Failed orders were never delivered.', head: ['Zone', ...head], rows: ZONES.map(z => line(z, ORDERS.filter(o => o.zone === z))), total },
     { title: 'By service', note: 'Standard promises 24 hours, Same-Day 6 hours and Express 2 hours.', head: ['Service', ...head], rows: SERVICES.map(v => line(v, ORDERS.filter(o => o.service === v))), total },
-    { title: 'By month', note: 'Volume rose through the half-year. The on-time rate dipped in April and recovered.', head: ['Month', ...head], rows: MONTHS.map((m, i) => line(m, ORDERS.filter(o => o.month === i + 1))), total },
+    { title: 'By month', note: 'Orders dipped to 74 in March, then rose every month to 96 in June. The on-time rate was lowest in April.', head: ['Month', ...head], rows: MONTHS.map((m, i) => line(m, ORDERS.filter(o => o.month === i + 1))), total },
   ]
 }
 

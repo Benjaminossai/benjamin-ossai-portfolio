@@ -61,13 +61,14 @@ export const PROJECTS: Project[] = [
     facts: [['Revenue', '₦5.11M'], ['Gross profit', '₦1.29M'], ['Profit margin', '25.2%'], ['Sales lines', '990']],
     overview: [
       'CityMart is a fictional supermarket chain with five branches in Lagos. I joined its sales, product and store tables in Google Sheets, answered a set of business questions, and put the results on one dashboard the owner can filter.',
-      'The analysis covers 990 sales lines worth ₦5.11M. It looks at the business from five sides: store, product category, single product, month and day of the week. For each one it asks how much was sold and, where it changes the answer, how much of that was kept as profit.',
+      'The analysis covers 990 sales lines worth ₦5.11M. It looks at the business from six sides: store, product category, single product, month, day of the week and payment method. For each one it asks how much was sold and, where it changes the answer, how much of that was kept as profit.',
     ],
     problem: ['The owner wants to know what is selling, where, when and how customers pay, so the company can decide where to focus next year. The raw sales table holds only IDs, quantities and discounts, so it cannot answer those questions by itself.', 'There is also a risk of reading it wrongly. A category can sell a lot and still earn very little, and a month that is only half finished can look like a collapse in sales. The analysis has to separate revenue from profit and compare like with like.'],
     objectives: [
       'Measure total revenue, profit and overall margin.',
       'Compare the five stores and six product categories.',
       'Find the top products, the strongest full month and the busiest days.',
+      'See how customers pay.',
       'Turn the results into recommendations linked to a number.',
     ],
     dataset: ['The workbook has three source tables: Sales, Products and Stores. Each sales row is one product line on a receipt. The company and its sales are simulated.'],
@@ -119,6 +120,7 @@ export const PROJECTS: Project[] = [
       ['What are the best-selling products?', 'Household 6 (₦537,460), Household 3 (₦376,915), Household 7 (₦343,200), Household 1 (₦274,025) and Dairy 1 (₦262,080).'],
       ['Which full month was strongest?', 'November, at ₦1.02M. That is about ₦296,000, or 41%, more than September, the lowest full month.'],
       ['Are weekends better than weekdays?', 'Yes. Across the whole period, Saturday and Sunday average ₦1.13M each, against ₦0.57M for each weekday.'],
+      ['How do customers pay?', 'Mostly by cash and card, almost equally. Cash brings in ₦2.24M (44% of revenue), POS card ₦2.22M (43%) and bank transfer ₦0.65M (13%).'],
       ['Do members spend more per visit than walk-in customers?', 'This data cannot answer that safely. Some receipt IDs appear under both customer types, so a receipt cannot be tied to one kind of customer.'],
     ],
     checks: [
@@ -128,7 +130,7 @@ export const PROJECTS: Project[] = [
       'Margins are worked out from summed profit and summed revenue, never by averaging percentages.',
       'Counting receipts by customer type gives 462, but there are only 362 receipt IDs. That is how the receipt problem was found, and why the comparison was dropped.',
     ],
-    limits: ['Some receipt IDs appear under more than one store and customer type, so basket value per customer type is not reliable. I have left that comparison out of the findings.', 'The data is synthetic, so the results show the method and not a real company.'],
+    limits: ['Some receipt IDs appear under more than one store and customer type, so basket value per customer type is not reliable. I have left that comparison out of the findings.', 'The original dashboard also shows 362 receipts and an average basket of ₦14,124. Both are counted from the same receipt IDs, so treat them as rough figures. Revenue, profit and margin do not depend on receipt IDs.', 'The data is synthetic, so the results show the method and not a real company.'],
     learned: [
       'A category margin should be total profit divided by total revenue. Averaging the margin of each line gives a different answer: 18.3% instead of 17.9% for Dairy & Frozen.',
       'A partial month looks like a sales drop unless it is labelled or left out.',
@@ -246,4 +248,5 @@ export const CITYMART = {
   product: [['Household 6', 537460], ['Household 3', 376915], ['Household 7', 343200], ['Household 1', 274025], ['Dairy 1', 262080]],
   month: [['Jul', 784193], ['Aug', 1009385], ['Sep', 720950], ['Oct', 883468], ['Nov', 1017442.5]],
   weekday: [['Mon', 518070], ['Tue', 467898], ['Wed', 775383], ['Thu', 345048], ['Fri', 745600], ['Sat', 1018730], ['Sun', 1242063]],
-} as { total: number; profit: number } & Record<'store' | 'category' | 'product' | 'month' | 'weekday', [string, number, number?][]>
+  payment: [['Cash', 2239112.5], ['POS card', 2218877.5], ['Bank transfer', 654800]],
+} as { total: number; profit: number } & Record<'store' | 'category' | 'product' | 'month' | 'weekday' | 'payment', [string, number, number?][]>
