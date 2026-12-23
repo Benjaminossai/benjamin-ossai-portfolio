@@ -31,10 +31,23 @@ function useOverBand(path: string) {
   return over
 }
 
+/** The section of the home page now being read, for the navigation. */
+function useSection(path: string) {
+  const [id, set] = useState('')
+  useEffect(() => {
+    if (path !== '/') return set('')
+    const check = () => set([...document.querySelectorAll<HTMLElement>('#main section[id]')].filter(s => s.getBoundingClientRect().top <= innerHeight * .4).pop()?.id ?? '')
+    check()
+    addEventListener('scroll', check, { passive: true })
+    return () => removeEventListener('scroll', check)
+  }, [path])
+  return id
+}
+
 export default function Layout({ children, path }: { children: ReactNode; path: string }) {
   const [theme, toggle] = useTheme()
   const [open, setOpen] = useState(false), [find, setFind] = useState(false)
-  const over = useOverBand(path) && !open
+  const over = useOverBand(path) && !open, section = useSection(path)
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
@@ -48,12 +61,12 @@ export default function Layout({ children, path }: { children: ReactNode; path: 
   return (
     <div id="home" className="flex min-h-dvh flex-col">
       <a href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only z-50 rounded-full bg-ink px-5 py-3 text-on-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-3">Skip to content</a>
-      <header className={`sticky top-0 z-40 transition-colors duration-300 ${over ? 'text-white' : 'border-b border-line bg-bg'}`}>
+      <header className={`sticky top-0 z-40 transition-[background-color,box-shadow,color] duration-300 ${over ? 'text-white' : `shadow-[0_1px_0_var(--line)] ${open ? 'bg-bg' : 'bg-bg/95 backdrop-blur-lg'}`}`}>
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <Link to="/" onClick={() => setOpen(false)} className="py-2 text-[1.12rem] font-bold tracking-tight">Benjamin Ossai</Link>
           <div className="flex items-center gap-1">
             <nav aria-label="Main" className="mr-2 hidden gap-0.5 lg:flex">
-              {NAV.map(([t, to]) => <Link key={t} to={to} className={`rounded-full px-3.5 py-2.5 text-[.98rem] font-medium transition-colors ${over ? 'text-white/85 hover:text-white' : 'text-soft hover:text-ink'}`}>{t}</Link>)}
+              {NAV.map(([t, to]) => <Link key={t} to={to} aria-current={to === `/#${section}` ? 'true' : undefined} className={`navlink px-3.5 py-2.5 text-[.98rem] font-medium transition-colors ${over ? 'text-white/85 hover:text-white' : 'text-soft hover:text-ink aria-[current]:text-ink'}`}>{t}</Link>)}
             </nav>
             <button type="button" onClick={() => setFind(true)} aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K" className={`flex h-11 items-center gap-2 rounded-full px-3 transition-colors lg:mr-1 lg:border lg:px-4 ${over ? 'border-white/35 hover:bg-white/15' : 'border-line hover:border-ink'}`}>
               <Search size={18} aria-hidden /><span className="hidden text-[.95rem] lg:block">Search</span><kbd className="hidden font-sans text-[.85rem] opacity-65 lg:block">Ctrl K</kbd>
@@ -64,7 +77,7 @@ export default function Layout({ children, path }: { children: ReactNode; path: 
         </div>
         {open && (
           <nav id="mobile-nav" aria-label="Mobile" className="wrap swap absolute inset-x-0 top-full border-b border-line bg-bg pb-6 pt-2 text-ink shadow-xl lg:hidden">
-            {NAV.map(([t, to]) => <Link key={t} to={to} onClick={() => setOpen(false)} className="block border-b border-line py-4 text-[1.6rem] font-semibold tracking-tight last:border-0">{t}</Link>)}
+            {NAV.map(([t, to]) => <Link key={t} to={to} onClick={() => setOpen(false)} className="block border-b border-line py-4 text-[1.6rem] font-semibold tracking-tight transition-colors last:border-0 active:text-data">{t}</Link>)}
           </nav>
         )}
       </header>

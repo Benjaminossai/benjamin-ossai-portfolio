@@ -14,11 +14,39 @@ export const NAV = [
 ] as const
 
 export const SKILLS = [
-  { name: 'Spreadsheet analysis', items: ['Microsoft Excel', 'Google Sheets', 'Pivot tables', 'XLOOKUP and INDEX/MATCH', 'QUERY, FILTER and UNIQUE'], proof: 'Joined sales, product and store tables for 990 sales lines', to: '/projects/citymart' },
-  { name: 'Data cleaning', items: ['Standardising labels', 'Spotting date errors', 'Handling partial periods', 'Documenting changes'], proof: 'Merged six payment labels into three methods', to: '/projects/citymart' },
-  { name: 'Data visualization', items: ['Bar and line charts', 'KPI scorecards', 'One-page layout'], proof: 'Four scorecards and four charts on one page', to: '/projects/swift-dispatch' },
-  { name: 'Business analytics', items: ['Sales and margin analysis', 'Trend comparison', 'Business performance analysis'], proof: 'Found the lowest-margin category in a supermarket chain', to: '/projects/citymart' },
-  { name: 'Reporting and dashboards', items: ['KPI reporting', 'Slicers and drop-down filters', 'Written recommendations'], proof: 'Built a weekly view for an operations manager', to: '/projects/swift-dispatch' },
+  { name: 'Spreadsheet analysis', items: ['Microsoft Excel', 'Google Sheets', 'pivot tables', 'XLOOKUP and INDEX/MATCH', 'QUERY, FILTER and UNIQUE'], proof: 'Joined sales, product and store tables for 990 sales lines', to: '/projects/citymart' },
+  { name: 'Data cleaning', items: ['Standardising labels', 'spotting date errors', 'handling partial periods', 'documenting changes'], proof: 'Merged six payment labels into three methods', to: '/projects/citymart' },
+  { name: 'Data visualization', items: ['Bar and line charts', 'KPI scorecards', 'one‑page layout'], proof: 'Four scorecards and four charts on one page', to: '/projects/swift-dispatch' },
+  { name: 'Business analytics', items: ['Sales and margin analysis', 'trend comparison', 'business performance analysis'], proof: 'Found the lowest-margin category in a supermarket chain', to: '/projects/citymart' },
+  { name: 'Reporting and dashboards', items: ['KPI reporting', 'slicers and drop-down filters', 'written recommendations'], proof: 'Built a weekly view for an operations manager', to: '/projects/swift-dispatch' },
 ]
 export const CERTIFICATE = 'https://coursera.org/verify/TDIULVHK6717'
-export const LEARNING = ['SQL', 'Power BI', 'Python']
+
+/**
+ * Skills tracker ("My learning journey").
+ * To update a skill, change its percent (0 to 100). The bar, the figure and the
+ * level all follow.
+ */
+export const LEVELS = [
+  { name: 'Beginner', from: 0 },
+  { name: 'Intermediate', from: 40 },
+  { name: 'Advanced', from: 85 },
+]
+export const levelOf = (percent: number) => LEVELS.filter(l => percent >= l.from).pop()!.name
+
+export type SkillIcon = 'sheet' | 'table' | 'database' | 'chart' | 'code'
+export interface TrackedSkill { name: string; percent: number; icon: SkillIcon }
+
+export const TRACKER: { title: string; intro: string; groups: { name: string; skills: TrackedSkill[] }[] } = {
+  title: 'My learning journey',
+  intro: 'I’m continuously developing my analytical skills and expanding my technical toolkit. SQL, Power BI and Python are still in progress, so they are not used in the projects above.',
+  groups: [
+    { name: 'Spreadsheet and data analysis', skills: [
+      { name: 'Microsoft Excel', percent: 80, icon: 'sheet' },
+      { name: 'Google Sheets', percent: 90, icon: 'table' },
+    ] },
+    { name: 'Data querying', skills: [{ name: 'SQL', percent: 25, icon: 'database' }] },
+    { name: 'Data visualization', skills: [{ name: 'Power BI', percent: 15, icon: 'chart' }] },
+    { name: 'Programming and analytics', skills: [{ name: 'Python', percent: 10, icon: 'code' }] },
+  ],
+}

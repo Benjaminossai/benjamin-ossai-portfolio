@@ -7,11 +7,13 @@
   color-scheme: light;
   --bg: #ffffff; --panel: #eff0f4; --raise: #ffffff; --ink: #0d0f18; --soft: #555a69; --line: #d9dbe3;
   --data: #1f3fe0; --data-mid: #b4bccd; --alert: #e2401b; --on-ink: #ffffff; --brand: #1f3fe0;
+  --float: 0 44px 90px -56px rgb(10 15 50 / .5); --near: 0 22px 40px -28px rgb(10 15 50 / .42);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b0c12; --panel: #13151e; --raise: #1a1d28; --ink: #f2f3f7; --soft: #a3a8b8; --line: #2b2f3d;
   --data: #8b9dff; --data-mid: #4a5066; --alert: #ff7a57; --on-ink: #0b0c12; --brand: #1b37c6;
+  --float: 0 44px 90px -56px rgb(0 0 0 / .9); --near: 0 22px 40px -26px rgb(0 0 0 / .85);
 }
 @theme inline {
   --color-bg: var(--bg); --color-panel: var(--panel); --color-raise: var(--raise); --color-ink: var(--ink);
@@ -31,12 +33,36 @@
 }
 @utility wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 44px); }
 @utility h-section { font-size: clamp(2.3rem, 5.4vw, 4.4rem); }
+@utility lead { max-width: 56ch; font-size: clamp(1.1rem, 1.5vw, 1.24rem); line-height: 1.62; color: var(--soft); }
+/* The dot is a delivery order in the opening picture. It is the site's only ornament. */
+@utility dots { background-image: radial-gradient(currentColor 2.2px, transparent 2.6px); background-size: 26px 26px; }
+@utility dot-rule { height: 6px; color: var(--data-mid); background-image: radial-gradient(circle, currentColor 1.9px, transparent 2.4px); background-size: 26px 6px; background-position: -10px 0; mask-image: linear-gradient(90deg, #000 25%, transparent 92%); }
 @utility card { border: 1px solid var(--line); border-radius: 26px; background: var(--raise); }
 @utility textlink { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 32%, transparent); text-underline-offset: 5px; text-decoration-thickness: 1.5px; transition: text-decoration-color .2s; &:hover { text-decoration-color: currentColor; } }
 
 /* Sections rise in as they enter the screen. Without JavaScript nothing is hidden. */
-.reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
+/* Linked cards answer the pointer. Hover never waits for the entrance delay. */
+.reveal.lift { transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), translate .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.navlink { position: relative; }
+.navlink::after { content: ""; position: absolute; inset: auto 14px 5px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.navlink[aria-current]::after { transform: scaleX(1); }
+/* Icons move the way the action goes: down for a download, out for a new tab. */
+.lucide-download, .lucide-arrow-up-right { transition: translate .25s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) {
+  .lift:hover { translate: 0 -3px; border-color: color-mix(in srgb, var(--ink) 45%, var(--line)); box-shadow: var(--near); }
+  .navlink:hover::after { transform: scaleX(1); }
+  :is(a, button):hover > .lucide-download { translate: 0 2px; }
+  :is(a, button):hover > .lucide-arrow-up-right { translate: 2px -2px; }
+}
+/* One skill: stacked on phones, a single chart row on wide screens. */
+.skill-row { display: grid; align-items: center; grid-template: "icon name value" auto "icon level value" auto "bar bar bar" auto / 44px 1fr auto; column-gap: 14px; row-gap: 3px; }
+.skill-row > [role="meter"] { margin-top: 11px; }
+@media (min-width: 640px) {
+  .skill-row { grid-template: "icon name bar level value" auto / 44px 8.6rem 1fr 6.4rem 3.4rem; column-gap: 18px; }
+  .skill-row > [role="meter"] { margin-top: 0; }
+}
 /* A soft light follows the pointer across cards. */
 .glow { position: relative; isolation: isolate; }
 .glow::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .35s; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--data) 15%, transparent), transparent 65%); }

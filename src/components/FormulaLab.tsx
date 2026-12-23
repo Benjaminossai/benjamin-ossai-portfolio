@@ -21,7 +21,7 @@ export default function FormulaLab() {
   const [i, setI] = useState(0)
   const f = FORMULAS[i]
   return (
-    <div className="overflow-hidden rounded-[28px] bg-night text-white ring-1 ring-white/10">
+    <div className="overflow-hidden rounded-[26px] bg-night text-white ring-1 ring-white/10">
       <div role="group" aria-label="Formula steps" className="flex overflow-x-auto border-b border-white/15">
         {FORMULAS.map((x, n) => (
           <button key={x.name} type="button" aria-pressed={n === i} onClick={() => setI(n)} className={`relative shrink-0 flex-1 px-5 py-4 text-left transition-colors -outline-offset-4 sm:px-7 sm:py-5 ${n === i ? 'text-white' : 'text-white/70 hover:text-white'}`}>

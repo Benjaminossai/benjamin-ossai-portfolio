@@ -25,6 +25,7 @@ Import the repository in Vercel or Netlify. The settings are already in `vercel.
 | To change | Open |
 | --- | --- |
 | Contact links, skills | `src/data/site.ts` |
+| Skill percentages and levels | `TRACKER` and `LEVELS` in `src/data/site.ts` |
 | Case study text and CityMart totals | `src/data/projects.ts` |
 | About, education | `src/pages/Home.tsx` |
 | CV | replace `public/Benjamin_Ossai_Data_Analyst_CV.pdf` |

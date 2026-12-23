@@ -40,7 +40,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
     <article className="page-in">
       <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-1"><div ref={meter} className="h-full origin-left scale-x-0 bg-coral" /></div>
       <header data-band className="relative -mt-16 overflow-hidden bg-brand pt-16 text-white">
-        <div aria-hidden className="absolute inset-0 opacity-[.16] [background-image:radial-gradient(#fff_2.2px,transparent_2.6px)] [background-size:26px_26px] [mask-image:linear-gradient(100deg,transparent_40%,#000)]" />
+        <div aria-hidden className="absolute inset-0 opacity-[.16] dots [mask-image:linear-gradient(100deg,transparent_40%,#000)]" />
         <div className="wrap relative pb-14 pt-8">
           <Link to="/#projects" className="inline-flex min-h-11 items-center gap-2 text-white/85 transition-colors hover:text-white"><ArrowLeft size={18} aria-hidden />All projects</Link>
           <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] leading-[.96]">{p.finding}</h1>
@@ -54,8 +54,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
 
       <div className="wrap grid gap-x-14 pb-24 pt-16 lg:grid-cols-[12.5rem_minmax(0,1fr)]">
         <nav aria-label="Case study sections" className="hidden lg:block">
-          <ul className="sticky top-24 space-y-0.5 text-[.97rem]">
-            {TOC.map(([id, t]) => <li key={id}><button type="button" onClick={() => jump(id)} aria-current={active === id || undefined} className={`w-full py-1.5 text-left transition-colors hover:text-ink ${active === id ? 'font-semibold text-ink' : 'text-soft'}`}>{t}</button></li>)}
+          <ul className="sticky top-24 border-l border-line text-[.97rem]">
+            {TOC.map(([id, t]) => <li key={id}><button type="button" onClick={() => jump(id)} aria-current={active === id || undefined} className={`-ml-px w-full border-l-2 py-1.5 pl-4 text-left transition-colors duration-300 hover:text-ink ${active === id ? 'border-data font-semibold text-ink' : 'border-transparent text-soft'}`}>{t}</button></li>)}
           </ul>
         </nav>
 

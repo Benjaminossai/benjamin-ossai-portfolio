@@ -36,7 +36,7 @@ export default function MarginLab() {
       <p className="mt-2 px-2 text-[.92rem] text-soft">Bar length is revenue. The filled part is profit.</p>
       <div className="mt-5 border-t border-line pt-5">
         <div className="flex items-center justify-between gap-3">
-          <label htmlFor="margin" className="font-semibold">What if {pick} earned a {target}% margin?</label>
+          <label htmlFor="margin" className="font-semibold">What if {pick} earned {/^(8|11|18)$/.test(String(target)) ? 'an' : 'a'} {target}% margin?</label>
           <button type="button" onClick={() => setTarget(Math.round(now))} aria-label="Back to the actual margin" className="grid size-10 shrink-0 place-items-center rounded-full transition-colors hover:bg-panel"><RotateCcw size={18} aria-hidden /></button>
         </div>
         <input id="margin" type="range" min={0} max={50} value={target} onChange={e => setTarget(+e.target.value)} className="slider" style={{ '--p': `${target * 2}%` } as CSSProperties} />
