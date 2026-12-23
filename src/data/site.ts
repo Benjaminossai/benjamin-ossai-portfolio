@@ -1,7 +1,7 @@
 /** Edit this file to change contact details, skills and education. */
 export const SITE = {
   name: 'Benjamin Ossai',
-  title: 'Aspiring Data Analyst',
+  title: 'Entry-Level Data Analyst',
   tagline: 'Turning data into meaningful insights and better business decisions.',
   email: 'ossaibenjaminossai@yahoo.com',
   linkedin: 'https://www.linkedin.com/in/benjaminossai',

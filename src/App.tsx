@@ -23,7 +23,7 @@ export default function App() {
   const project = PROJECTS.find(p => path === `/projects/${p.slug}`)
   useScrollOnNavigate(path)
   useEffect(() => {
-    document.title = project ? `${project.short} case study | Benjamin Ossai` : path === '/' ? 'Benjamin Ossai | Aspiring Data Analyst' : 'Page not found | Benjamin Ossai'
+    document.title = project ? `${project.short} case study | Benjamin Ossai` : path === '/' ? 'Benjamin Ossai | Entry-Level Data Analyst' : 'Page not found | Benjamin Ossai'
   }, [path, project])
 
   return (
