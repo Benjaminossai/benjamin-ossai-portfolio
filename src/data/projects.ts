@@ -1,13 +1,18 @@
 export interface Project {
   slug: string; title: string; short: string; category: string; finding: string; summary: string
-  tools: string[]; period: string; sheet: string
+  tools: string[]; period: string; periodNote?: string; sheet: string
+  /** Executive summary at the top of the case study */
+  brief: { problem: string; discovery: string; value: string }
+  /** What a visitor finds behind each link. canCopy: the filters are cells, so using them needs an own copy. */
+  evidence: { dashboard: string; workbook: string; shots: string; canCopy?: boolean }
   cover: string; coverSize: [number, number]; coverAlt: string
   shots: { src: string; alt: string; size: [number, number]; caption: string }[]
   facts: [string, string][]
   overview: string[]; problem: string[]; objectives: string[]; dataset: string[]
   columns: [string, string][]
   preparation: string[]; method: { step: string; detail: string }[]
-  techniques: [string, string][]
+  /** Name, what it did, and optionally the formula as used in the workbook */
+  techniques: [string, string, string?][]
   /** Name, how it is calculated, result, plain meaning */
   measures: [string, string, string, string][]
   findings: { figure: string; title: string; detail: string; matters: string }[]
@@ -19,6 +24,8 @@ export interface Project {
 
 /** Direct Excel download of a shared Google Sheet. Always gives the current version. */
 export const workbook = (p: Project) => p.sheet.replace(/\/edit.*/, '/export?format=xlsx')
+/** Google's own "Make a copy" page for the sheet. */
+export const ownCopy = (p: Project) => p.sheet.replace(/\/edit.*/, '/copy')
 
 const img = (f: string) => `${import.meta.env.BASE_URL}images/${f}`
 
@@ -32,7 +39,19 @@ export const PROJECTS: Project[] = [
     summary: 'A sales analysis and executive dashboard for a Lagos supermarket chain, showing what sells, where, when and at what margin.',
     tools: ['Google Sheets', 'XLOOKUP', 'QUERY', 'Pivot tables'],
     period: '1 July to 14 December 2026',
-    sheet: 'https://docs.google.com/spreadsheets/d/1gpYvr3p8tf3V3kNUXh0GWwVhXdF9zFVRkqYYAFnEsIQ/edit?usp=sharing',
+    periodNote: 'Totals include three rows dated February and March (₦12,270, 0.2% of revenue).',
+    sheet: 'https://docs.google.com/spreadsheets/d/1gpYvr3p8tf3V3kNUXh0GWwVhXdF9zFVRkqYYAFnEsIQ/edit?usp=sharing&gid=1001#gid=1001', // gid: the dashboard tab
+    brief: {
+      problem: 'The owner could not see which stores, products and days make money. The raw sales table held only IDs, quantities and discounts.',
+      discovery: 'Weekends bring in 44% of revenue. Fresh Produce sells as much as Personal Care, but keeps 8.6% as profit against 39.1%.',
+      value: 'The owner knows which two days to staff and stock first, and which category to reprice. At the same sales, an 18% Fresh Produce margin would add about ₦57,000 of gross profit, or 4%.',
+    },
+    evidence: {
+      dashboard: 'The executive dashboard: KPI cards, store, category and product charts, and written insights. Other tabs hold the 990 sales lines, the calculations and the product and store tables.',
+      workbook: 'The same workbook as an .xlsx file, with the sales data, formulas and summary tables. Google-only features, such as QUERY, may not update in Excel.',
+      shots: 'Two pictures of the original dashboard, for a quick look without leaving this page.',
+      canCopy: true,
+    },
     cover: img('citymart-overview.webp'), coverSize: [956, 524],
     coverAlt: 'CityMart executive dashboard with five filters, KPI cards, revenue by store and revenue by month',
     shots: [
@@ -56,7 +75,8 @@ export const PROJECTS: Project[] = [
     preparation: [
       'Looked up product and store details for every sales line, then calculated revenue after discount, cost, profit and margin.',
       'Merged inconsistent payment labels: “Card” and “POS” became “POS Card”, and “Transfer” became “Bank Transfer”.',
-      'Noted three early rows whose dates read as February and March, outside the July to December period. They stay in the totals but not in the monthly comparison.',
+      'Found three rows dated 9 February, 12 February and 7 March, outside the July to December period. The day and month may have been swapped, but the sheet cannot prove it, so I left the dates as recorded.',
+      'Measured their effect: ₦12,270 of revenue, or 0.2%. They stay in the totals but not in the monthly comparison, and the overall margin is 25.2% with or without them.',
       'Compared full months only (July to November), because December stops on the 14th.',
     ],
     method: [
@@ -67,10 +87,10 @@ export const PROJECTS: Project[] = [
       { step: 'Explain', detail: 'Write the answer in words beside its chart, with the number that supports it.' },
     ],
     techniques: [
-      ['XLOOKUP', 'Match product and store IDs to their details'],
-      ['QUERY', 'Group and rank revenue for each chart'],
-      ['ARRAYFORMULA with IF', 'Clean labels and apply the five filters to 990 rows'],
-      ['INDEX and MATCH', 'Pull out the best and worst months'],
+      ['XLOOKUP', 'Match product and store IDs to their details', '=XLOOKUP(E2,Products!A:A,Products!B:B)'],
+      ['INDEX and MATCH', 'Pull out the best and worst months', '=INDEX(P19:P23,MATCH(MAX(Q19:Q23),Q19:Q23,0))'],
+      ['QUERY', 'Group and rank revenue for each chart', `=IFERROR(QUERY(A2:M991,"SELECT B, SUM(J) WHERE M = 1 GROUP BY B ORDER BY SUM(J) DESC LABEL B '', SUM(J) ''",0),{"No Data",0})`],
+      ['ARRAYFORMULA with IF', 'Clean labels and apply the five filters to 990 rows', '=ARRAYFORMULA(IF((Sales!H2:H991="Card")+(Sales!H2:H991="POS"),"POS Card",IF(Sales!H2:H991="Transfer","Bank Transfer",Sales!H2:H991)))'],
       ['FILTER, UNIQUE, COUNTA', 'Count distinct records under the current filter'],
       ['Pivot tables', 'Summarise totals by store, category, product and month'],
     ],
@@ -124,7 +144,17 @@ export const PROJECTS: Project[] = [
     summary: 'A one-page weekly dashboard for a delivery company, tracking volume, revenue, on-time rate and failed deliveries across six Lagos zones.',
     tools: ['Google Sheets', 'Pivot tables', 'Slicers', 'KPI scorecards'],
     period: 'January to June 2026',
-    sheet: 'https://docs.google.com/spreadsheets/d/17TDuPqpeNNb1ZpRZUYnKGef_TOFcigQP7m-vSNxQyr8/edit?usp=sharing',
+    sheet: 'https://docs.google.com/spreadsheets/d/17TDuPqpeNNb1ZpRZUYnKGef_TOFcigQP7m-vSNxQyr8/edit?usp=sharing&gid=1002#gid=1002', // gid: the dashboard tab
+    brief: {
+      problem: 'The operations manager had no single page showing how often deliveries arrive on time, or where they go wrong.',
+      discovery: 'Ikorodu handles 15% of orders but has 10 of the 17 failed deliveries. Only 22.1% of its deliveries arrive on time, against 60.9% overall.',
+      value: 'The manager knows where to act first. If Ikorodu matched the average of the other zones, about 31 more orders would arrive on time and the overall rate would rise to 67.1%.',
+    },
+    evidence: {
+      dashboard: 'The weekly dashboard: four KPI cards, four charts, written insights and slicers for zone, service and quarter. Other tabs hold the 508 orders and the pivot tables.',
+      workbook: 'The same workbook as an .xlsx file, with the order data, pivot tables and charts. Google-only features, such as slicers, may not update in Excel.',
+      shots: 'Two pictures of the original dashboard, for a quick look without leaving this page.',
+    },
     cover: img('swift-overview.webp'), coverSize: [1115, 547],
     coverAlt: 'Swift Dispatch dashboard with three slicers, four KPI cards, a monthly trend and on-time rate by zone',
     shots: [
@@ -210,10 +240,10 @@ export const CITYMART_PROFIT: Record<string, number> = { Household: 559058, 'Dai
 
 /** Totals from the CityMart workbook (Calc_Data and Pivot Table 1 tabs). */
 export const CITYMART = {
-  total: 5112790,
+  total: 5112790, profit: 1287790,
   store: [['Ikeja', 1635060], ['Lekki', 1289515], ['Yaba', 879610], ['Surulere', 675672.5], ['Ajah', 632932.5]],
   category: [['Household', 1976437.5, 28.29], ['Dairy & Frozen', 1037785, 17.91], ['Fresh Produce', 603115, 8.57], ['Personal Care', 601010, 39.1], ['Beverages', 538502.5, 26.35], ['Snacks', 355940, 32.11]],
   product: [['Household 6', 537460], ['Household 3', 376915], ['Household 7', 343200], ['Household 1', 274025], ['Dairy 1', 262080]],
   month: [['Jul', 784193], ['Aug', 1009385], ['Sep', 720950], ['Oct', 883468], ['Nov', 1017442.5]],
   weekday: [['Mon', 518070], ['Tue', 467898], ['Wed', 775383], ['Thu', 345048], ['Fri', 745600], ['Sat', 1018730], ['Sun', 1242063]],
-} as { total: number } & Record<'store' | 'category' | 'product' | 'month' | 'weekday', [string, number, number?][]>
+} as { total: number; profit: number } & Record<'store' | 'category' | 'product' | 'month' | 'weekday', [string, number, number?][]>

@@ -9,8 +9,20 @@ function Table({ title, note, head, rows, total, narrow }: Data) {
   return (
     <div className="mt-10 first:mt-0">
       <h3 className="text-xl">{title}</h3>
-      <p className="mb-3 mt-1.5 max-w-[66ch] text-[1.04rem] text-soft">{note}{!narrow && <span className="sm:hidden"> Swipe the table sideways to see every column.</span>}</p>
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={title}>
+      <p className="mb-3 mt-1.5 max-w-[66ch] text-[1.04rem] text-soft">{note}</p>
+      {!narrow && (
+        <ul className="border-t border-ink md:hidden">
+          {[...rows, total].map((r, n) => (
+            <li key={r[0]} className={`border-b border-line py-4 ${n === rows.length ? 'font-semibold' : ''}`}>
+              <p className="text-[1.08rem] font-semibold">{r[0]}</p>
+              <dl className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(6.4rem,1fr))] gap-x-3 gap-y-2.5">
+                {r.map((c, i) => i > 0 && c ? <div key={i}><dt className="text-[.86rem] font-normal text-soft">{head[i]}</dt><dd className="leading-snug">{c}</dd></div> : null)}
+              </dl>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className={`overflow-x-auto ${narrow ? '' : 'hidden md:block'}`} tabIndex={0} role="region" aria-label={title}>
         <table className="w-full border-collapse text-[.98rem]">
           <thead><tr className="border-b border-ink">{head.map((h, i) => <th key={h} scope="col" className={`${cell(i)} font-semibold`}>{h}</th>)}</tr></thead>
           <tbody>{rows.map(r => <tr key={r[0]} className="border-b border-line">{r.map((c, i) => i ? <td key={i} className={cell(i)}>{c}</td> : <th key={i} scope="row" className={cell(i)}>{c}</th>)}</tr>)}</tbody>
@@ -22,12 +34,12 @@ function Table({ title, note, head, rows, total, narrow }: Data) {
 }
 
 const share = (n: number) => pct((100 * n) / CITYMART.total)
-const profit = Object.values(CITYMART_PROFIT).reduce((a, b) => a + b, 0)
+const profit = CITYMART.profit
 
 function cityMart(): Data[] {
   return [
     { title: 'By product category', note: 'Compare the two share columns. A category with a larger share of profit than of revenue is doing better than average.', head: ['Category', 'Revenue', 'Share of revenue', 'Gross profit', 'Share of profit', 'Margin'],
-      rows: CITYMART.category.map(([n, r]) => [n, naira(r), share(r), naira(CITYMART_PROFIT[n]), pct((100 * CITYMART_PROFIT[n]) / profit), pct((100 * CITYMART_PROFIT[n]) / r)]), total: ['Total', naira(CITYMART.total), '100%', naira(1287790), '100%', pct((100 * profit) / CITYMART.total)] },
+      rows: CITYMART.category.map(([n, r]) => [n, naira(r), share(r), naira(CITYMART_PROFIT[n]), pct((100 * CITYMART_PROFIT[n]) / profit), pct((100 * CITYMART_PROFIT[n]) / r)]), total: ['Total', naira(CITYMART.total), '100%', naira(profit), '100%', pct((100 * profit) / CITYMART.total)] },
     { title: 'By store', note: 'The last column compares each branch with Ikeja, the largest.', head: ['Store', 'Revenue', 'Share of revenue', 'Against Ikeja'],
       rows: CITYMART.store.map(([n, r]) => [n, naira(r), share(r), pct((100 * r) / CITYMART.store[0][1])]), total: ['Total', naira(CITYMART.total), '100%', ''] },
     { title: 'By day of the week', narrow: true, note: 'Revenue for the whole period, added up by weekday.', head: ['Day', 'Revenue', 'Share of revenue'],

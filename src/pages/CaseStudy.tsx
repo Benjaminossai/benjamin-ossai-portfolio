@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, Copy, FileSpreadsheet, Images, LayoutDashboard, type LucideIcon } from 'lucide-react'
 import CityMartExplorer from '../components/CityMartExplorer'
 import Heatmap from '../components/Heatmap'
 import MarginLab from '../components/MarginLab'
@@ -7,10 +7,10 @@ import Results from '../components/Results'
 import Shot from '../components/Shot'
 import SwiftExplorer from '../components/SwiftExplorer'
 import { Ext, WorkbookButton, btn } from '../components/ui'
-import { PROJECTS, workbook } from '../data/projects'
+import { PROJECTS, ownCopy, workbook } from '../data/projects'
 import { Link } from '../lib/router'
 
-const TOC = [['overview', 'Overview'], ['problem', 'Business problem'], ['objectives', 'Objectives'], ['dataset', 'Dataset'], ['preparation', 'Preparation'], ['method', 'Method'], ['tools', 'Tools and techniques'], ['measures', 'How it is measured'], ['dashboard', 'Dashboard'], ['findings', 'Key findings'], ['results', 'Results in detail'], ['questions', 'Questions answered'], ['recommendations', 'Recommendations'], ['checks', 'Accuracy checks'], ['learned', 'Key takeaways']] as const
+const TOC = [['summary', 'Executive summary'], ['evidence', 'See the work'], ['overview', 'Overview'], ['problem', 'Business problem'], ['objectives', 'Objectives'], ['dataset', 'Dataset'], ['preparation', 'Preparation'], ['method', 'Method'], ['tools', 'Technical toolkit'], ['measures', 'How it is measured'], ['dashboard', 'Dashboard'], ['findings', 'Key findings'], ['results', 'Results in detail'], ['questions', 'Questions answered'], ['recommendations', 'Recommendations'], ['checks', 'Accuracy checks'], ['learned', 'Key takeaways']] as const
 
 function Section({ id, title, children }: { id: string; title?: string; children: ReactNode }) {
   return <section id={id} className="border-t border-line py-10 first:border-0 first:pt-0"><h2 className="mb-5 text-[clamp(1.8rem,3vw,2.4rem)]">{title ?? TOC.find(t => t[0] === id)![1]}</h2>{children}</section>
@@ -18,10 +18,23 @@ function Section({ id, title, children }: { id: string; title?: string; children
 const List = ({ items }: { items: string[] }) => <ul className="max-w-[66ch] list-disc space-y-2.5 pl-5 text-[1.07rem] marker:text-data">{items.map(i => <li key={i} className="pl-1">{i}</li>)}</ul>
 const Text = ({ items }: { items: string[] }) => <div className="max-w-[66ch] space-y-4 text-[1.07rem]">{items.map(i => <p key={i}>{i}</p>)}</div>
 
+const Point = ({ term, children }: { term: string; children: ReactNode }) => <div><dt className="text-soft">{term}</dt><dd className="mt-1.5 text-[1.16rem] font-medium leading-snug">{children}</dd></div>
+function Proof({ icon: Icon, title, text, kind, children }: { icon: LucideIcon; title: string; text: string; kind: string; children: ReactNode }) {
+  return (
+    <li className="card flex flex-col p-6">
+      <span aria-hidden className="grid size-11 place-items-center rounded-[13px] bg-panel"><Icon size={20} strokeWidth={1.75} /></span>
+      <h3 className="mt-5 text-[1.3rem]">{title}</h3>
+      <p className="mt-1.5 text-[.95rem] font-medium text-data">{kind}</p>
+      <p className="mb-5 mt-3 text-soft">{text}</p>
+      <div className="mt-auto">{children}</div>
+    </li>
+  )
+}
+
 export default function CaseStudy({ slug }: { slug: string }) {
   const i = PROJECTS.findIndex(p => p.slug === slug)
   const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length]
-  const [active, setActive] = useState<string>('overview')
+  const [active, setActive] = useState<string>('summary')
 
   useEffect(() => {
     const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-15% 0px -75%' })
@@ -45,7 +58,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Link to="/#projects" className="inline-flex min-h-11 items-center gap-2 text-white/85 transition-colors hover:text-white"><ArrowLeft size={18} aria-hidden />All projects</Link>
           <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] leading-[.96]">{p.finding}</h1>
           <p className="mt-7 max-w-[56ch] text-[1.2rem] text-white/85">{p.title}. {p.period}. Fictional company, simulated data.</p>
-          <div className="mt-8 flex flex-wrap gap-3"><WorkbookButton href={workbook(p)} className="!bg-white !text-night hover:!bg-white/85" /><Ext href={p.sheet} className={`${btn.line} !border-white/50 hover:!border-white`}>Open in Google Sheets</Ext></div>
+          {p.periodNote && <p className="mt-2 max-w-[64ch] text-[1.02rem] text-white/80">{p.periodNote}</p>}
+          <div className="mt-8 flex flex-wrap gap-3"><WorkbookButton href={workbook(p)} className="!bg-white !text-night hover:!bg-white/85" /><Ext href={p.sheet} className={`${btn.line} !border-white/50 hover:!border-white`}>Open the live dashboard</Ext></div>
           <dl className="mt-14 grid grid-cols-2 gap-y-7 border-t border-white/40 pt-7 md:grid-cols-4">
             {p.facts.map(([k, v]) => <div key={k}><dt className="text-white/80">{k}</dt><dd className="text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-none tracking-tight">{v}</dd></div>)}
           </dl>
@@ -60,6 +74,29 @@ export default function CaseStudy({ slug }: { slug: string }) {
         </nav>
 
         <div className="min-w-0">
+          <Section id="summary">
+            <dl className="grid gap-x-12 gap-y-8 rounded-[26px] bg-panel p-7 sm:p-9 md:grid-cols-2">
+              <Point term="Business problem">{p.brief.problem}</Point>
+              <div><dt className="text-soft">Tools used</dt><dd><ul className="mt-2.5 flex flex-wrap gap-2">{['Google Sheets', ...p.techniques.map(t => t[0])].map(t => <li key={t} className="rounded-lg bg-raise px-3 py-1.5 text-[.96rem] font-medium">{t}</li>)}</ul></dd></div>
+              <Point term="Most important discovery">{p.brief.discovery}</Point>
+              <Point term="Business value">{p.brief.value}</Point>
+            </dl>
+          </Section>
+          <Section id="evidence">
+            <p className="mb-6 max-w-[66ch] text-[1.07rem]">Everything on this page comes from one workbook. You can open it, download it or look at pictures of it.</p>
+            <ul className="grid gap-4 lg:grid-cols-3">
+              <Proof icon={LayoutDashboard} title="Live dashboard" text={p.evidence.dashboard} kind="Opens Google Sheets in a new tab, view only">
+                <Ext href={p.sheet} className="textlink font-semibold">Open the dashboard</Ext>
+                {p.evidence.canCopy && <p className="mt-4 text-[.95rem] text-soft">The drop-down filters are locked in view-only mode. <a href={ownCopy(p)} target="_blank" rel="noopener noreferrer" className="textlink font-medium text-ink"><Copy size={15} aria-hidden className="mr-1 inline" />Make your own copy<span className="sr-only"> (opens in a new tab)</span></a> to use them. This needs a Google account.</p>}
+              </Proof>
+              <Proof icon={FileSpreadsheet} title="Excel workbook" text={p.evidence.workbook} kind="Downloads an .xlsx file">
+                <a href={workbook(p)} className="textlink inline-flex items-center gap-1.5 font-semibold">Download the workbook<ArrowDown size={17} aria-hidden /></a>
+              </Proof>
+              <Proof icon={Images} title="Dashboard screenshots" text={p.evidence.shots} kind="Further down this page">
+                <button type="button" onClick={() => jump('screenshots')} className="textlink inline-flex items-center gap-1.5 font-semibold">See the screenshots<ArrowDown size={17} aria-hidden /></button>
+              </Proof>
+            </ul>
+          </Section>
           <Section id="overview"><Text items={p.overview} /></Section>
           <Section id="problem"><Text items={p.problem} /></Section>
           <Section id="objectives"><List items={p.objectives} /></Section>
@@ -74,8 +111,12 @@ export default function CaseStudy({ slug }: { slug: string }) {
             </ol>
           </Section>
           <Section id="tools">
-            <p className="mb-5 text-[1.07rem]">Built in Google Sheets.</p>
-            <dl className="border-t border-line">{p.techniques.map(([k, v]) => <div key={k} className="grid gap-x-6 border-b border-line py-3.5 sm:grid-cols-[14rem_1fr]"><dt className="font-semibold">{k}</dt><dd className="text-soft">{v}</dd></div>)}</dl>
+            <p className="mb-6 max-w-[66ch] text-[1.07rem]">Built in Google Sheets. Each skill below is shown with the job it did{p.techniques.some(t => t[2]) ? ', and with the formula from the workbook where there is one' : ' in this project'}.</p>
+            <dl className="grid gap-4 md:grid-cols-2">{p.techniques.map(([k, v, code]) => (
+              <div key={k} className={`card flex flex-col p-6 ${code && code.length > 90 ? 'md:col-span-2' : ''}`}>
+                <dt className="text-[1.3rem] font-semibold leading-tight tracking-tight">{k}</dt><dd className="mt-1.5 text-[1.04rem] text-soft">{v}</dd>
+                {code && <dd className="mt-auto pt-4"><code className="block rounded-xl bg-panel px-4 py-3 font-code text-[.86rem] leading-relaxed [overflow-wrap:anywhere]">{code}</code></dd>}
+              </div>))}</dl>
           </Section>
           <Section id="measures">
             <p className="mb-5 max-w-[66ch] text-[1.07rem]">Each measure is defined once and used the same way everywhere.</p>
@@ -92,8 +133,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
               <h3 className="mb-6 text-[1.35rem]">{slug === 'swift-dispatch' ? 'Where and when deliveries slip' : 'Change a margin and watch the profit'}</h3>
               {slug === 'swift-dispatch' ? <Heatmap /> : <MarginLab />}
             </div>
-            <p className="mt-8 max-w-[66ch] text-[1.07rem]">For the full interactive version, open the project in Google Sheets. The Excel download holds the same data and tables, but some Google-only features, such as the QUERY formula and slicers, may not update in Excel.</p>
-            <div className="mt-8 space-y-8">
+            <p className="mt-8 max-w-[66ch] text-[1.07rem]">These are pictures of the original. The full dashboard and the workbook are linked under <button type="button" onClick={() => jump('evidence')} className="textlink font-medium">See the work</button>.</p>
+            <div id="screenshots" className="mt-8 space-y-8">
               {p.shots.map(s => (
                 <Shot key={s.src} {...s} />
               ))}
