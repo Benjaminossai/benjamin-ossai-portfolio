@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
     cover: img('citymart-overview.webp'), coverSize: [956, 524],
     coverAlt: 'CityMart executive dashboard with five filters, KPI cards, revenue by store and revenue by month',
     shots: [
-      { src: img('citymart-overview.webp'), size: [956, 524], alt: 'CityMart executive dashboard: filters, KPI cards, revenue by store and monthly revenue', caption: 'The top of the executive dashboard. Five drop-down filters drive every card, chart and written insight.' },
+      { src: img('citymart-overview.webp'), size: [956, 524], alt: 'CityMart executive dashboard: filters, KPI cards, revenue by store and monthly revenue', caption: 'The top of the executive dashboard. Five drop-down filters drive the cards, the charts and the figures in the written insights.' },
       { src: img('citymart-products.webp'), size: [956, 270], alt: 'Three bar charts: revenue by category, profit margin by category and top five products', caption: 'Category revenue beside category margin, so high sales and high profitability are not confused.' },
     ],
     facts: [['Revenue', '₦5.11M'], ['Gross profit', '₦1.29M'], ['Profit margin', '25.2%'], ['Sales lines', '990']],
@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
     method: [
       { step: 'Join', detail: 'Use the product and store IDs to bring names, categories, costs, prices and areas onto each sales line.' },
       { step: 'Calculate', detail: 'Work out revenue after discount, then cost and profit, for every line before adding anything up.' },
-      { step: 'Summarise', detail: 'Group the lines by store, category, product, month and weekday.' },
+      { step: 'Summarize', detail: 'Group the lines by store, category, product, month and weekday.' },
       { step: 'Filter', detail: 'Flag the rows that match all five drop-downs, so every card and chart uses the same rows.' },
       { step: 'Explain', detail: 'Write the answer in words beside its chart, with the number that supports it.' },
     ],
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
       ['QUERY', 'Group and rank revenue for each chart', `=IFERROR(QUERY(A2:M991,"SELECT B, SUM(J) WHERE M = 1 GROUP BY B ORDER BY SUM(J) DESC LABEL B '', SUM(J) ''",0),{"No Data",0})`],
       ['ARRAYFORMULA with IF', 'Clean labels and apply the five filters to 990 rows', '=ARRAYFORMULA(IF((Sales!H2:H991="Card")+(Sales!H2:H991="POS"),"POS Card",IF(Sales!H2:H991="Transfer","Bank Transfer",Sales!H2:H991)))'],
       ['FILTER, UNIQUE, COUNTA', 'Count distinct records under the current filter'],
-      ['Pivot tables', 'Summarise totals by store, category, product and month'],
+      ['Pivot tables', 'Summarize totals by store, category, product and month'],
     ],
     measures: [
       ['Revenue', 'Quantity × unit price, less the discount', '₦5,112,790', 'What customers paid.'],
@@ -133,7 +133,7 @@ export const PROJECTS: Project[] = [
     limits: ['Some receipt IDs appear under more than one store and customer type, so basket value per customer type is not reliable. I have left that comparison out of the findings.', 'The original dashboard also shows 362 receipts and an average basket of ₦14,124. Both are counted from the same receipt IDs, so treat them as rough figures. Revenue, profit and margin do not depend on receipt IDs.', 'The data is synthetic, so the results show the method and not a real company.'],
     learned: [
       'A category margin should be total profit divided by total revenue. Averaging the margin of each line gives a different answer: 18.3% instead of 17.9% for Dairy & Frozen.',
-      'A partial month looks like a sales drop unless it is labelled or left out.',
+      'A partial month looks like a sales drop unless it is labeled or left out.',
       'An ID column needs checking before it is used to count customers or receipts.',
     ],
   },
@@ -188,7 +188,7 @@ export const PROJECTS: Project[] = [
     ],
     techniques: [
       ['Chart aggregation', 'Count, sum or average the orders directly inside each card and chart'],
-      ['Pivot tables', 'Summarise the same orders by month, zone and service, to check the dashboard totals'],
+      ['Pivot tables', 'Summarize the same orders by month, zone and service, to check the dashboard totals'],
       ['Average of a 0/1 flag', 'Calculate each rate without adding percentages'],
       ['Slicers', 'Filter by zone, service type and quarter together'],
       ['Scorecards', 'Show the four main KPIs first'],

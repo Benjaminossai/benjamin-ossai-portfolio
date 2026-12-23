@@ -88,3 +88,7 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Heatmap cells carry a readable text colour for each theme. */
+.heat { color: var(--on-light); }
+[data-theme="dark"] .heat { color: var(--on-dark); }

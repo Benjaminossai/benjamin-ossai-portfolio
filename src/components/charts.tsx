@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
-export interface Point { name: string; value: number }
+interface Point { name: string; value: number }
 interface Props { data: Point[]; format: (n: number) => string; label: string; tone?: 'data' | 'alert'; selected?: string; onSelect?: (name: string) => void; max?: number }
 
 const tick = { fill: 'var(--soft)', fontSize: 14 }

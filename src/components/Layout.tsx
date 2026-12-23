@@ -68,8 +68,8 @@ export default function Layout({ children, path }: { children: ReactNode; path: 
             <nav aria-label="Main" className="mr-2 hidden gap-0.5 lg:flex">
               {NAV.map(([t, to]) => <Link key={t} to={to} aria-current={to === `/#${section}` ? 'true' : undefined} className={`navlink px-3.5 py-2.5 text-[.98rem] font-medium transition-colors ${over ? 'text-white/85 hover:text-white' : 'text-soft hover:text-ink aria-[current]:text-ink'}`}>{t}</Link>)}
             </nav>
-            <button type="button" onClick={() => setFind(true)} aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K" className={`flex h-11 items-center gap-2 rounded-full px-3 transition-colors lg:mr-1 lg:border lg:px-4 ${over ? 'border-white/35 hover:bg-white/15' : 'border-line hover:border-ink'}`}>
-              <Search size={18} aria-hidden /><span className="hidden text-[.95rem] lg:block">Search</span><kbd className="hidden font-sans text-[.85rem] opacity-65 lg:block">Ctrl K</kbd>
+            <button type="button" onClick={() => setFind(true)} aria-keyshortcuts="Control+K Meta+K" className={`flex h-11 items-center gap-2 rounded-full px-3 transition-colors lg:mr-1 lg:border lg:px-4 ${over ? 'border-white/35 hover:bg-white/15' : 'border-line hover:border-ink'}`}>
+              <Search size={18} aria-hidden /><span className="sr-only text-[.95rem] lg:not-sr-only">Search</span><kbd aria-hidden className="hidden font-sans text-[.85rem] opacity-65 lg:block">Ctrl K</kbd>
             </button>
             <button type="button" className={icon} onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? <Sun size={20} aria-hidden /> : <Moon size={20} aria-hidden />}</button>
             <button type="button" className={`${icon} lg:hidden`} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}</button>

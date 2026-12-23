@@ -8,7 +8,7 @@ import { useEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseE
 export const EMBED = import.meta.env.MODE === 'embed'
 const PREFIX = 'project-'
 
-export function href(to: string) {
+function href(to: string) {
   if (!EMBED) return to
   if (to.startsWith('/projects/')) return '#' + PREFIX + to.slice(10)
   return to.includes('#') ? to.slice(to.indexOf('#')) : '#home'

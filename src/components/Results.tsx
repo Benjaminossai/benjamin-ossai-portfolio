@@ -5,7 +5,7 @@ import { naira, pct } from '../lib/format'
 interface Data { title: string; note: string; head: string[]; rows: string[][]; total: string[]; narrow?: boolean }
 
 function Table({ title, note, head, rows, total, narrow }: Data) {
-  const cell = (i: number) => `whitespace-nowrap py-2.5 ${i ? 'pl-6 text-right' : 'text-left font-medium'}`
+  const cell = (i: number) => `whitespace-nowrap py-2.5 ${i ? 'pl-3 text-right sm:pl-6' : 'text-left font-medium'}`
   return (
     <div className="mt-10 first:mt-0">
       <h3 className="text-xl">{title}</h3>

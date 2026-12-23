@@ -102,7 +102,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Section id="objectives"><List items={p.objectives} /></Section>
           <Section id="dataset">
             <Text items={p.dataset} />
-            <dl className="mt-6 border-t border-line">{p.columns.map(([k, v]) => <div key={k} className="grid gap-x-6 border-b border-line py-3.5 sm:grid-cols-[9rem_1fr]"><dt className="font-semibold">{k}</dt><dd className="text-soft">{v}</dd></div>)}</dl>
+            <dl className="mt-6 border-t border-line">{p.columns.map(([k, v]) => <div key={k} className="grid gap-x-6 border-b border-line py-3.5 last:border-0 sm:grid-cols-[9rem_1fr]"><dt className="font-semibold">{k}</dt><dd className="text-soft">{v}</dd></div>)}</dl>
           </Section>
           <Section id="preparation"><List items={p.preparation} /></Section>
           <Section id="method">
@@ -121,7 +121,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Section id="measures">
             <p className="mb-5 max-w-[66ch] text-[1.07rem]">Each measure is defined once and used the same way everywhere.</p>
             <dl className="border-t border-line">{p.measures.map(([name, how, result, meaning]) => (
-              <div key={name} className="grid gap-x-6 gap-y-1 border-b border-line py-4 sm:grid-cols-[1fr_auto]">
+              <div key={name} className="grid gap-x-6 gap-y-1 border-b border-line py-4 last:border-0 sm:grid-cols-[1fr_auto]">
                 <dt className="text-lg font-semibold">{name}</dt><dd className="font-semibold text-data sm:text-right">{result}</dd>
                 <dd className="sm:col-span-2">{how}</dd><dd className="max-w-[62ch] text-soft sm:col-span-2">{meaning}</dd>
               </div>))}</dl>
@@ -143,7 +143,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Section id="findings">
             <div className="border-t border-ink">
               {p.findings.map(f => (
-                <div key={f.title} className="grid gap-x-8 gap-y-1 border-b border-line py-6 sm:grid-cols-[11rem_1fr]">
+                <div key={f.title} className="grid gap-x-8 gap-y-1 border-b border-line py-6 last:border-0 sm:grid-cols-[11rem_1fr]">
                   <p className="text-[2.3rem] font-semibold leading-none tracking-tight text-data">{f.figure}</p>
                   <div><h3 className="text-xl">{f.title}</h3><p className="mt-1.5 max-w-[56ch] text-[1.04rem] text-soft">{f.detail}</p><p className="mt-2.5 max-w-[56ch] text-[1.04rem]"><span className="font-semibold">Why it matters:</span> {f.matters}</p></div>
                 </div>
@@ -153,7 +153,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Section id="results"><Results slug={slug} /></Section>
           <Section id="questions">
             <p className="mb-5 max-w-[66ch] text-[1.07rem]">The questions a manager would ask, each with a direct answer.</p>
-            <dl className="border-t border-line">{p.questions.map(([q, a]) => <div key={q} className="border-b border-line py-5"><dt className="text-lg font-semibold">{q}</dt><dd className="mt-1.5 max-w-[66ch] text-[1.04rem] text-soft">{a}</dd></div>)}</dl>
+            <dl className="border-t border-line">{p.questions.map(([q, a]) => <div key={q} className="border-b border-line py-5 last:border-0"><dt className="text-lg font-semibold">{q}</dt><dd className="mt-1.5 max-w-[66ch] text-[1.04rem] text-soft">{a}</dd></div>)}</dl>
           </Section>
           <Section id="recommendations">
             <div className={`grid gap-4 ${p.recommendations.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>

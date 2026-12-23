@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { MONTHS, ORDERS, ZONES, summarise, type Order } from '../lib/deliveries'
-import { pct } from '../lib/format'
 import { Segmented } from './ui'
 
 type Metric = 'onTimeRate' | 'failedRate' | 'orders'
 const METRICS = [['onTimeRate', 'On time'], ['failedRate', 'Failed'], ['orders', 'Orders']] as const
+
+/** Share of colour (%) at which the text flips so it always passes 4.5:1. [light theme, dark theme] */
+const FLIP = { data: [75, 67], alert: [101, 69] }
 
 /** Zone by month grid. Point at, tap or tab to a cell to read it. */
 export default function Heatmap({ rows = ORDERS }: { rows?: Order[] }) {
@@ -26,13 +28,14 @@ export default function Heatmap({ rows = ORDERS }: { rows?: Order[] }) {
         {ZONES.map((z, r) => [
           <span key={z} className="self-center pr-1 text-[.86rem] font-medium leading-tight sm:text-[.98rem]">{z}</span>,
           ...grid[r].map((cell, m) => {
-            const k = cell.orders ? cell[metric] / top : 0, on = at[0] === r && at[1] === m
+            const mix = Math.round(8 + (cell.orders ? cell[metric] / top : 0) * 92), on = at[0] === r && at[1] === m
+            const text = metric === 'orders' ? cell.orders : Math.round(cell[metric]) + '%'
             return (
               <button key={z + m} type="button" onPointerEnter={() => setAt([r, m])} onFocus={() => setAt([r, m])} onClick={() => setAt([r, m])}
-                aria-label={`${z}, ${MONTHS[m]}: ${metric === 'orders' ? cell.orders : pct(cell[metric])}`}
-                className={`h-12 rounded-lg text-[.86rem] font-semibold transition-[background-color,transform,box-shadow] duration-300 sm:h-14 sm:rounded-xl sm:text-[.98rem] ${on ? 'z-10 scale-[1.07] shadow-[0_0_0_2.5px_var(--ink)]' : ''}`}
-                style={{ background: `color-mix(in srgb, var(--${tone}) ${Math.round(8 + k * 92)}%, var(--panel))`, color: k > 0.52 ? 'var(--bg)' : 'var(--ink)' }}>
-                {cell.orders ? (metric === 'orders' ? cell.orders : Math.round(cell[metric]) + '%') : ''}
+                aria-label={`${z}, ${MONTHS[m]}: ${cell.orders ? text : 'no orders'}`}
+                className={`heat h-12 rounded-lg text-[.86rem] font-semibold transition-[background-color,transform,box-shadow] duration-300 sm:h-14 sm:rounded-xl sm:text-[.98rem] ${on ? 'z-10 scale-[1.07] shadow-[0_0_0_2.5px_var(--ink)]' : ''}`}
+                style={{ background: `color-mix(in srgb, var(--${tone}) ${mix}%, var(--panel))`, '--on-light': mix > FLIP[tone][0] ? '#fff' : '#000', '--on-dark': mix > FLIP[tone][1] ? '#000' : '#fff' } as CSSProperties}>
+                {cell.orders ? text : ''}
               </button>
             )
           }),

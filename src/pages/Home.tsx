@@ -30,7 +30,7 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
         <p className="mt-6 text-[.98rem] text-soft">{p.tools.join(', ')}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link to={`/projects/${p.slug}`} aria-label={`View case study: ${p.short}`} className={`${btn.solid} group`}>View case study <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>
-          <a href={workbook(p)} aria-label={`Download the ${p.short} Excel file`} className={btn.line}><Download size={18} aria-hidden />Download Excel file</a>
+          <a href={workbook(p)} aria-label={`Download Excel file: ${p.short}`} className={btn.line}><Download size={18} aria-hidden />Download Excel file</a>
           <Ext href={p.sheet}>Open in Google Sheets</Ext>
         </div>
       </div>
@@ -104,7 +104,7 @@ export default function Home() {
             <div className="mt-9 max-w-[58ch] space-y-5 text-[1.18rem] leading-relaxed">
               <p>I hold a Higher National Diploma in Chemical Engineering. Engineering is built on measurement: define the quantity, check the units, and question a result that looks wrong. I’m bringing that same discipline to data analytics.</p>
               <p>I’m drawn to business intelligence because the question is always practical. Which store needs attention? Which delivery zone is letting customers down? A good analysis gives someone a clear answer and shows how reliable it is.</p>
-              <p>I’m at the start of this career. My strongest tools are Google Sheets and Excel, and I’m now learning SQL. I’m looking for an entry-level or junior data analyst role, and my engineering background suits teams in manufacturing, energy and consumer goods especially well.</p>
+              <p>I’m at the start of this career. My strongest tools are Google Sheets and Excel, and I’m now learning SQL, Power BI and Python. I’m looking for an entry-level or junior data analyst role, and my engineering background suits teams in manufacturing, energy and consumer goods especially well.</p>
             </div>
           </div>
           <div id="education" className="reveal lg:pt-3">

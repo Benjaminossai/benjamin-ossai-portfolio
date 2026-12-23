@@ -11,7 +11,7 @@ const CaseStudy = lazy(() => import('./pages/CaseStudy')) // charts load only wh
 
 function Loading() {
   return (
-    <div role="status" className="wrap animate-pulse space-y-5 py-24">
+    <div role="status" className="wrap min-h-dvh animate-pulse space-y-5 py-24">
       <span className="sr-only">Loading case study</span>
       <div className="h-12 max-w-xl rounded-lg bg-panel" /><div className="h-6 max-w-md rounded-lg bg-panel" /><div className="h-72 rounded-3xl bg-panel" />
     </div>
