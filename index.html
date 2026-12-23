@@ -2,23 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Benjamin Ossai | Aspiring Data Analyst</title>
-    <meta name="description" content="Portfolio of Benjamin Ossai, an aspiring data analyst with strong Excel and Google Sheets skills: Excel dashboards, case studies and interactive dashboards on simulated data." />
-    <meta name="theme-color" content="#0f766e" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="claude:search" content="Personal portfolio website of Benjamin Ossai, an aspiring entry-level data analyst. Visitors read two data analytics case studies (retail sales and delivery operations) with interactive charts, and find skills, education and contact links. Minimal black and white design with a field of data dots, in light and dark themes." />
+    <meta name="description" content="Portfolio of Benjamin Ossai, an aspiring data analyst working in Excel and Google Sheets. Two documented case studies in retail sales and delivery operations." />
+    <meta name="author" content="Benjamin Ossai" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Benjamin Ossai" />
+    <meta property="og:title" content="Benjamin Ossai | Aspiring Data Analyst" />
+    <meta property="og:description" content="Two documented case studies in retail sales and delivery operations, built in Google Sheets." />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
-      try {
-        var t = localStorage.getItem('theme');
-        if (t) document.documentElement.dataset.theme = t;
-      } catch (e) {}
+      (function () {
+        var t; try { t = localStorage.getItem('theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.dataset.theme = t
+      })()
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>This portfolio needs JavaScript. You can reach Benjamin at ossaibenjaminossai@yahoo.com.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

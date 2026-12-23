@@ -1,7 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
-  plugins: [react()],
-  build: { outDir: 'dist', chunkSizeWarningLimit: 900 },
-})
+// `--mode embed` builds a version that works from any folder with #links,
+// for hosts that cannot serve real page paths.
+export default defineConfig(({ mode }) => ({
+  base: mode === 'embed' ? './' : '/',
+  plugins: [react(), tailwindcss()],
+}))

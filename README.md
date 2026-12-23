@@ -1,64 +1,34 @@
-# Benjamin Ossai: Data Analyst Portfolio
+# Benjamin Ossai: data analyst portfolio
 
-React + Vite portfolio with four case studies, two downloadable Excel dashboards, and interactive browser dashboards.
-Routing is client-side (React Router), so the SPA rewrite configs for Netlify and Vercel are included.
+Personal portfolio with two documented case studies: CityMart Supermarket (retail sales) and Swift Dispatch Lagos (delivery operations). Both use simulated practice data.
 
-## Run locally
+Built with React, TypeScript, Vite, Tailwind CSS, Recharts and Lucide.
+
+## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build into dist/
-npm run preview    # serve the production build locally
+npm run dev       # local development
+npm run build     # type check, production build, one HTML file per page
+npm run preview   # serve the production build
 ```
 
-Requires Node 18 or newer.
+## Deploy
 
-## Deploy to Netlify
+Import the repository in Vercel or Netlify. The settings are already in `vercel.json` and `netlify.toml`, and no environment variables are needed. If you use a custom domain, set `SITE_URL` to it so social previews and the sitemap use the right address.
 
-1. Push this folder to a GitHub repository.
-2. In Netlify choose **Add new site → Import an existing project** and select the repo.
-3. Netlify reads `netlify.toml`: build command `npm run build`, publish directory `dist`, and an SPA redirect (`/* → /index.html`). Click **Deploy**.
+## Edit it
 
-Alternative (drag and drop): run `npm run build` and drag the `dist` folder into Netlify's deploy area. The redirect is not read from `netlify.toml` this way, so also add a file `dist/_redirects` containing `/* /index.html 200` before uploading, or use the Git method above.
+| To change | Open |
+| --- | --- |
+| Contact links, skills | `src/data/site.ts` |
+| Case study text and CityMart totals | `src/data/projects.ts` |
+| About, education | `src/pages/Home.tsx` |
+| CV | replace `public/Benjamin_Ossai_Data_Analyst_CV.pdf` |
+| Colours and type | the tokens at the top of `src/index.css` |
 
-## Deploy to Vercel
+## Data
 
-1. Push this folder to GitHub.
-2. In Vercel choose **Add New → Project**, import the repo. The framework preset is Vite.
-3. `vercel.json` sets the build command, output directory `dist`, and an SPA rewrite so direct links like `/projects/...` work. Click **Deploy**.
-
-CLI: `npm i -g vercel && vercel --prod`.
-
-## Project structure
-
-```
-index.html            entry HTML
-vite.config.js        Vite config
-netlify.toml          Netlify build + SPA redirect
-vercel.json           Vercel build + SPA rewrite
-public/
-  Benjamin_Ossai_CV.pdf   CV download (replace with your own)
-  downloads/              The three Excel workbooks
-  images/                 Dashboard screenshots
-src/
-  main.jsx, App.jsx, index.css
-  components/  Layout, UI (KPI cards, filters, chart frame), Explorers (3 interactive dashboards)
-  pages/       Home, ProjectPage, DashboardsPage
-  data/        site.js (contact + skills), projects.js (case studies), JSON datasets
-```
-
-## Things to update before sharing
-
-- **Your CV**: replace `public/Benjamin_Ossai_CV.pdf` with your full CV (keep the file name, or change `cv` in `src/data/site.js`). The included PDF is a one-page starter built only from the details on this site.
-- **Swift Dispatch screenshot**: save a screenshot of your Excel dashboard as `public/images/swift-dashboard.png`. It appears automatically on that project page; the page works without it.
-- **GitHub**: create repositories for your work and link them. Contact links are in `src/data/site.js`.
-- **Skill levels and text**: edit `src/data/site.js` and `src/data/projects.js`.
-
-## Data and honesty notes
-
-- The Sales and Financial dashboards, the retention analysis and the sales explorer use **simulated data for fictional businesses**. Every page labels this.
-- The Swift Dispatch project uses a **practice dataset from a project brief**, labelled as such. Its Excel workbook is included unchanged.
-- The interactive dashboards run in the browser and are **not** Excel dashboards. Nothing on the site is live or real-time data.
-- The two simulated Excel workbooks use drop-down filters, SUMIFS/COUNTIFS summary tables, native Excel charts and conditional formatting. They do not contain PivotTables or slicers. Before an interview, make sure you can explain every formula, and consider extending them with a PivotTable and slicers of your own.
-- The contact form opens the visitor's email app (mailto). It does not send messages from a server.
+- `src/data/deliveries.json` holds the 508 orders from the Swift Dispatch workbook. Columns: month, zone, service, delivered, failed, revenue, on-time (-1 if failed).
+- On-time rate = on-time orders / delivered orders. Failed rate = failed orders / all orders.
+- CityMart charts use the totals in the workbook's `Calc_Data` and `Pivot Table 1` tabs.
