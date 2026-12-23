@@ -32,7 +32,7 @@ export const PROJECTS: Project[] = [
     summary: 'A sales analysis and executive dashboard for a Lagos supermarket chain, showing what sells, where, when and at what margin.',
     tools: ['Google Sheets', 'XLOOKUP', 'QUERY', 'Pivot tables'],
     period: '1 July to 14 December 2026',
-    sheet: 'https://docs.google.com/spreadsheets/d/1sAD8_ujXKbTU28Ud9f-quAA52TgVg1WST0YEybQGAWU/edit?usp=sharing',
+    sheet: 'https://docs.google.com/spreadsheets/d/1gpYvr3p8tf3V3kNUXh0GWwVhXdF9zFVRkqYYAFnEsIQ/edit?usp=sharing',
     cover: img('citymart-overview.webp'), coverSize: [956, 524],
     coverAlt: 'CityMart executive dashboard with five filters, KPI cards, revenue by store and revenue by month',
     shots: [
