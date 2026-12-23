@@ -9,6 +9,7 @@
     "preview": "serve dist"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "lucide-react": "^1.95.0",
     "react": "^19.3.1",

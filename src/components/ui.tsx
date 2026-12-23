@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, Copy, Download } from 'lucide-react'
 import { EMBED } from '../lib/router'
 import { SITE } from '../data/site'
 
-const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[1rem] font-medium transition-[background-color,border-color,transform] duration-200 active:scale-[.98]'
+const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[1.02rem] font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[.98]'
 export const btn = {
   solid: `${base} bg-ink text-on-ink hover:bg-data`,
   line: `${base} border border-line bg-transparent hover:border-ink`,
@@ -17,9 +17,9 @@ export function Ext({ href, children, className = 'textlink' }: { href: string; 
   )
 }
 
-export function CvButton({ kind = 'line' }: { kind?: keyof typeof btn }) {
-  if (EMBED) return <a href="#cv" className={btn[kind]}>View my CV</a>
-  return <a href={SITE.cv} download className={btn[kind]}><Download size={18} aria-hidden />Download my CV</a>
+export function CvButton({ kind = 'line', className = '' }: { kind?: keyof typeof btn; className?: string }) {
+  if (EMBED) return <a href="#cv" className={`${btn[kind]} ${className}`}>View my CV</a>
+  return <a href={SITE.cv} download className={`${btn[kind]} ${className}`}><Download size={18} aria-hidden />Download my CV</a>
 }
 
 export function CopyEmail() {

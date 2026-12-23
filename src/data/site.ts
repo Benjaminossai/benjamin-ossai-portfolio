@@ -10,7 +10,7 @@ export const SITE = {
 }
 
 export const NAV = [
-  ['Projects', '/#projects'], ['About', '/#about'], ['Skills', '/#skills'], ['Education', '/#education'], ['Contact', '/#contact'],
+  ['Projects', '/#projects'], ['Ask the data', '/#ask'], ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact'],
 ] as const
 
 export const SKILLS = [

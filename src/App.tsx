@@ -27,7 +27,7 @@ export default function App() {
   }, [path, project])
 
   return (
-    <Layout>
+    <Layout path={path}>
       <ErrorBoundary key={path}>
         <Suspense fallback={<Loading />}>
           {project ? <CaseStudy key={project.slug} slug={project.slug} /> : path === '/' ? <Home /> : <NotFound />}

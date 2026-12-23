@@ -2,7 +2,7 @@
 
 Personal portfolio with two documented case studies: CityMart Supermarket (retail sales) and Swift Dispatch Lagos (delivery operations). Both use simulated practice data.
 
-Built with React, TypeScript, Vite, Tailwind CSS, Recharts and Lucide.
+Built with React, TypeScript, Vite, Tailwind CSS, Recharts and Lucide. The scroll animation is plain canvas (`src/components/OrderField.tsx`).
 
 ## Run it
 
@@ -29,6 +29,6 @@ Import the repository in Vercel or Netlify. The settings are already in `vercel.
 
 ## Data
 
-- `src/data/deliveries.json` holds the 508 orders from the Swift Dispatch workbook. Columns: month, zone, service, delivered, failed, revenue, on-time (-1 if failed).
+- `src/data/deliveries.json` holds the 508 orders from the Swift Dispatch workbook. Columns: month, zone, service, delivered, failed, revenue, on-time (-1 if failed), promised hours, actual hours.
 - On-time rate = on-time orders / delivered orders. Failed rate = failed orders / all orders.
 - CityMart charts use the totals in the workbook's `Calc_Data` and `Pivot Table 1` tabs.

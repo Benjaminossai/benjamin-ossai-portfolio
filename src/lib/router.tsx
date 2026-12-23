@@ -44,6 +44,15 @@ export function useScrollOnNavigate(path: string) {
   }, [path])
 }
 
+/** Go to a link from code. */
+export function navigate(to: string) {
+  if (EMBED) { location.hash = href(to); return }
+  const [path, hash] = to.split('#'), same = (path || '/') === current()
+  history.pushState(null, '', to)
+  if (same && hash) document.getElementById(hash)?.scrollIntoView()
+  dispatchEvent(new Event('app:navigate'))
+}
+
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }
 export function Link({ to, onClick, ...rest }: Props) {
   const url = href(to)

@@ -1,6 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import CityMartExplorer from '../components/CityMartExplorer'
+import Heatmap from '../components/Heatmap'
+import MarginLab from '../components/MarginLab'
+import Shot from '../components/Shot'
 import SwiftExplorer from '../components/SwiftExplorer'
 import { Ext, btn } from '../components/ui'
 import { PROJECTS } from '../data/projects'
@@ -9,7 +12,7 @@ import { Link } from '../lib/router'
 const TOC = [['overview', 'Overview'], ['problem', 'Business problem'], ['objectives', 'Objectives'], ['dataset', 'Dataset'], ['preparation', 'Preparation'], ['method', 'Method'], ['tools', 'Tools and techniques'], ['dashboard', 'Dashboard'], ['findings', 'Key findings'], ['recommendations', 'Recommendations'], ['learned', 'What I learned']] as const
 
 function Section({ id, children }: { id: string; children: ReactNode }) {
-  return <section id={id} className="border-t border-line py-10 first:border-0 first:pt-0"><h2 className="mb-4 text-[1.75rem]">{TOC.find(t => t[0] === id)![1]}</h2>{children}</section>
+  return <section id={id} className="border-t border-line py-10 first:border-0 first:pt-0"><h2 className="mb-5 text-[clamp(1.8rem,3vw,2.4rem)]">{TOC.find(t => t[0] === id)![1]}</h2>{children}</section>
 }
 const List = ({ items }: { items: string[] }) => <ul className="max-w-[66ch] list-disc space-y-2.5 pl-5 text-[1.07rem] marker:text-data">{items.map(i => <li key={i} className="pl-1">{i}</li>)}</ul>
 const Text = ({ items }: { items: string[] }) => <div className="max-w-[66ch] space-y-4 text-[1.07rem]">{items.map(i => <p key={i}>{i}</p>)}</div>
@@ -24,22 +27,31 @@ export default function CaseStudy({ slug }: { slug: string }) {
     TOC.forEach(([id]) => { const el = document.getElementById(id); if (el) spy.observe(el) })
     return () => spy.disconnect()
   }, [slug])
+  const meter = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const move = () => { const max = document.documentElement.scrollHeight - innerHeight; if (meter.current) meter.current.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})` }
+    move(); addEventListener('scroll', move, { passive: true })
+    return () => removeEventListener('scroll', move)
+  }, [])
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView()
 
   return (
     <article className="page-in">
-      <header className="wrap pb-12 pt-8">
-        <Link to="/#projects" className="inline-flex min-h-11 items-center gap-2 text-soft transition-colors hover:text-ink"><ArrowLeft size={18} aria-hidden />All projects</Link>
-        <h1 className="mt-5 max-w-[21ch] text-[clamp(2.2rem,5.4vw,3.9rem)]">{p.finding}</h1>
-        <p className="mt-6 max-w-[60ch] text-xl text-soft">{p.title}. {p.period}.</p>
-        <p className="mt-2 text-soft">Practice project with simulated data</p>
-        <div className="mt-7"><Ext href={p.sheet} className={btn.solid}>View original project</Ext></div>
-        <dl className="mt-12 grid grid-cols-2 border-t border-ink md:grid-cols-4">
-          {p.facts.map(([k, v]) => <div key={k} className="border-b border-line py-5 pr-4"><dt className="text-soft">{k}</dt><dd className="text-[clamp(1.8rem,4vw,2.7rem)] font-semibold leading-tight tracking-tight">{v}</dd></div>)}
-        </dl>
+      <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-1"><div ref={meter} className="h-full origin-left scale-x-0 bg-coral" /></div>
+      <header data-band className="relative -mt-16 overflow-hidden bg-brand pt-16 text-white">
+        <div aria-hidden className="absolute inset-0 opacity-[.16] [background-image:radial-gradient(#fff_2.2px,transparent_2.6px)] [background-size:26px_26px] [mask-image:linear-gradient(100deg,transparent_40%,#000)]" />
+        <div className="wrap relative pb-14 pt-8">
+          <Link to="/#projects" className="inline-flex min-h-11 items-center gap-2 text-white/85 transition-colors hover:text-white"><ArrowLeft size={18} aria-hidden />All projects</Link>
+          <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] leading-[.96]">{p.finding}</h1>
+          <p className="mt-7 max-w-[56ch] text-[1.2rem] text-white/85">{p.title}. {p.period}. Practice project with simulated data.</p>
+          <div className="mt-8"><Ext href={p.sheet} className={`${btn.solid} !bg-white !text-night hover:!bg-white/85`}>View original project</Ext></div>
+          <dl className="mt-14 grid grid-cols-2 gap-y-7 border-t border-white/40 pt-7 md:grid-cols-4">
+            {p.facts.map(([k, v]) => <div key={k}><dt className="text-white/80">{k}</dt><dd className="text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-none tracking-tight">{v}</dd></div>)}
+          </dl>
+        </div>
       </header>
 
-      <div className="wrap grid gap-x-14 pb-20 lg:grid-cols-[12.5rem_minmax(0,1fr)]">
+      <div className="wrap grid gap-x-14 pb-24 pt-16 lg:grid-cols-[12.5rem_minmax(0,1fr)]">
         <nav aria-label="Case study sections" className="hidden lg:block">
           <ul className="sticky top-24 space-y-0.5 text-[.97rem]">
             {TOC.map(([id, t]) => <li key={id}><button type="button" onClick={() => jump(id)} aria-current={active === id || undefined} className={`w-full py-1.5 text-left transition-colors hover:text-ink ${active === id ? 'font-semibold text-ink' : 'text-soft'}`}>{t}</button></li>)}
@@ -67,12 +79,13 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Section id="dashboard">
             <p className="mb-6 max-w-[66ch] text-[1.07rem]">{slug === 'swift-dispatch' ? 'This version is rebuilt for the web from the 508 orders in the workbook. Use the filters, or select a bar.' : 'This version is rebuilt for the web from the workbook’s summary tables.'} Screenshots of the original follow.</p>
             {slug === 'swift-dispatch' ? <SwiftExplorer /> : <CityMartExplorer />}
+            <div className="card mt-4 p-5 sm:p-8">
+              <h3 className="mb-6 text-[1.35rem]">{slug === 'swift-dispatch' ? 'Where and when deliveries slip' : 'Change a margin and watch the profit'}</h3>
+              {slug === 'swift-dispatch' ? <Heatmap /> : <MarginLab />}
+            </div>
             <div className="mt-8 space-y-8">
               {p.shots.map(s => (
-                <figure key={s.src}>
-                  <img src={s.src} alt={s.alt} width={s.size[0]} height={s.size[1]} loading="lazy" className="h-auto w-full rounded-xl border border-line bg-white" />
-                  <figcaption className="mt-3 max-w-[66ch] text-[.97rem] text-soft">{s.caption}</figcaption>
-                </figure>
+                <Shot key={s.src} {...s} />
               ))}
             </div>
           </Section>
