@@ -32,8 +32,8 @@ export default function Story() {
     ;[...steps.current!.children].forEach(c => io.observe(c))
     // On phones the text sits under the picture, so it dissolves line by line before it reaches the dots.
     const fade = () => [...steps.current!.children].forEach(c => {
-      const text = c.firstElementChild as HTMLElement, box = text.getBoundingClientRect(), edge = innerHeight * 0.44 - box.top
-      const mask = innerWidth >= 1024 || edge < -innerHeight * 0.06 ? '' : `linear-gradient(transparent ${edge}px, #000 ${edge + innerHeight * 0.06}px)`
+      const text = c.firstElementChild as HTMLElement, box = text.getBoundingClientRect(), edge = innerHeight * 0.47 - box.top
+      const mask = innerWidth >= 1024 || edge < -innerHeight * 0.035 ? '' : `linear-gradient(transparent ${edge}px, #000 ${edge + innerHeight * 0.035}px)`
       text.style.maskImage = mask
       text.style.visibility = mask && edge > box.height ? 'hidden' : ''
     })
