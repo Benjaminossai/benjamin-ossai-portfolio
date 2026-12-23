@@ -1,9 +1,9 @@
 # Benjamin Ossai: data analyst portfolio
 
-Personal portfolio with six case studies on simulated practice data.
+Personal portfolio with two case studies on simulated data.
 
-- Google Sheets projects: CityMart Supermarket (retail sales) and Swift Dispatch Lagos (delivery operations).
-- Excel dashboards, built with AI assistance: Ovira Beverages (production), Ledgerfield Microfinance (loan risk), Tivola Home (marketing) and Ashgrove Clinic (waiting times, 7,500 rows). The workbooks are in `public/downloads`.
+- CityMart Supermarket: retail sales analysis (Google Sheets)
+- Swift Dispatch Lagos: delivery operations dashboard (Google Sheets)
 
 Built with React, TypeScript, Vite, Tailwind CSS, Recharts and Lucide. The scroll animation is plain canvas (`src/components/OrderField.tsx`).
 
@@ -26,13 +26,12 @@ Import the repository in Vercel or Netlify. The settings are already in `vercel.
 | --- | --- |
 | Contact links, skills | `src/data/site.ts` |
 | Case study text and CityMart totals | `src/data/projects.ts` |
-| Excel case studies | `src/data/excel-projects.ts` |
 | About, education | `src/pages/Home.tsx` |
 | CV | replace `public/Benjamin_Ossai_Data_Analyst_CV.pdf` |
 | Colours and type | the tokens at the top of `src/index.css` |
 
 ## Data
 
-- `src/data/deliveries.json` holds the 508 orders from the Swift Dispatch workbook. Columns: month, zone, service, delivered, failed, revenue, on-time (-1 if failed), promised hours, actual hours.
+- `src/data/deliveries.json` holds the 508 orders from the Swift Dispatch workbook. Columns: month, zone, service, quarter, failed, revenue, on-time (-1 if failed), promised hours, actual hours.
 - On-time rate = on-time orders / delivered orders. Failed rate = failed orders / all orders.
 - CityMart charts use the totals in the workbook's `Calc_Data` and `Pivot Table 1` tabs.

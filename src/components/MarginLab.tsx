@@ -1,10 +1,9 @@
 import { useState, type CSSProperties } from 'react'
 import { RotateCcw } from 'lucide-react'
-import { CITYMART } from '../data/projects'
+import { CITYMART, CITYMART_PROFIT as PROFIT } from '../data/projects'
 import { naira, pct } from '../lib/format'
 import { useEased } from '../lib/motion'
 
-const PROFIT: Record<string, number> = { Household: 559058, 'Dairy & Frozen': 185865, 'Fresh Produce': 51675, 'Personal Care': 234990, Beverages: 141903, Snacks: 114300 }
 const BASE = Object.values(PROFIT).reduce((a, b) => a + b, 0)
 
 /** What-if tool on the CityMart totals: change one category's margin and see the effect on profit. */

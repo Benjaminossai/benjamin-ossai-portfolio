@@ -73,7 +73,7 @@ export default function Story() {
           <Say>17 orders were never delivered. Ten of them were in Ikorodu, a zone with only 15% of the volume. That is where a manager should act first.</Say>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link to="/projects/swift-dispatch" className={`${btn.solid} !bg-white !text-night hover:!bg-white/85`}>Read the case study <ArrowRight size={18} aria-hidden /></Link>
-            <span className="text-[.95rem] text-white/75">Simulated practice data</span>
+            <span className="text-[.95rem] text-white/75">Simulated data</span>
           </div>
         </Step>
       </div>

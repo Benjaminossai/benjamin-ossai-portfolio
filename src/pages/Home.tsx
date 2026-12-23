@@ -6,7 +6,7 @@ import Heatmap from '../components/Heatmap'
 import MarginLab from '../components/MarginLab'
 import Story from '../components/Story'
 import { CopyEmail, CvButton, Ext, btn } from '../components/ui'
-import { PROJECTS, type Project } from '../data/projects'
+import { PROJECTS, workbook, type Project } from '../data/projects'
 import { CERTIFICATE, LEARNING, SITE, SKILLS } from '../data/site'
 import { trackGlow, useReveal } from '../lib/motion'
 import { Link } from '../lib/router'
@@ -23,10 +23,14 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
         <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6">
           {p.facts.map(([k, v]) => <div key={k}><dt className="text-[.95rem] text-soft">{k}</dt><dd className="text-[1.9rem] font-semibold leading-tight tracking-tight">{v}</dd></div>)}
         </dl>
+        <ul className="mt-6 space-y-3 border-t border-line pt-6">
+          {p.findings.slice(0, 3).map(f => <li key={f.title} className="grid grid-cols-[5.6rem_1fr] gap-x-4"><span className="text-[1.15rem] font-semibold leading-snug text-data">{f.figure}</span><span className="leading-snug">{f.title}</span></li>)}
+        </ul>
         <p className="mt-6 text-[.98rem] text-soft">{p.tools.join(', ')}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link to={`/projects/${p.slug}`} aria-label={`View case study: ${p.short}`} className={`${btn.solid} group`}>View case study <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>
-          <Ext href={p.sheet}>View original project</Ext>
+          <a href={workbook(p)} aria-label={`Download the ${p.short} Excel file`} className={btn.line}><Download size={18} aria-hidden />Download Excel file</a>
+          <Ext href={p.sheet}>Open in Google Sheets</Ext>
         </div>
       </div>
       <div className="card glow p-5 shadow-[0_40px_90px_-60px_rgb(10_15_50/.55)] sm:p-8" onPointerMove={trackGlow}>
@@ -48,35 +52,11 @@ export default function Home() {
         <div className="wrap">
           <div className="reveal max-w-[52rem]">
             <h2 className="h-section">Two projects you can try, not just read</h2>
-            <p className="mt-6 max-w-[56ch] text-[1.2rem] leading-relaxed text-soft">Both are complete analyses, from raw table to recommendation. The tools below run on the results.</p>
+            <p className="mt-6 max-w-[56ch] text-[1.2rem] leading-relaxed text-soft">Each one goes from raw table to recommendation. Try the tools below, or download the full workbook.</p>
           </div>
           <div className="mt-[clamp(3.5rem,7vw,6rem)] space-y-[clamp(5rem,10vw,9rem)]">
             <Feature p={mart} title="Change a margin and watch the profit" tool={<MarginLab />} />
             <Feature p={swift} title="Where and when deliveries slip" tool={<Heatmap />} flip />
-          </div>
-        </div>
-      </section>
-
-      <section id="dashboards" className={`${band} pt-0`}>
-        <div className="wrap">
-          <h2 className="reveal h-section max-w-[16ch]">Four Excel dashboards to download</h2>
-          <p className="reveal mb-14 mt-6 max-w-[60ch] text-[1.2rem] leading-relaxed text-soft">Open one, change a filter, and every card, chart and sentence follows. Fictional companies, simulated data, built with AI assistance.</p>
-          <div className="grid gap-6 lg:grid-cols-2">
-            {PROJECTS.filter(p => p.workbook).map((p, i) => (
-              <article key={p.slug} onPointerMove={trackGlow} style={{ '--d': `${i * 90}ms` } as CSSProperties} className="reveal card glow group relative flex flex-col overflow-hidden transition-colors hover:border-ink">
-                <div className="overflow-hidden border-b border-line bg-panel"><img src={p.cover} alt={p.coverAlt} width={p.coverSize[0]} height={p.coverSize[1]} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" /></div>
-                <div className="flex flex-1 flex-col p-7">
-                  <p className="text-soft">{p.category}</p>
-                  <h3 className="mt-1 text-[1.75rem]">{p.short}</h3>
-                  <p className="mt-4 text-[1.12rem] font-medium leading-snug">{p.finding}.</p>
-                  <p className="mb-7 mt-3 text-soft">{p.summary}</p>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                    <Link to={`/projects/${p.slug}`} aria-label={`View case study: ${p.short}`} className="inline-flex min-h-11 items-center gap-2 font-semibold after:absolute after:inset-0">View case study <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>
-                    <a href={p.workbook!.file} download aria-label={`Download the ${p.short} Excel workbook`} className="relative z-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-semibold transition-colors hover:border-ink"><Download size={17} aria-hidden />Excel</a>
-                  </div>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>
@@ -92,7 +72,7 @@ export default function Home() {
       <section id="formulas" className={band}>
         <div className="wrap">
           <h2 className="reveal h-section max-w-[17ch]">The formulas doing the work</h2>
-          <p className="reveal mb-12 mt-6 max-w-[58ch] text-[1.2rem] leading-relaxed text-soft">Five formulas from my CityMart workbook, in the order the data passes through them.</p>
+          <p className="reveal mb-12 mt-6 max-w-[58ch] text-[1.2rem] leading-relaxed text-soft">Five formulas from the CityMart workbook, in the order the data passes through them.</p>
           <div className="reveal"><FormulaLab /></div>
         </div>
       </section>
@@ -124,7 +104,7 @@ export default function Home() {
             <div className="mt-9 max-w-[58ch] space-y-5 text-[1.18rem] leading-relaxed">
               <p>I hold a Higher National Diploma in Chemical Engineering. Engineering is built on measurement: define the quantity, check the units, and question a result that looks wrong. I’m bringing that same discipline to data analytics.</p>
               <p>I’m drawn to business intelligence because the question is always practical. Which store needs attention? Which delivery zone is letting customers down? A good analysis gives someone a clear answer and shows how reliable it is.</p>
-              <p>I’m at the start of this career. My strongest tool is Excel, and I’m now learning SQL. I’m looking for an entry-level or junior data analyst role where I can contribute carefully and keep improving.</p>
+              <p>I’m at the start of this career. My strongest tool is Excel, and I’m now learning SQL. I’m looking for an entry-level or junior data analyst role, and my engineering background suits teams in manufacturing, energy and consumer goods especially well.</p>
             </div>
           </div>
           <div id="education" className="reveal lg:pt-3">
