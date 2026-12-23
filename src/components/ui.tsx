@@ -22,6 +22,10 @@ export function CvButton({ kind = 'line', className = '' }: { kind?: keyof typeo
   return <a href={SITE.cv} download className={`${btn[kind]} ${className}`}><Download size={18} aria-hidden />Download my CV</a>
 }
 
+export function WorkbookButton({ w, className = '' }: { w: { file: string; size: string }; className?: string }) {
+  return <a href={w.file} download className={`${btn.solid} ${className}`}><Download size={18} aria-hidden />Download Excel workbook<span className="font-normal opacity-70">{w.size}</span></a>
+}
+
 export function CopyEmail() {
   const [state, set] = useState<'idle' | 'done' | 'error'>('idle')
   useEffect(() => {

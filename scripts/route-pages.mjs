@@ -9,6 +9,10 @@ const PAGES = [
   { path: '/', file: 'index' },
   { path: '/projects/citymart', file: 'projects/citymart', title: 'CityMart Supermarket case study | Benjamin Ossai', text: 'Retail sales analysis of 990 sales lines across five stores, built in Google Sheets. Simulated data.' },
   { path: '/projects/swift-dispatch', file: 'projects/swift-dispatch', title: 'Swift Dispatch Lagos case study | Benjamin Ossai', text: 'Delivery operations dashboard for 508 orders across six Lagos zones, built in Google Sheets. Simulated data.' },
+  { path: '/projects/ovira-beverages', file: 'projects/ovira-beverages', title: 'Ovira Beverages case study | Benjamin Ossai', text: 'Interactive Excel dashboard on bottling plant efficiency: OEE, downtime and losses. Simulated data.' },
+  { path: '/projects/ledgerfield-microfinance', file: 'projects/ledgerfield-microfinance', title: 'Ledgerfield Microfinance case study | Benjamin Ossai', text: 'Interactive Excel dashboard on loan portfolio risk by branch, sector and borrower. Simulated data.' },
+  { path: '/projects/tivola-home', file: 'projects/tivola-home', title: 'Tivola Home case study | Benjamin Ossai', text: 'Interactive Excel dashboard on marketing return and break-even by channel. Simulated data.' },
+  { path: '/projects/ashgrove-clinic', file: 'projects/ashgrove-clinic', title: 'Ashgrove Clinic case study | Benjamin Ossai', text: 'Interactive Excel dashboard on 7,500 clinic visits: waiting times by day, hour and department. Simulated data.' },
   { file: '404', title: 'Page not found | Benjamin Ossai', text: 'This page does not exist.' },
 ]
 mkdirSync('dist/projects', { recursive: true })

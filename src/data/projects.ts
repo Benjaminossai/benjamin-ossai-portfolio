@@ -1,3 +1,5 @@
+import { EXCEL_PROJECTS } from './excel-projects'
+
 export interface Project {
   slug: string; title: string; short: string; category: string; finding: string; summary: string
   tools: string[]; period: string; sheet: string
@@ -11,6 +13,8 @@ export interface Project {
   findings: { figure: string; title: string; detail: string }[]
   recommendations: { action: string; because: string }[]
   limits: string[]; learned: string[]
+  /** Excel projects only: the file to download and what its dashboard measures. */
+  workbook?: { file: string; name: string; size: string; controls: string; measures: string[] }
 }
 
 const img = (f: string) => `${import.meta.env.BASE_URL}images/${f}`
@@ -150,6 +154,8 @@ export const PROJECTS: Project[] = [
     ],
   },
 ]
+
+PROJECTS.push(...EXCEL_PROJECTS)
 
 /** Totals from the CityMart workbook (Calc_Data and Pivot Table 1 tabs). */
 export const CITYMART = {

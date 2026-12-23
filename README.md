@@ -1,6 +1,9 @@
 # Benjamin Ossai: data analyst portfolio
 
-Personal portfolio with two documented case studies: CityMart Supermarket (retail sales) and Swift Dispatch Lagos (delivery operations). Both use simulated practice data.
+Personal portfolio with six case studies on simulated practice data.
+
+- Google Sheets projects: CityMart Supermarket (retail sales) and Swift Dispatch Lagos (delivery operations).
+- Excel dashboards, built with AI assistance: Ovira Beverages (production), Ledgerfield Microfinance (loan risk), Tivola Home (marketing) and Ashgrove Clinic (waiting times, 7,500 rows). The workbooks are in `public/downloads`.
 
 Built with React, TypeScript, Vite, Tailwind CSS, Recharts and Lucide. The scroll animation is plain canvas (`src/components/OrderField.tsx`).
 
@@ -23,6 +26,7 @@ Import the repository in Vercel or Netlify. The settings are already in `vercel.
 | --- | --- |
 | Contact links, skills | `src/data/site.ts` |
 | Case study text and CityMart totals | `src/data/projects.ts` |
+| Excel case studies | `src/data/excel-projects.ts` |
 | About, education | `src/pages/Home.tsx` |
 | CV | replace `public/Benjamin_Ossai_Data_Analyst_CV.pdf` |
 | Colours and type | the tokens at the top of `src/index.css` |

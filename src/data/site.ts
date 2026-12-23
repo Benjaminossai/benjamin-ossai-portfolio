@@ -10,7 +10,7 @@ export const SITE = {
 }
 
 export const NAV = [
-  ['Projects', '/#projects'], ['Ask the data', '/#ask'], ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact'],
+  ['Projects', '/#projects'], ['Dashboards', '/#dashboards'], ['Ask the data', '/#ask'], ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact'],
 ] as const
 
 export const SKILLS = [
@@ -20,4 +20,5 @@ export const SKILLS = [
   { name: 'Business analytics', items: ['Sales and margin analysis', 'Trend comparison', 'Business performance analysis'], proof: 'Found the lowest-margin category in a supermarket chain', to: '/projects/citymart' },
   { name: 'Reporting and dashboards', items: ['KPI reporting', 'Slicers and drop-down filters', 'Written recommendations'], proof: 'Built a weekly view for an operations manager', to: '/projects/swift-dispatch' },
 ]
+export const CERTIFICATE = 'https://coursera.org/verify/TDIULVHK6717'
 export const LEARNING = ['SQL', 'Power BI', 'Python']

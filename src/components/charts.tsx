@@ -20,7 +20,7 @@ export function Bars(p: Props) {
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={p.data} layout="vertical" margin={{ top: 0, right: 74, bottom: 0, left: 0 }} barCategoryGap={9} accessibilityLayer={false}>
           <XAxis type="number" hide domain={[0, p.max ?? 'dataMax']} />
-          <YAxis type="category" dataKey="name" width={widest * 7.6 + 14} axisLine={false} tickLine={false} tick={{ ...tick, fill: 'var(--ink)' }} interval={0} />
+          <YAxis type="category" dataKey="name" width={widest * 8.2 + 14} axisLine={false} tickLine={false} tick={{ ...tick, fill: 'var(--ink)' }} interval={0} />
           {tip(p.format, p.label)}
           <Bar dataKey="value" radius={[0, 4, 4, 0]} isAnimationActive={false} onClick={d => p.onSelect?.(String(d.name))} cursor={p.onSelect ? 'pointer' : undefined}>
             {p.data.map(d => <Cell key={d.name} fill={!p.selected || p.selected === d.name ? `var(--${p.tone ?? 'data'})` : 'var(--data-mid)'} />)}

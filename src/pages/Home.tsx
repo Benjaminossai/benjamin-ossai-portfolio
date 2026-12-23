@@ -1,5 +1,5 @@
-import { type ReactNode } from 'react'
-import { ArrowRight, Mail } from 'lucide-react'
+import type { CSSProperties, ReactNode } from 'react'
+import { ArrowRight, Download, Mail } from 'lucide-react'
 import AskData from '../components/AskData'
 import FormulaLab from '../components/FormulaLab'
 import Heatmap from '../components/Heatmap'
@@ -7,7 +7,7 @@ import MarginLab from '../components/MarginLab'
 import Story from '../components/Story'
 import { CopyEmail, CvButton, Ext, btn } from '../components/ui'
 import { PROJECTS, type Project } from '../data/projects'
-import { LEARNING, SITE, SKILLS } from '../data/site'
+import { CERTIFICATE, LEARNING, SITE, SKILLS } from '../data/site'
 import { trackGlow, useReveal } from '../lib/motion'
 import { Link } from '../lib/router'
 
@@ -57,6 +57,30 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="dashboards" className={`${band} pt-0`}>
+        <div className="wrap">
+          <h2 className="reveal h-section max-w-[16ch]">Four Excel dashboards to download</h2>
+          <p className="reveal mb-14 mt-6 max-w-[60ch] text-[1.2rem] leading-relaxed text-soft">Open one, change a filter, and every card, chart and sentence follows. Fictional companies, simulated data, built with AI assistance.</p>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {PROJECTS.filter(p => p.workbook).map((p, i) => (
+              <article key={p.slug} onPointerMove={trackGlow} style={{ '--d': `${i * 90}ms` } as CSSProperties} className="reveal card glow group relative flex flex-col overflow-hidden transition-colors hover:border-ink">
+                <div className="overflow-hidden border-b border-line bg-panel"><img src={p.cover} alt={p.coverAlt} width={p.coverSize[0]} height={p.coverSize[1]} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" /></div>
+                <div className="flex flex-1 flex-col p-7">
+                  <p className="text-soft">{p.category}</p>
+                  <h3 className="mt-1 text-[1.75rem]">{p.short}</h3>
+                  <p className="mt-4 text-[1.12rem] font-medium leading-snug">{p.finding}.</p>
+                  <p className="mb-7 mt-3 text-soft">{p.summary}</p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+                    <Link to={`/projects/${p.slug}`} aria-label={`View case study: ${p.short}`} className="inline-flex min-h-11 items-center gap-2 font-semibold after:absolute after:inset-0">View case study <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>
+                    <a href={p.workbook!.file} download aria-label={`Download the ${p.short} Excel workbook`} className="relative z-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-semibold transition-colors hover:border-ink"><Download size={17} aria-hidden />Excel</a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="ask" className={`${band} bg-panel`}>
         <div className="wrap">
           <h2 className="reveal h-section">Ask the data</h2>
@@ -78,7 +102,7 @@ export default function Home() {
           <h2 className="reveal h-section">Skills, with evidence</h2>
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
             {SKILLS.map((s, i) => (
-              <Link key={s.name} to={s.to} onPointerMove={trackGlow} style={{ '--d': `${(i % 3) * 80}ms` } as React.CSSProperties}
+              <Link key={s.name} to={s.to} onPointerMove={trackGlow} style={{ '--d': `${(i % 3) * 80}ms` } as CSSProperties}
                 className={`reveal card glow group flex min-h-[17rem] flex-col p-7 transition-colors hover:border-ink ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${i === 4 ? 'md:col-span-2 lg:col-span-3' : ''}`}>
                 <h3 className="text-[1.6rem]">{s.name}</h3>
                 <p className="mt-3 text-soft">{s.items.join(', ')}</p>
@@ -109,11 +133,11 @@ export default function Home() {
               {[
                 ['National Diploma', 'Upper Credit', true],
                 ['Higher National Diploma, Chemical Engineering', 'Federal Polytechnic Nekede, Owerri. Upper Credit', true],
-                ['Two data projects completed', 'Retail sales and delivery operations, in Google Sheets', true],
-                ['Certifications', 'None listed yet. I’ll add them here as I complete them', false],
-              ].map(([t, d, done]) => (
+                ['Two Google Sheets projects completed', 'Retail sales and delivery operations', true],
+                ['Foundations: Data, Data, Everywhere', 'Google, through Coursera. Completed January 2026', true, CERTIFICATE],
+              ].map(([t, d, done, link]) => (
                 <li key={t as string} className="relative"><span className={`absolute -left-[41px] top-1 size-4 rounded-full border-[3px] ${done ? 'border-data bg-data' : 'border-soft bg-panel'}`} />
-                  <p className="text-[1.2rem] font-semibold leading-snug tracking-tight">{t}</p><p className="mt-1 text-soft">{d}.</p></li>
+                  <p className="text-[1.2rem] font-semibold leading-snug tracking-tight">{t}</p><p className="mt-1 text-soft">{d}.</p>{link && <p className="mt-2"><Ext href={link as string}>Verify certificate</Ext></p>}</li>
               ))}
             </ol>
           </div>
