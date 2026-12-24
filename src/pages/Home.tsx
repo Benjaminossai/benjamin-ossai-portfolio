@@ -111,8 +111,8 @@ export default function Home() {
             <h3 className="mb-7 text-[1.6rem]">Education and certifications</h3>
             <ol className="relative space-y-9 border-l-2 border-line pl-8">
               {[
-                ['National Diploma', 'Upper Credit', true],
-                ['Higher National Diploma, Chemical Engineering', 'Federal Polytechnic Nekede, Owerri. Upper Credit', true],
+                ['National Diploma, Chemical Engineering', 'Delta State Polytechnic, Ogwashi-Uku. 2021 – 2023. Upper Credit', true],
+                ['Higher National Diploma, Chemical Engineering', 'Federal Polytechnic Nekede, Owerri. 2024 – 2026. Upper Credit', true],
                 ['Two Google Sheets projects completed', 'Retail sales and delivery operations', true],
                 ['Foundations: Data, Data, Everywhere', 'Google, through Coursera. Completed January 2026', true, CERTIFICATE],
               ].map(([t, d, done, link]) => (
