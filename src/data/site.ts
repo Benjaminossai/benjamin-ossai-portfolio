@@ -25,21 +25,22 @@ export const CERTIFICATE = 'https://coursera.org/verify/TDIULVHK6717'
 /**
  * Skills tracker ("My learning journey").
  * To update a skill, change its percent (0 to 100). The bar, the figure and the
- * level all follow.
+ * level all follow. The level names match the CV, so change both together.
  */
 export const LEVELS = [
-  { name: 'Beginner', from: 0 },
-  { name: 'Intermediate', from: 40 },
-  { name: 'Advanced', from: 85 },
+  { name: 'Developing', from: 0 },
+  { name: 'Proficient', from: 40 },
+  { name: 'Strong', from: 80 },
 ]
 export const levelOf = (percent: number) => LEVELS.filter(l => percent >= l.from).pop()!.name
 
 export type SkillIcon = 'sheet' | 'table' | 'database' | 'chart' | 'code'
 export interface TrackedSkill { name: string; percent: number; icon: SkillIcon }
 
-export const TRACKER: { title: string; intro: string; groups: { name: string; skills: TrackedSkill[] }[] } = {
+export const TRACKER: { title: string; intro: string; note: string; groups: { name: string; skills: TrackedSkill[] }[] } = {
   title: 'My learning journey',
   intro: 'I’m continuously developing my analytical skills and expanding my technical toolkit. SQL, Power BI and Python are still in progress, so they are not used in the projects above.',
+  note: 'Percentages are my own estimate of my progress.',
   groups: [
     { name: 'Spreadsheet and data analysis', skills: [
       { name: 'Microsoft Excel', percent: 80, icon: 'sheet' },

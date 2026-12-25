@@ -65,6 +65,7 @@ export default function SkillTracker() {
           </section>
         ))}
       </div>
+      <p className="mt-7 border-t border-line pt-5 text-[.95rem] text-soft">{TRACKER.note}</p>
     </div>
   )
 }
