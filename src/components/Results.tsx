@@ -1,4 +1,5 @@
 import { CITYMART, CITYMART_PROFIT } from '../data/projects'
+import { FOODS, FOOD_CATEGORIES, FOOD_ZONES, STAPLES, basket, change, food, mean, price, signed } from '../lib/foods'
 import { MONTHS, ORDERS, SERVICES, ZONES, summarise } from '../lib/deliveries'
 import { naira, pct } from '../lib/format'
 
@@ -60,7 +61,25 @@ function swift(): Data[] {
   ]
 }
 
+function foodPrices(): Data[] {
+  const head = ['Foods', 'From last month', 'From last year', 'Since December', 'Cheaper than last year']
+  const line = (name: string, rows: typeof FOODS) => [name, `${rows.length}`, ...(['month', 'year', 'start'] as const).map(a => signed(mean(rows.map(f => change(f, 5, a)!)))), `${rows.filter(f => change(f, 5, 'year')! < 0).length}`]
+  const dearest = (z: number) => FOODS.filter(f => f.z[z][5] === Math.max(...f.z.map(x => x[5]))).length
+  const cheapest = (z: number) => FOODS.filter(f => f.z[z][5] === Math.min(...f.z.map(x => x[5]))).length
+  const gap = (n: number, base: number) => signed(100 * (n / base - 1))
+  return [
+    { title: 'By food category, May 2026', note: 'Simple averages of the foods in each group. Every food counts equally.', head: ['Category', ...head], rows: FOOD_CATEGORIES.map(c => line(c, FOODS.filter(f => f.c === c))), total: line('All foods', FOODS) },
+    { title: 'By zone, May 2026', note: 'The basket is one kilogram each of local rice, brown beans, white garri, yam, tomatoes and onions. The last two columns count the foods for which the zone is the dearest or the cheapest of the six.', head: ['Zone', 'Basket, December', 'Basket, May', 'Change', 'Dearest for', 'Cheapest for'],
+      rows: FOOD_ZONES.map((n, z) => [n, naira(basket(STAPLES, 0, z)), naira(basket(STAPLES, 5, z)), gap(basket(STAPLES, 5, z), basket(STAPLES, 0, z)), `${dearest(z)}`, `${cheapest(z)}`]), total: ['Nigeria', naira(basket(STAPLES, 0)), naira(basket(STAPLES, 5)), gap(basket(STAPLES, 5), basket(STAPLES, 0)), '', ''] },
+    { title: 'Six staples, national price per kilogram', note: 'The same six foods, with all three comparisons for May 2026.', head: ['Food', 'December', 'May', 'From last month', 'From last year', 'Since December'],
+      rows: STAPLES.map(n => { const f = food(n); return [n, naira(price(f, 0)), naira(price(f, 5)), signed(change(f, 5, 'month')!), signed(change(f, 5, 'year')!), signed(change(f, 5, 'start')!)] }),
+      total: ['Six together', naira(basket(STAPLES, 0)), naira(basket(STAPLES, 5)), gap(basket(STAPLES, 5), STAPLES.reduce((t, n) => t + food(n).b[5], 0)), gap(basket(STAPLES, 5), STAPLES.reduce((t, n) => t + food(n).y[5]!, 0)), gap(basket(STAPLES, 5), basket(STAPLES, 0))] },
+  ]
+}
+
+const TABLES: Record<string, () => Data[]> = { 'citymart': cityMart, 'swift-dispatch': swift, 'food-prices': foodPrices }
+
 /** Full breakdown tables for a case study. */
 export default function Results({ slug }: { slug: string }) {
-  return <>{(slug === 'swift-dispatch' ? swift() : cityMart()).map(t => <Table key={t.title} {...t} />)}</>
+  return <>{TABLES[slug]().map(t => <Table key={t.title} {...t} />)}</>
 }

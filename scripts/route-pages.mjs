@@ -9,6 +9,7 @@ const PAGES = [
   { path: '/', file: 'index' },
   { path: '/projects/citymart', file: 'projects/citymart', title: 'CityMart Supermarket case study | Benjamin Ossai', text: 'Retail sales analysis of 990 sales lines across five stores, built in Google Sheets. Simulated data.' },
   { path: '/projects/swift-dispatch', file: 'projects/swift-dispatch', title: 'Swift Dispatch Lagos case study | Benjamin Ossai', text: 'Delivery operations dashboard for 508 orders across six Lagos zones, built in Google Sheets. Simulated data.' },
+  { path: '/projects/food-prices', file: 'projects/food-prices', title: 'Nigeria Food Price Watch case study | Benjamin Ossai', text: 'Price analysis of 42 foods across six Nigerian zones, December 2025 to May 2026, built in Microsoft Excel from official NBS data.' },
   { file: '404', title: 'Page not found | Benjamin Ossai', text: 'This page does not exist.' },
 ]
 mkdirSync('dist/projects', { recursive: true })

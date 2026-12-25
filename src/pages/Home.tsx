@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { ArrowRight, Download, Mail } from 'lucide-react'
 import AskData from '../components/AskData'
+import BasketLab from '../components/BasketLab'
 import FormulaLab from '../components/FormulaLab'
 import Heatmap from '../components/Heatmap'
 import MarginLab from '../components/MarginLab'
@@ -31,7 +32,7 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link to={`/projects/${p.slug}`} aria-label={`View case study: ${p.short}`} className={`${btn.solid} group`}>View case study <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>
           <a href={workbook(p)} aria-label={`Download Excel file: ${p.short}`} className={btn.line}><Download size={18} aria-hidden />Download Excel file</a>
-          <Ext href={p.sheet}>Open in Google Sheets</Ext>
+          {p.sheet && <Ext href={p.sheet}>Open in Google Sheets</Ext>}
         </div>
       </div>
       <div className="card glow p-5 shadow-[var(--float)] sm:p-8" onPointerMove={trackGlow}>
@@ -44,7 +45,7 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
 
 export default function Home() {
   const page = useReveal<HTMLDivElement>()
-  const [mart, swift] = PROJECTS
+  const [mart, swift, food] = PROJECTS
   return (
     <div ref={page} className="page-in">
       <div data-band><Story /></div>
@@ -52,12 +53,13 @@ export default function Home() {
       <section id="projects" className={band}>
         <div className="wrap">
           <div className="reveal max-w-[52rem]">
-            <h2 className="h-section">Two projects you can try, not just read</h2>
+            <h2 className="h-section">Three projects you can try, not just read</h2>
             <p className="lead mt-6">Each one goes from raw table to recommendation. Try the tools below, or download the full workbook.</p>
           </div>
           <div className="mt-[clamp(3.5rem,7vw,6rem)] space-y-[clamp(5rem,10vw,9rem)]">
             <Feature p={mart} title="Change a margin and watch the profit" tool={<MarginLab />} />
             <Feature p={swift} title="Where and when deliveries slip" tool={<Heatmap />} flip />
+            <Feature p={food} title="Build a basket and see what each zone pays" tool={<BasketLab />} />
           </div>
         </div>
       </section>
@@ -113,7 +115,7 @@ export default function Home() {
               {[
                 ['National Diploma, Chemical Engineering', 'Delta State Polytechnic, Ogwashi-Uku. 2021 – 2023. Upper Credit', true],
                 ['Higher National Diploma, Chemical Engineering', 'Federal Polytechnic Nekede, Owerri. 2024 – 2026. Upper Credit', true],
-                ['Two Google Sheets projects completed', 'Retail sales and delivery operations', true],
+                ['Three portfolio projects completed', 'Retail sales, delivery operations and national food prices', true],
                 ['Foundations: Data, Data, Everywhere', 'Google, through Coursera. Completed January 2026', true, CERTIFICATE],
               ].map(([t, d, done, link]) => (
                 <li key={t as string} className="relative"><span className={`absolute -left-[41px] top-1 size-4 rounded-full border-[3px] ${done ? 'border-data bg-data' : 'border-soft bg-panel'}`} />

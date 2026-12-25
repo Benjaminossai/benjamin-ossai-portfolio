@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, Copy, FileSpreadsheet, Images, LayoutDashboard, type LucideIcon } from 'lucide-react'
+import BasketLab from '../components/BasketLab'
 import CityMartExplorer from '../components/CityMartExplorer'
+import FoodExplorer from '../components/FoodExplorer'
 import Heatmap from '../components/Heatmap'
 import MarginLab from '../components/MarginLab'
 import Results from '../components/Results'
@@ -11,6 +13,13 @@ import { PROJECTS, ownCopy, workbook } from '../data/projects'
 import { Link } from '../lib/router'
 
 const TOC = [['summary', 'Executive summary'], ['evidence', 'See the work'], ['overview', 'Overview'], ['problem', 'Business problem'], ['objectives', 'Objectives'], ['dataset', 'Dataset'], ['preparation', 'Preparation'], ['method', 'Method'], ['tools', 'Technical toolkit'], ['measures', 'How it is measured'], ['dashboard', 'Dashboard'], ['findings', 'Key findings'], ['results', 'Results in detail'], ['questions', 'Questions answered'], ['recommendations', 'Recommendations'], ['checks', 'Accuracy checks'], ['learned', 'Key takeaways']] as const
+
+/** The interactive version on each case study: introduction, dashboard, and a second tool with its title. */
+const TOOLS: Record<string, { intro: string; main: ReactNode; title: string; extra: ReactNode }> = {
+  'citymart': { intro: 'This version is rebuilt for the web from the workbook’s summary tables.', main: <CityMartExplorer />, title: 'Change a margin and watch the profit', extra: <MarginLab /> },
+  'swift-dispatch': { intro: 'This version is rebuilt for the web from the 508 orders in the workbook. Use the filters, or select a bar.', main: <SwiftExplorer />, title: 'Where and when deliveries slip', extra: <Heatmap /> },
+  'food-prices': { intro: 'This version is rebuilt for the web from the same NBS prices. Use the filters, or select a food or a zone.', main: <FoodExplorer />, title: 'Build a basket and see what each zone pays', extra: <BasketLab /> },
+}
 
 function Section({ id, title, children }: { id: string; title?: string; children: ReactNode }) {
   return <section id={id} className="border-t border-line py-10 first:border-0 first:pt-0"><h2 className="mb-5 text-[clamp(1.8rem,3vw,2.4rem)]">{title ?? TOC.find(t => t[0] === id)![1]}</h2>{children}</section>
@@ -57,9 +66,9 @@ export default function CaseStudy({ slug }: { slug: string }) {
         <div className="wrap relative pb-14 pt-8">
           <Link to="/#projects" className="inline-flex min-h-11 items-center gap-2 text-white/85 transition-colors hover:text-white"><ArrowLeft size={18} aria-hidden />All projects</Link>
           <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] leading-[.96]">{p.finding}</h1>
-          <p className="mt-7 max-w-[56ch] text-[1.2rem] text-white/85">{p.title}. {p.period}. Fictional company, simulated data.</p>
+          <p className="mt-7 max-w-[56ch] text-[1.2rem] text-white/85">{p.title}. {p.period}. {p.source}</p>
           {p.periodNote && <p className="mt-2 max-w-[64ch] text-[1.02rem] text-white/80">{p.periodNote}</p>}
-          <div className="mt-8 flex flex-wrap gap-3"><WorkbookButton href={workbook(p)} className="!bg-white !text-night hover:!bg-white/85" /><Ext href={p.sheet} className={`${btn.line} !border-white/50 hover:!border-white`}>Open the live dashboard</Ext></div>
+          <div className="mt-8 flex flex-wrap gap-3"><WorkbookButton href={workbook(p)} className="!bg-white !text-night hover:!bg-white/85" />{p.sheet ? <Ext href={p.sheet} className={`${btn.line} !border-white/50 hover:!border-white`}>Open the live dashboard</Ext> : <button type="button" onClick={() => jump('dashboard')} className={`${btn.line} !border-white/50 hover:!border-white`}>Try the interactive version<ArrowDown size={18} aria-hidden /></button>}</div>
           <dl className="mt-14 grid grid-cols-2 gap-y-7 border-t border-white/40 pt-7 md:grid-cols-4">
             {p.facts.map(([k, v]) => <div key={k}><dt className="text-white/80">{k}</dt><dd className="text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-none tracking-tight">{v}</dd></div>)}
           </dl>
@@ -77,7 +86,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Section id="summary">
             <dl className="grid gap-x-12 gap-y-8 rounded-[26px] bg-panel p-7 sm:p-9 md:grid-cols-2">
               <Point term="Business problem">{p.brief.problem}</Point>
-              <div><dt className="text-soft">Tools used</dt><dd><ul className="mt-2.5 flex flex-wrap gap-2">{['Google Sheets', ...p.techniques.map(t => t[0])].map(t => <li key={t} className="rounded-lg bg-raise px-3 py-1.5 text-[.96rem] font-medium">{t}</li>)}</ul></dd></div>
+              <div><dt className="text-soft">Tools used</dt><dd><ul className="mt-2.5 flex flex-wrap gap-2">{[p.builtIn, ...p.techniques.map(t => t[0])].map(t => <li key={t} className="rounded-lg bg-raise px-3 py-1.5 text-[.96rem] font-medium">{t}</li>)}</ul></dd></div>
               <Point term="Most important discovery">{p.brief.discovery}</Point>
               <Point term="Business value">{p.brief.value}</Point>
             </dl>
@@ -85,8 +94,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Section id="evidence">
             <p className="mb-6 max-w-[66ch] text-[1.07rem]">Everything on this page comes from one workbook. You can open it, download it or look at pictures of it.</p>
             <ul className="grid gap-4 lg:grid-cols-3">
-              <Proof icon={LayoutDashboard} title="Live dashboard" text={p.evidence.dashboard} kind="Opens Google Sheets in a new tab, view only">
-                <Ext href={p.sheet} className="textlink font-semibold">Open the dashboard</Ext>
+              <Proof icon={LayoutDashboard} title={p.sheet ? 'Live dashboard' : 'Interactive version'} text={p.evidence.dashboard} kind={p.sheet ? 'Opens Google Sheets in a new tab, view only' : 'Further down this page'}>
+                {p.sheet ? <Ext href={p.sheet} className="textlink font-semibold">Open the dashboard</Ext> : <button type="button" onClick={() => jump('dashboard')} className="textlink inline-flex items-center gap-1.5 font-semibold">Try it<ArrowDown size={17} aria-hidden /></button>}
                 {p.evidence.canCopy && <p className="mt-4 text-[.95rem] text-soft">The drop-down filters are locked in view-only mode. <a href={ownCopy(p)} target="_blank" rel="noopener noreferrer" className="textlink font-medium text-ink"><Copy size={15} aria-hidden className="mr-1 inline" />Make your own copy<span className="sr-only"> (opens in a new tab)</span></a> to use them. This needs a Google account.</p>}
               </Proof>
               <Proof icon={FileSpreadsheet} title="Excel workbook" text={p.evidence.workbook} kind="Downloads an .xlsx file">
@@ -111,7 +120,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
             </ol>
           </Section>
           <Section id="tools">
-            <p className="mb-6 max-w-[66ch] text-[1.07rem]">Built in Google Sheets. Each skill below is shown with the job it did{p.techniques.some(t => t[2]) ? ', and with the formula from the workbook where there is one' : ' in this project'}.</p>
+            <p className="mb-6 max-w-[66ch] text-[1.07rem]">Built in {p.builtIn}. {p.madeNote ? `${p.madeNote} ` : ''}Each skill below is shown with the job it did{p.techniques.some(t => t[2]) ? ', and with the formula from the workbook where there is one' : ' in this project'}.</p>
             <dl className="grid gap-4 md:grid-cols-2">{p.techniques.map(([k, v, code]) => (
               <div key={k} className={`card flex flex-col p-6 ${code && code.length > 90 ? 'md:col-span-2' : ''}`}>
                 <dt className="text-[1.3rem] font-semibold leading-tight tracking-tight">{k}</dt><dd className="mt-1.5 text-[1.04rem] text-soft">{v}</dd>
@@ -127,13 +136,13 @@ export default function CaseStudy({ slug }: { slug: string }) {
               </div>))}</dl>
           </Section>
           <Section id="dashboard">
-            <p className="mb-6 max-w-[66ch] text-[1.07rem]">{slug === 'swift-dispatch' ? 'This version is rebuilt for the web from the 508 orders in the workbook. Use the filters, or select a bar.' : 'This version is rebuilt for the web from the workbook’s summary tables.'} Screenshots of the original follow.</p>
-            {slug === 'swift-dispatch' ? <SwiftExplorer /> : <CityMartExplorer />}
+            <p className="mb-6 max-w-[66ch] text-[1.07rem]">{TOOLS[slug].intro} Screenshots of the original follow.</p>
+            {TOOLS[slug].main}
             <div className="card mt-4 p-5 sm:p-8">
-              <h3 className="mb-6 text-[1.35rem]">{slug === 'swift-dispatch' ? 'Where and when deliveries slip' : 'Change a margin and watch the profit'}</h3>
-              {slug === 'swift-dispatch' ? <Heatmap /> : <MarginLab />}
+              <h3 className="mb-6 text-[1.35rem]">{TOOLS[slug].title}</h3>
+              {TOOLS[slug].extra}
             </div>
-            <p className="mt-8 max-w-[66ch] text-[1.07rem]">These are pictures of the original. The full dashboard and the workbook are linked under <button type="button" onClick={() => jump('evidence')} className="textlink font-medium">See the work</button>.</p>
+            <p className="mt-8 max-w-[66ch] text-[1.07rem]">These are pictures of the original. {p.sheet ? 'The full dashboard and the workbook are' : 'The full workbook is'} linked under <button type="button" onClick={() => jump('evidence')} className="textlink font-medium">See the work</button>.</p>
             <div id="screenshots" className="mt-8 space-y-8">
               {p.shots.map(s => (
                 <Shot key={s.src} {...s} />

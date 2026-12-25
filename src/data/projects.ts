@@ -1,6 +1,13 @@
 export interface Project {
   slug: string; title: string; short: string; category: string; finding: string; summary: string
-  tools: string[]; period: string; periodNote?: string; sheet: string
+  tools: string[]; period: string; periodNote?: string
+  /** The Google Sheet, if the project lives there. Otherwise give file. */
+  sheet?: string
+  /** An Excel workbook kept in public/files. */
+  file?: string
+  /** Where the data comes from, for the case study header. */
+  source: string
+  builtIn: 'Google Sheets' | 'Microsoft Excel'; madeNote?: string
   /** Executive summary at the top of the case study */
   brief: { problem: string; discovery: string; value: string }
   /** What a visitor finds behind each link. canCopy: the filters are cells, so using them needs an own copy. */
@@ -22,10 +29,10 @@ export interface Project {
   limits: string[]; learned: string[]
 }
 
-/** Direct Excel download of a shared Google Sheet. Always gives the current version. */
-export const workbook = (p: Project) => p.sheet.replace(/\/edit.*/, '/export?format=xlsx')
+/** The workbook kept with the site, or a direct Excel download of the shared Google Sheet. */
+export const workbook = (p: Project) => p.file ?? p.sheet!.replace(/\/edit.*/, '/export?format=xlsx')
 /** Google's own "Make a copy" page for the sheet. */
-export const ownCopy = (p: Project) => p.sheet.replace(/\/edit.*/, '/copy')
+export const ownCopy = (p: Project) => p.sheet!.replace(/\/edit.*/, '/copy')
 
 const img = (f: string) => `${import.meta.env.BASE_URL}images/${f}`
 
@@ -39,6 +46,8 @@ export const PROJECTS: Project[] = [
     summary: 'A sales analysis and executive dashboard for a Lagos supermarket chain, showing what sells, where, when and at what margin.',
     tools: ['Google Sheets', 'XLOOKUP', 'QUERY', 'Pivot tables'],
     period: '1 July to 14 December 2026',
+    source: 'Fictional company, simulated data.',
+    builtIn: 'Google Sheets',
     periodNote: 'Totals include three rows dated February and March (₦12,270, 0.2% of revenue).',
     sheet: 'https://docs.google.com/spreadsheets/d/1gpYvr3p8tf3V3kNUXh0GWwVhXdF9zFVRkqYYAFnEsIQ/edit?usp=sharing&gid=1001#gid=1001', // gid: the dashboard tab
     brief: {
@@ -146,6 +155,8 @@ export const PROJECTS: Project[] = [
     summary: 'A one-page weekly dashboard for a delivery company, tracking volume, revenue, on-time rate and failed deliveries across six Lagos zones.',
     tools: ['Google Sheets', 'Pivot tables', 'Slicers', 'KPI scorecards'],
     period: 'January to June 2026',
+    source: 'Fictional company, simulated data.',
+    builtIn: 'Google Sheets',
     sheet: 'https://docs.google.com/spreadsheets/d/17TDuPqpeNNb1ZpRZUYnKGef_TOFcigQP7m-vSNxQyr8/edit?usp=sharing&gid=1002#gid=1002', // gid: the dashboard tab
     brief: {
       problem: 'The operations manager had no single page showing how often deliveries arrive on time, or where they go wrong.',
@@ -233,6 +244,123 @@ export const PROJECTS: Project[] = [
       'The denominator decides what a rate means. On-time rate uses delivered orders, while failed rate uses every order.',
       'Rates cannot be added or averaged across zones. They have to be recalculated from the orders.',
       'Putting definitions on the dashboard means the reader does not have to guess.',
+    ],
+  },
+  {
+    slug: 'food-prices',
+    title: 'Nigeria Food Price Watch: national price analysis',
+    short: 'Nigeria Food Price Watch',
+    category: 'Consumer prices',
+    finding: 'Food prices turned upward in February',
+    summary: 'An interactive Excel dashboard that tracks 42 foods across Nigeria’s six zones, using official figures from the National Bureau of Statistics.',
+    tools: ['Microsoft Excel', 'Slicers', 'Pivot tables', 'SUMIFS and INDEX/MATCH'],
+    period: 'December 2025 to May 2026',
+    source: 'Real data from the National Bureau of Statistics (NBS), Selected Food Price Watch.',
+    builtIn: 'Microsoft Excel',
+    madeNote: 'The workbook and this web version were built with AI assistance.',
+    file: `${import.meta.env.BASE_URL}files/Nigeria_Food_Price_Dashboard.xlsx`,
+    brief: {
+      problem: 'NBS publishes food prices as a separate file each month. Nobody can see from one file whether prices are turning, or which zone pays most.',
+      discovery: 'In December, 35 of 42 foods were getting cheaper. By February all 42 were rising. Tomatoes ended May 47.6% above December.',
+      value: 'A buyer can see what to watch and where. One kilogram each of six everyday foods cost ₦10,740 in the South East in May, against about ₦8,020 in the North East and North West.',
+    },
+    evidence: {
+      dashboard: 'A web version of the analysis, with filters for month, comparison, place, category and food. It uses the same NBS figures as the workbook.',
+      workbook: 'Twelve sheets: the dashboard, key findings, pivot tables, calculations, clean data, untouched NBS data, a cleaning log and live quality checks. Open it in Excel on a computer to use the slicer buttons.',
+      shots: 'Two pictures of the Excel dashboard, for a quick look without leaving this page.',
+    },
+    cover: img('food-overview.webp'), coverSize: [1400, 915],
+    coverAlt: 'Excel dashboard with KPI cards, rising and falling foods, a heat map by category and a monthly count',
+    shots: [
+      { src: img('food-overview.webp'), size: [1400, 915], alt: 'Excel dashboard: KPI cards, foods rising fastest and slowest, a category heat map and a monthly count of rising and falling foods', caption: 'The main panel of the Excel dashboard. In Excel, buttons for month, comparison, place, category and food sit to its left and control everything shown.' },
+      { src: img('food-spotlight.webp'), size: [1400, 513], alt: 'Food spotlight for tomatoes: price card, monthly price against a year earlier, a comparison with yam and prices in six zones', caption: 'The food spotlight. It shows one food in detail, compares up to three foods from the same starting point, and prices the food in all six zones.' },
+    ],
+    facts: [['Foods tracked', '42'], ['Zone prices', '1,512'], ['Dearer than December', '38 of 42'], ['Tomatoes since December', '+47.6%']],
+    overview: [
+      'Every month the National Bureau of Statistics publishes average prices for a fixed list of foods, for the whole country and for each of its six zones. This project joins six of those releases into one workbook and turns them into a dashboard anyone can explore.',
+      'The monthly rises were mostly small: in May, 29 of the 42 foods rose by less than 1%. What stands out is how widespread they were, and how much depends on the zone and the food.',
+    ],
+    problem: [
+      'A caterer, a shop owner or a family planning a budget needs three answers: what is getting dearer, how today compares with last year, and whether another part of the country pays less. The NBS files hold the numbers, but each month arrives as its own workbook, with zones laid out across columns and state names and prices packed into one cell.',
+      'The comparison chosen also changes the story. In May every food cost more than in April, yet 20 of the 42 still cost less than a year earlier. A dashboard that shows only one of those views would mislead.',
+    ],
+    objectives: [
+      'Join six monthly releases into one clean, traceable table.',
+      'Show which foods rose and fell, against last month, last year and December.',
+      'Compare the six zones on the same food and the same basket.',
+      'Flag figures that need care instead of hiding them.',
+      'Let the user filter the whole dashboard with one click.',
+    ],
+    dataset: ['Six Excel files from the NBS Selected Food Price Watch, December 2025 to May 2026, checked against the six PDF reports. This is real, published data. The seven food categories were made for this project and are not NBS categories.'],
+    columns: [['National', '252 rows: 42 foods over 6 months, with prices for this month, last month and a year earlier'], ['Zones', '1,512 prices: 42 foods, 6 zones and 6 months'], ['States', 'Only the dearest and cheapest state for each food and month']],
+    preparation: [
+      'Stacked the six files into two raw sheets, keeping the source file, sheet and row number beside every figure.',
+      'Reshaped the zone prices from six columns into one row per food, zone and month, so pivots and formulas can use them.',
+      'Mapped inconsistent labels to clean names, such as “Irish Potatoe” and “Cat fresh fish”, without changing the raw sheets.',
+      'Split cells such as “Lagos (1974.81)” into a state and a price.',
+      'Left 15 missing December 2024 prices blank. They were not estimated.',
+      'Kept and flagged unusual figures. Frozen Titus rose 20.6% in May after months of small moves, and its cheapest state price went from exactly ₦5,100 to exactly ₦7,000.',
+    ],
+    method: [
+      { step: 'Stack', detail: 'Bring six monthly files together, with a trail back to each source cell.' },
+      { step: 'Clean', detail: 'Standardize names, split packed cells and reshape zones into rows.' },
+      { step: 'Compare', detail: 'Measure every price against last month, last year and December 2025.' },
+      { step: 'Connect', detail: 'Let slicers filter small control lists that every formula reads.' },
+      { step: 'Check', detail: 'Test the results against the figures NBS itself published.' },
+    ],
+    techniques: [
+      ['Slicers with SUBTOTAL', 'Detect which buttons are picked, because SUBTOTAL ignores rows a slicer has hidden', '=SUBTOTAL(103,A5)'],
+      ['INDEX and MATCH', 'Turn each NBS label into a clean name', "=INDEX('Item Map'!$B$5:$B$47,MATCH('Raw National'!$E$5,'Item Map'!$A$5:$A$47,0))"],
+      ['MID and FIND', 'Pull the price out of a cell that also holds a state name', `=VALUE(MID('Raw National'!$K$5,FIND("(",'Raw National'!$K$5)+1,FIND(")",'Raw National'!$K$5)-FIND("(",'Raw National'!$K$5)-1))`],
+      ['LARGE', 'Rank the foods that rose most in the current view', '=IF(A72<=COUNT($R$27:$R$68),LARGE($R$27:$R$68,A72),"")'],
+      ['COUNTIFS', 'Count how many foods rose each month', '=COUNTIFS($C$27:$C$68,">0",J$27:J$68,">"&$B$19)'],
+      ['Pivot tables', 'Average the price index by category, zone and month'],
+      ['Conditional formatting', 'Colour the heat map from blue (cheaper) to red (dearer)'],
+    ],
+    measures: [
+      ['Change from last month', 'This month’s price ÷ last month’s price − 1', '+2.2%', 'The average across 42 foods in May. Tomatoes and frozen Titus account for much of it: the middle food rose 0.5%.'],
+      ['Change from last year', 'This month’s price ÷ the same month last year − 1', '−3.6%', 'The average in May. Beans, garri and maize were far cheaper than in May 2025.'],
+      ['Change since December', 'This month’s price ÷ the December 2025 price − 1', '+4.9%', 'The average rise over five months.'],
+      ['Price index', 'Price ÷ the December price × 100', '100 = December', 'Puts foods with different units and prices on one scale.'],
+      ['Six-staple basket', '1 kg each of local rice, brown beans, white garri, yam, tomatoes and onions', '₦9,151', 'The national cost in May, up from ₦8,156 in December.'],
+    ],
+    findings: [
+      { figure: '35 → 0', title: 'Falling prices disappeared by February', detail: 'In December 35 of 42 foods were getting cheaper. In January it was 27, and in February none. March had one, and April and May none.', matters: 'A single average would show a small rise. Counting the foods shows the change reached the whole market.' },
+      { figure: '+47.6%', title: 'Tomatoes rose most', detail: 'From ₦1,057 to ₦1,561 per kilogram between December and May. Most of that came in May alone, at +32.5%.', matters: 'A budget built on April prices would already be wrong for tomatoes. The files do not give a cause, so none is claimed here.' },
+      { figure: '−43.6%', title: 'Beans were still far cheaper than last year', detail: 'Brown beans averaged ₦1,345 in May, against ₦2,385 a year earlier. Yellow garri was down 39.8% and white maize 32.9%.', matters: 'Prices can be rising month by month and still sit well below last year. Both comparisons are needed.' },
+      { figure: '34%', title: 'The same staples cost more in the South East', detail: 'One kilogram each of six staples cost ₦10,740 there in May, against ₦8,021 in the North East and ₦8,022 in the North West.', matters: 'The South East was also the dearest zone for 15 of the 42 foods, more than any other.' },
+      { figure: '2×', title: 'Beans and maize show the widest gaps', detail: 'White maize cost 2.1 times as much in the South South as in the North East. Brown beans cost 2.0 times as much in the South West as in the North East.', matters: 'For these two foods, where you buy matters more than when you buy.' },
+    ],
+    recommendations: [
+      { action: 'Compare northern suppliers for beans and maize', because: 'Average prices in the North East are about half those in the dearest zones. Transport has to be added before deciding.', track: 'Delivered cost per kilogram, not market price alone.' },
+      { action: 'Budget for tomatoes separately', because: 'One month added 32.5%, while most foods moved by less than 1%. An average across all foods hides that.', track: 'Tomato price each month, with a set limit that triggers a menu or supplier change.' },
+      { action: 'Review food budgets monthly, against two baselines', because: 'In May all 42 foods cost more than in April, but 20 cost less than a year before.', track: 'Change from last month and from last year, side by side.' },
+    ],
+    questions: [
+      ['Are food prices rising or falling?', 'Rising, but mostly slowly. All 42 foods cost more in May than in April, and 29 of them rose by less than 1%.'],
+      ['Which foods rose most in May?', 'Tomatoes (+32.5%), frozen Titus (+20.6%), ginger (+5.8%) and yam (+5.8%). The Titus figure is flagged and should be checked.'],
+      ['Is food cheaper than a year ago?', 'It depends on the food. 20 of 42 were cheaper than in May 2025, led by beans, garri and maize. All seven fish items were dearer.'],
+      ['Which foods ended below their December price?', 'Only four: semovita (−4.6%), palm oil (−1.2%), groundnut oil (−0.4%) and vegetable oil (−0.3%).'],
+      ['Which zone pays most for everyday staples?', 'The South East, at ₦10,740 for one kilogram each of six staples. The North East and North West pay least, at about ₦8,020.'],
+      ['Which state is the cheapest overall?', 'This data cannot answer that. NBS publishes only the dearest and cheapest state for each food, not a price for every state.'],
+    ],
+    checks: [
+      'Every price in the clean sheets adds up to the same total as the raw NBS sheets.',
+      'The monthly changes, and the January to May yearly changes, match the percentages NBS published.',
+      'National prices match the zone averages once each zone is weighted by its number of states.',
+      'More than 1,600 dashboard views were recalculated and compared with the original files, with no mismatches.',
+      'Twelve live checks inside the workbook turn to FAIL if a figure is changed by accident.',
+    ],
+    limits: [
+      'Averages here count every food equally, so they are not official inflation. NBS weights foods by what households spend.',
+      'State prices cover only the highest and lowest state for each food.',
+      'NBS says it changed its price basket, so December 2024 prices may not be fully comparable.',
+      'Six months is too short to prove a seasonal pattern, and the files do not explain why a price moved.',
+    ],
+    learned: [
+      'Counting how many items moved can show a turning point that an average hides.',
+      'The baseline changes the story, so a price report needs more than one.',
+      'An unusual figure should be flagged and kept, not quietly removed.',
     ],
   },
 ]
