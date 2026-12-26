@@ -23,7 +23,7 @@ function Row({ id, label, error, ...rest }: Field) {
 /** Contact form on a card that turns over once the message has been sent. */
 export default function MessageForm() {
   const [m, set] = useState(EMPTY), [bad, setBad] = useState<ReturnType<typeof check>>({})
-  const [state, setState] = useState<'write' | 'sending' | 'sent' | 'failed'>('write')
+  const [state, setState] = useState<'write' | 'sending' | 'sent' | 'failed' | 'unconfirmed'>('write')
   const form = useRef<HTMLFormElement>(null), done = useRef<HTMLHeadingElement>(null), trap = useRef<HTMLInputElement>(null), touched = useRef(false)
   const sent = state === 'sent'
   // Focus follows the card once its other side is showing.
@@ -42,7 +42,7 @@ export default function MessageForm() {
     const first = (['name', 'email', 'text'] as const).find(k => wrong[k])
     if (first) return document.getElementById(`msg-${first}`)?.focus()
     setState('sending')
-    try { await send(m, trap.current?.value ?? ''); touched.current = true; setState('sent') } catch { setState('failed') }
+    try { await send(m, trap.current?.value ?? ''); touched.current = true; setState('sent') } catch (err) { setState((err as Error).message === 'unconfirmed' ? 'unconfirmed' : 'failed') }
   }
 
   return (
@@ -59,7 +59,7 @@ export default function MessageForm() {
           <button type="submit" aria-disabled={state === 'sending'} className={`${btn.solid} group`}>{state === 'sending' ? 'Sending' : 'Send message'}<Send size={18} aria-hidden className={`transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 ${state === 'sending' ? 'animate-pulse' : ''}`} /></button>
           <p className="text-[.92rem] text-soft">{m.text.length > LIMIT.text - 300 ? `${LIMIT.text - m.text.length} characters left` : 'I’ll reply by email.'}</p>
         </div>
-        <div role="alert">{state === 'failed' && <p className="rounded-xl bg-panel px-4 py-3 text-[1rem]">Your message was not sent, but it is still here. Try again, or <a href={asEmail(m)} className="textlink font-semibold">send it from your email app</a>.</p>}</div>
+        <div role="alert">{(state === 'failed' || state === 'unconfirmed') && <p className="rounded-xl bg-panel px-4 py-3 text-[1rem]">{state === 'unconfirmed' ? 'This form is still waiting for me to confirm my inbox, so your message was not delivered. Please ' : 'Your message was not sent, but it is still here. Try again, or '}<a href={asEmail(m)} className="textlink font-semibold">send it from your email app</a>.</p>}</div>
         <p className="border-t border-line pt-4 text-[.92rem] text-soft">Your name, email and message go to my inbox through FormSubmit, a form delivery service.</p>
       </form>
       <div inert={!sent} className="face back flex flex-col items-start justify-center rounded-[26px] bg-raise p-8 shadow-[0_50px_90px_-40px_rgb(4_8_40/.75)] sm:p-12">

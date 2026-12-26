@@ -26,7 +26,7 @@ export async function send(m: Message, trap: string) {
       body: JSON.stringify({ name, email: m.email.trim(), message: m.text.trim(), _subject: `Portfolio message from ${name}`, _template: 'table', _captcha: 'false', _honey: trap }),
     })
     const answer = await r.json()
-    if (!r.ok || String(answer.success) !== 'true') throw new Error('not accepted')
+    if (!r.ok || String(answer.success) !== 'true') throw new Error(/activat/i.test(String(answer.message)) ? 'unconfirmed' : 'not accepted')
   } finally { clearTimeout(timer) }
 }
 
