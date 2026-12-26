@@ -24,6 +24,7 @@
 }
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html { overflow-x: clip; }
   body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s; }
   h1, h2, h3 { font-weight: 650; letter-spacing: -.028em; line-height: 1.06; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -118,6 +119,26 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
 .ribbon { perspective: 620px; perspective-origin: 50% 0; padding-block: 1.5rem 1rem; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
 .plane { transform: rotateX(34deg) rotateZ(-5deg) scale(1.12); transform-origin: 50% 60%; }
 
+.ground[data-glide="true"] { transition: transform 1s cubic-bezier(.3,.8,.2,1); }
+.tower { transition: opacity .5s; }
+.tower[data-dim="true"] :is(.side, .roof) { opacity: .16; }
+
+/* How raw data becomes a decision: four sheets that stack up in space. */
+.stage { position: sticky; top: 64px; z-index: 5; height: 43svh; container-type: size; display: grid; place-items: center; perspective: 1200px; background: linear-gradient(var(--panel) 88%, transparent); }
+.pile { --w: min(52cqw, 62cqh, 350px); position: relative; width: var(--w); height: var(--w); transform-style: preserve-3d; transform: translateY(13%) rotateX(56deg) rotateZ(-36deg); }
+.sheet { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7%; border-radius: 5%; border: 1px solid var(--line); background: var(--raise); color: var(--ink); font-size: calc(var(--w) * .056); line-height: 1.2; box-shadow: 0 0 0 1px rgb(0 0 0 / .03), -14px 14px 30px -10px rgb(5 8 30 / .35); transition: transform 1s cubic-bezier(.2,.85,.2,1), opacity .5s; }
+.sheet[data-state="done"] { transform: translateZ(calc(var(--w) * .21 * var(--n))); }
+.sheet[data-state="now"] { transform: translateZ(calc(var(--w) * (.21 * var(--n) + .1))); border-color: var(--data); }
+.sheet[data-state="next"] { transform: translateZ(calc(var(--w) * 1.35)); opacity: 0; }
+.sheet .line { display: flex; align-items: center; justify-content: space-between; gap: 6%; height: 12%; border-bottom: 1px solid var(--line); }
+.sheet .line i { flex: 1; height: 34%; border-radius: 99px; background: var(--data-mid); opacity: .55; }
+.sheet .line b { width: 50%; padding: 1.5% 0; text-align: center; border-radius: 99px; background: var(--panel); font-weight: 600; white-space: nowrap; }
+.sheet .line em { font-style: normal; } .sheet .line strong { color: var(--data); }
+.sheet .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; }
+.sheet .tiles b { padding: 9%; border-radius: 10px; background: var(--data); color: var(--bg); font-size: 1.55em; font-weight: 650; } .sheet .tiles small { display: block; font-size: .55em; font-weight: 500; }
+.sheet .chart { display: flex; align-items: flex-end; gap: 5%; height: 54%; border-bottom: 2px solid var(--ink); } .sheet .chart i { flex: 1; background: var(--data); border-radius: 3px 3px 0 0; } .sheet .chart i:not(:first-child) { background: var(--data-mid); }
+@media (min-width: 1024px) { .stage { top: 11svh; height: 78svh; background: none; } }
+
 /* Bars are solid blocks, with a lit top and a shaded end. */
 .solid { position: relative; background: var(--bar); }
 .solid::before, .solid::after { content: ""; position: absolute; transition: background-color .3s; }
@@ -144,7 +165,7 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
 .flip[data-turned="true"] > .back { transform: none; visibility: visible; }
 
 /* The heatmap as a city. --s is the side of one plot. */
-.city { container-type: inline-size; perspective: 1500px; user-select: none; }
+.city { overflow-x: clip; container-type: inline-size; perspective: 1500px; user-select: none; }
 .ground { --s: min(10.4cqw, 66px); position: relative; width: calc(var(--s) * 6); height: calc(var(--s) * 6); margin: calc(var(--s) * .9) auto calc(var(--s) * 1.1); transform-style: preserve-3d; transform: rotateX(57deg) rotateZ(var(--turn)); }
 .ground > .zone, .ground > .month { position: absolute; font-size: clamp(11.5px, 2.6cqw, 15px); line-height: 1; color: var(--soft); white-space: nowrap; }
 .ground > .zone { right: calc(100% + 8px); top: calc(var(--s) * (var(--r) + .5)); translate: 0 -50%; }

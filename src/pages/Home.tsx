@@ -5,6 +5,7 @@ import BasketLab from '../components/BasketLab'
 import DotWave from '../components/DotWave'
 import FormulaLab from '../components/FormulaLab'
 import Heatmap from '../components/Heatmap'
+import Layers from '../components/Layers'
 import MarginLab from '../components/MarginLab'
 import MessageForm from '../components/MessageForm'
 import PriceRibbon from '../components/PriceRibbon'
@@ -69,7 +70,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="ask" className={`${band} bg-panel`}>
+      <Layers />
+
+      <section id="ask" className={band}>
         <div className="wrap">
           <h2 className="reveal rise h-section"><Rise>Ask the data</Rise></h2>
           <p className="reveal lead mb-12 mt-6">Questions a manager would ask. Each answer comes with the numbers behind it.</p>
@@ -77,7 +80,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="formulas" className={band}>
+      <section id="formulas" className={`${band} bg-panel`}>
         <div className="wrap">
           <h2 className="reveal rise h-section max-w-[17ch]"><Rise>The formulas doing the work</Rise></h2>
           <p className="reveal lead mb-12 mt-6">Five formulas from the CityMart workbook, in the order the data passes through them.</p>
@@ -85,9 +88,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills" className={`${band} pt-0`}>
+      <section id="skills" className={band}>
         <div className="wrap">
-          <div aria-hidden className="dot-rule mb-[clamp(5rem,9vw,8.5rem)]" />
           <h2 className="reveal rise h-section"><Rise>Skills, with evidence</Rise></h2>
           <div className="mt-14 grid gap-4 [perspective:1300px] md:grid-cols-2 lg:grid-cols-6">
             {SKILLS.map((s, i) => (
