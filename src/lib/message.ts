@@ -2,7 +2,7 @@ import { SITE } from '../data/site'
 import { EMBED } from './router'
 
 /** The site has no server, so FormSubmit forwards each message to Benjamin's inbox. */
-const POST_TO = `https://formsubmit.co/ajax/${SITE.email}`
+const POST_TO = 'https://formsubmit.co/ajax/ossaiben8@gmail.com'
 export interface Message { name: string; email: string; text: string }
 export const LIMIT = { name: 80, email: 120, text: 2000 }
 
