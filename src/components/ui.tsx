@@ -22,10 +22,6 @@ export function CvButton({ kind = 'line', className = '' }: { kind?: keyof typeo
   return <a href={SITE.cv} download className={`${btn[kind]} ${className}`}><Download size={18} aria-hidden />Download my CV</a>
 }
 
-export function WorkbookButton({ href, className = '' }: { href: string; className?: string }) {
-  return <a href={href} className={`${btn.solid} ${className}`}><Download size={18} aria-hidden />Download Excel file</a>
-}
-
 export function CopyEmail() {
   const [state, set] = useState<'idle' | 'done' | 'error'>('idle')
   useEffect(() => {

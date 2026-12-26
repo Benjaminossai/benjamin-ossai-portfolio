@@ -1,20 +1,21 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { ArrowRight, Download, Mail } from 'lucide-react'
+import { ArrowRight, Mail } from 'lucide-react'
 import AskData from '../components/AskData'
 import BasketLab from '../components/BasketLab'
 import DotWave from '../components/DotWave'
 import FormulaLab from '../components/FormulaLab'
 import Heatmap from '../components/Heatmap'
 import MarginLab from '../components/MarginLab'
+import MessageForm from '../components/MessageForm'
 import PriceRibbon from '../components/PriceRibbon'
 import Rise from '../components/Rise'
 import SkillArt from '../components/SkillArt'
 import SkillTracker from '../components/SkillTracker'
 import Story from '../components/Story'
 import { CopyEmail, CvButton, Ext, btn } from '../components/ui'
-import { PROJECTS, workbook, type Project } from '../data/projects'
+import { PROJECTS, type Project } from '../data/projects'
 import { CERTIFICATE, SITE, SKILLS } from '../data/site'
-import { trackGlow, useReveal } from '../lib/motion'
+import { tilt, trackGlow, useReveal } from '../lib/motion'
 import { Link } from '../lib/router'
 
 const band = 'py-[clamp(5rem,10vw,9.5rem)]'
@@ -35,7 +36,6 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
         <p className="mt-6 text-[.98rem] text-soft">{p.tools.join(', ')}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link to={`/projects/${p.slug}`} aria-label={`View case study: ${p.short}`} className={`${btn.solid} group`}>View case study <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>
-          <a href={workbook(p)} aria-label={`Download Excel file: ${p.short}`} className={btn.line}><Download size={18} aria-hidden />Download Excel file</a>
           {p.sheet && <Ext href={p.sheet}>Open in Google Sheets</Ext>}
         </div>
       </div>
@@ -58,7 +58,7 @@ export default function Home() {
         <div className="wrap">
           <div className="max-w-[52rem]">
             <h2 className="reveal rise h-section"><Rise>Three projects you can try, not just read</Rise></h2>
-            <p className="reveal lead mt-6">Each one goes from raw table to recommendation. Try the tools below, or download the full workbook.</p>
+            <p className="reveal lead mt-6">Each one goes from raw table to recommendation. Try the tools below, or open a case study for the full story.</p>
           </div>
           <div className="mt-[clamp(3.5rem,7vw,6rem)] space-y-[clamp(5rem,10vw,9rem)]">
             <Feature p={food} title="Build a basket and see what each zone pays" tool={<BasketLab />} />
@@ -88,9 +88,9 @@ export default function Home() {
         <div className="wrap">
           <div aria-hidden className="dot-rule mb-[clamp(5rem,9vw,8.5rem)]" />
           <h2 className="reveal rise h-section"><Rise>Skills, with evidence</Rise></h2>
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-14 grid gap-4 [perspective:1300px] md:grid-cols-2 lg:grid-cols-6">
             {SKILLS.map((s, i) => (
-              <Link key={s.name} to={s.to} onPointerMove={trackGlow} style={{ '--d': `${(i % 3) * 80}ms` } as CSSProperties}
+              <Link key={s.name} to={s.to} onPointerMove={e => { trackGlow(e); tilt(e) }} style={{ '--d': `${(i % 3) * 80}ms` } as CSSProperties}
                 className={`reveal lift card glow group flex flex-col p-7 lg:p-8 ${i < 3 ? 'min-h-[16.5rem] lg:col-span-2' : 'min-h-[13.5rem] lg:col-span-3'} ${i === 4 ? 'md:col-span-2 lg:col-span-3' : ''}`}>
                 <SkillArt kind={i} />
                 <h3 className="text-[1.6rem]">{s.name}</h3>
@@ -131,16 +131,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="relative overflow-hidden bg-brand py-[clamp(6rem,12vw,11rem)] text-white [--line:rgb(255_255_255/.45)]">
+      <section id="contact" className="relative overflow-hidden bg-brand py-[clamp(6rem,12vw,11rem)] text-white">
         <DotWave className="opacity-[.28] [mask-image:linear-gradient(115deg,transparent_35%,#000)]" />
-        <div className="wrap relative">
-          <h2 className="reveal rise max-w-[13ch] text-[clamp(2.9rem,8vw,7rem)] leading-[.95]"><Rise>Hiring a junior data analyst?</Rise></h2>
-          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Data analyst opportunity')}`} className="reveal textlink mt-10 inline-block text-[clamp(1.1rem,3vw,2.1rem)] font-medium tracking-tight [overflow-wrap:anywhere]">{SITE.email}</a>
+        <div className="wrap relative grid items-center gap-x-16 gap-y-14 lg:grid-cols-[1.05fr_1fr]">
+          <div className="[--line:rgb(255_255_255/.45)]">
+          <h2 className="reveal rise max-w-[13ch] text-[clamp(2.9rem,6.2vw,5.6rem)] leading-[.95]"><Rise>Hiring a junior data analyst?</Rise></h2>
+          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Data analyst opportunity')}`} className="reveal textlink mt-10 inline-block text-[clamp(1.1rem,2.3vw,1.7rem)] font-medium tracking-tight [overflow-wrap:anywhere]">{SITE.email}</a>
           <div className="reveal mt-10 flex flex-wrap items-center gap-3 [&_.border]:hover:border-white">
             <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Data analyst opportunity')}`} className={`${btn.solid} !bg-white !text-night hover:!bg-white/85`}><Mail size={18} aria-hidden />Email me</a>
             <CopyEmail /><CvButton />
           </div>
           <div className="reveal mt-12 flex gap-8 text-[1.15rem] font-medium"><Ext href={SITE.linkedin}>LinkedIn</Ext><Ext href={SITE.github}>GitHub</Ext></div>
+          </div>
+          <div className="reveal"><MessageForm /></div>
         </div>
       </section>
     </div>

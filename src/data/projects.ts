@@ -1,17 +1,15 @@
 export interface Project {
   slug: string; title: string; short: string; category: string; finding: string; summary: string
   tools: string[]; period: string; periodNote?: string
-  /** The Google Sheet, if the project lives there. Otherwise give file. */
+  /** The Google Sheet, if the project lives there. */
   sheet?: string
-  /** An Excel workbook kept in public/files. */
-  file?: string
   /** Where the data comes from, for the case study header. */
   source: string
-  builtIn: 'Google Sheets' | 'Microsoft Excel'; madeNote?: string
+  builtIn: 'Google Sheets' | 'Microsoft Excel'
   /** Executive summary at the top of the case study */
   brief: { problem: string; discovery: string; value: string }
-  /** What a visitor finds behind each link. canCopy: the filters are cells, so using them needs an own copy. */
-  evidence: { dashboard: string; workbook: string; shots: string; canCopy?: boolean }
+  /** What a visitor finds behind each link. locked: the filters are cells, so a visitor who can only view cannot use them. */
+  evidence: { dashboard: string; shots: string; locked?: boolean }
   cover: string; coverSize: [number, number]; coverAlt: string
   shots: { src: string; alt: string; size: [number, number]; caption: string }[]
   facts: [string, string][]
@@ -29,10 +27,6 @@ export interface Project {
   limits: string[]; learned: string[]
 }
 
-/** The workbook kept with the site, or a direct Excel download of the shared Google Sheet. */
-export const workbook = (p: Project) => p.file ?? p.sheet!.replace(/\/edit.*/, '/export?format=xlsx')
-/** Google's own "Make a copy" page for the sheet. */
-export const ownCopy = (p: Project) => p.sheet!.replace(/\/edit.*/, '/copy')
 
 const img = (f: string) => `${import.meta.env.BASE_URL}images/${f}`
 
@@ -57,9 +51,8 @@ export const PROJECTS: Project[] = [
     },
     evidence: {
       dashboard: 'The executive dashboard: KPI cards, store, category and product charts, and written insights. Other tabs hold the 990 sales lines, the calculations and the product and store tables.',
-      workbook: 'The same workbook as an .xlsx file, with the sales data, formulas and summary tables. Google-only features, such as QUERY, may not update in Excel.',
       shots: 'Two pictures of the original dashboard, for a quick look without leaving this page.',
-      canCopy: true,
+      locked: true,
     },
     cover: img('citymart-overview.webp'), coverSize: [956, 524],
     coverAlt: 'CityMart executive dashboard with five filters, KPI cards, revenue by store and revenue by month',
@@ -165,7 +158,6 @@ export const PROJECTS: Project[] = [
     },
     evidence: {
       dashboard: 'The weekly dashboard: four KPI cards, four charts, written insights and slicers for zone, service and quarter. Other tabs hold the 508 orders and the pivot tables.',
-      workbook: 'The same workbook as an .xlsx file, with the order data, pivot tables and charts. Google-only features, such as slicers, may not update in Excel.',
       shots: 'Two pictures of the original dashboard, for a quick look without leaving this page.',
     },
     cover: img('swift-overview.webp'), coverSize: [1115, 547],
@@ -257,8 +249,6 @@ export const PROJECTS: Project[] = [
     period: 'December 2025 to May 2026',
     source: 'Real data from the National Bureau of Statistics (NBS), Selected Food Price Watch.',
     builtIn: 'Microsoft Excel',
-    madeNote: 'The workbook and this web version were built with AI assistance.',
-    file: `${import.meta.env.BASE_URL}files/Nigeria_Food_Price_Dashboard.xlsx`,
     brief: {
       problem: 'NBS publishes food prices as a separate file each month. Nobody can see from one file whether prices are turning, or which zone pays most.',
       discovery: 'In December, 35 of 42 foods were getting cheaper. By February all 42 were rising. Tomatoes ended May 47.6% above December.',
@@ -266,7 +256,6 @@ export const PROJECTS: Project[] = [
     },
     evidence: {
       dashboard: 'A web version of the analysis, with filters for month, comparison, place, category and food. It uses the same NBS figures as the workbook.',
-      workbook: 'Twelve sheets: the dashboard, key findings, pivot tables, calculations, clean data, untouched NBS data, a cleaning log and live quality checks. Open it in Excel on a computer to use the slicer buttons.',
       shots: 'Two pictures of the Excel dashboard, for a quick look without leaving this page.',
     },
     cover: img('food-overview.webp'), coverSize: [1400, 915],

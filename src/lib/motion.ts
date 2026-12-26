@@ -41,3 +41,12 @@ export function useEased(target: number, ms = 450) {
   }, [target, ms])
   return value
 }
+
+/** Leans a card towards the pointer, as if it were pressed at that point. Its parent needs a perspective. */
+export function tilt(e: PointerEvent<HTMLElement>) {
+  const el = e.currentTarget
+  if (e.pointerType !== 'mouse' || calm()) return
+  const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5
+  if (!el.style.rotate) el.addEventListener('pointerleave', () => { el.style.rotate = '' }, { once: true })
+  el.style.rotate = `${(-y).toFixed(3)} ${x.toFixed(3)} 0 ${(Math.hypot(x, y) * 15).toFixed(2)}deg`
+}

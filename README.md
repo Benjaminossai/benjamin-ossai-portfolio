@@ -29,7 +29,7 @@ Import the repository in Vercel or Netlify. The settings are already in `vercel.
 | Skill percentages and levels | `TRACKER` and `LEVELS` in `src/data/site.ts` |
 | Case study text and CityMart totals | `src/data/projects.ts` |
 | About, education | `src/pages/Home.tsx` |
-| Food price workbook | replace `public/files/Nigeria_Food_Price_Dashboard.xlsx` |
+| Where contact messages go | `src/lib/message.ts` |
 | CV | replace `public/Benjamin_Ossai_Data_Analyst_CV.pdf` |
 | Colours and type | the tokens at the top of `src/index.css` |
 

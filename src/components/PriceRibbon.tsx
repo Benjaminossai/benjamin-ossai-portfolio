@@ -14,7 +14,7 @@ export default function PriceRibbon() {
             {row.map(f => {
               const c = change(f, LAST, 'start')!
               return (
-                <li key={f.n} className="flex items-baseline gap-3 whitespace-nowrap rounded-full border border-white/20 px-6 py-3.5 text-[1.05rem]">
+                <li key={f.n} className="flex items-baseline gap-3 whitespace-nowrap rounded-full border border-white/20 bg-night px-6 py-3.5 text-[1.05rem]">
                   <span className="font-medium">{f.n}</span><span className="text-white/75">{naira(f.p[LAST])}</span>
                   <span className={`font-semibold ${c > FLAT ? 'text-coral' : 'text-[#a5b3ff]'}`}>{signed(c)}</span>
                 </li>

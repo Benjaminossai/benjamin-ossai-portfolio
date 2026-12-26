@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { MONTHS, ORDERS, ZONES, summarise, type Order } from '../lib/deliveries'
+import Skyline from './Skyline'
 import { Segmented } from './ui'
 
 type Metric = 'onTimeRate' | 'failedRate' | 'orders'
@@ -11,6 +12,7 @@ const FLIP = { data: [75, 67], alert: [101, 69] }
 /** Zone by month grid. Point at, tap or tab to a cell to read it. */
 export default function Heatmap({ rows = ORDERS }: { rows?: Order[] }) {
   const [metric, setMetric] = useState<Metric>('onTimeRate')
+  const [view, setView] = useState<'flat' | 'city'>('flat')
   const [at, setAt] = useState<[number, number]>([1, 0])
   const grid = ZONES.map(z => MONTHS.map((_, m) => summarise(rows.filter(o => o.zone === z && o.month === m + 1))))
   const top = Math.max(1, ...grid.flat().map(c => c[metric]))
@@ -23,7 +25,11 @@ export default function Heatmap({ rows = ORDERS }: { rows?: Order[] }) {
         <Segmented label="Heatmap measure" options={METRICS} value={metric} onChange={setMetric} />
         <p aria-live="polite" className="min-h-[3em] flex-1 basis-56 text-[.98rem] leading-snug sm:min-h-0"><span className="font-semibold">{ZONES[at[0]]}, {MONTHS[at[1]]}.</span> <span className="text-soft">{say}</span></p>
       </div>
-      <div className="grid grid-cols-[4.6rem_repeat(6,minmax(0,1fr))] gap-1 sm:grid-cols-[7.4rem_repeat(6,minmax(0,1fr))] sm:gap-1.5">
+      <div className="mb-4 flex justify-end"><Segmented label="View" options={[['flat', 'Flat'], ['city', '3D']] as const} value={view} onChange={setView} /></div>
+      {view === 'city' ? <Skyline at={at} pick={(r, m) => setAt([r, m])} tone={tone} grid={grid.map((row, r) => row.map((cell, m) => {
+        const text = !cell.orders ? '' : metric === 'orders' ? String(cell.orders) : `${Math.round(cell[metric])}%`
+        return { size: cell.orders ? cell[metric] / top : 0, text, name: `${ZONES[r]}, ${MONTHS[m]}: ${text || 'no orders'}` }
+      }))} /> : <div className="grid grid-cols-[4.6rem_repeat(6,minmax(0,1fr))] gap-1 sm:grid-cols-[7.4rem_repeat(6,minmax(0,1fr))] sm:gap-1.5">
         <span />{MONTHS.map(m => <span key={m} className="pb-1 text-center text-[.9rem] text-soft">{m}</span>)}
         {ZONES.map((z, r) => [
           <span key={z} className="self-center pr-1 text-[.86rem] font-medium leading-tight sm:text-[.98rem]">{z}</span>,
@@ -40,7 +46,7 @@ export default function Heatmap({ rows = ORDERS }: { rows?: Order[] }) {
             )
           }),
         ])}
-      </div>
+      </div>}
     </div>
   )
 }

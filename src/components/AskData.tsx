@@ -28,7 +28,7 @@ export default function AskData() {
         ))}
       </div>
       <div aria-live="polite" className="card flex min-h-[33rem] flex-col p-6 sm:p-9">
-        <div key={i} className="swap flex flex-1 flex-col">
+        <div key={i} className="turn-in flex flex-1 flex-col">
           <p className="text-soft">{q.from}</p>
           <p className="mt-2 max-w-[34ch] text-[1.4rem] font-semibold leading-snug tracking-tight sm:text-[1.75rem]">{q.answer}</p>
           <div className="my-8 flex flex-1 flex-col justify-center gap-2.5">

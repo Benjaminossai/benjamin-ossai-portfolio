@@ -44,7 +44,7 @@
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
 /* Linked cards answer the pointer. Hover never waits for the entrance delay. */
-.reveal.lift { transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), translate .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.reveal.lift { transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), translate .3s cubic-bezier(.2,.7,.2,1), rotate .25s ease-out, box-shadow .3s, border-color .3s; }
 .navlink { position: relative; }
 .navlink::after { content: ""; position: absolute; inset: auto 14px 5px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 .navlink[aria-current]::after { transform: scaleX(1); }
@@ -132,6 +132,33 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .38s; }
 .theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .theming *, .theming *::before { transition: none !important; }
+/* An answer swings in like a card being placed. */
+.turn-in { transform-origin: 50% 0; animation: turn-in .6s cubic-bezier(.2,.8,.2,1); }
+@keyframes turn-in { from { opacity: 0; transform: perspective(1100px) rotateX(-22deg) translateY(18px); } }
+.tilts { transition: rotate .25s ease-out; }
+
+/* The contact card has two sides and turns over when a message has been sent. */
+.flip { display: grid; perspective: 1800px; }
+.flip > .face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; transition: transform .95s cubic-bezier(.5,.05,.15,1), visibility 0s .48s; }
+.flip > .back { transform: rotateY(-180deg); visibility: hidden; }
+.flip[data-turned="true"] > .face:not(.back) { transform: rotateY(180deg); visibility: hidden; }
+.flip[data-turned="true"] > .back { transform: none; visibility: visible; }
+
+/* The heatmap as a city. --s is the side of one plot. */
+.city { container-type: inline-size; perspective: 1500px; user-select: none; }
+.ground { --s: min(10.4cqw, 66px); position: relative; width: calc(var(--s) * 6); height: calc(var(--s) * 6); margin: calc(var(--s) * .9) auto calc(var(--s) * 1.1); transform-style: preserve-3d; transform: rotateX(57deg) rotateZ(var(--turn)); }
+.ground > .zone, .ground > .month { position: absolute; font-size: clamp(11.5px, 2.6cqw, 15px); line-height: 1; color: var(--soft); white-space: nowrap; }
+.ground > .zone { right: calc(100% + 8px); top: calc(var(--s) * (var(--r) + .5)); translate: 0 -50%; }
+.ground > .month { top: calc(100% + 8px); left: calc(var(--s) * (var(--c) + .5)); translate: -50% 0; }
+.tower { --e: calc(var(--s) * .86); --z: calc(var(--s) * (.06 + var(--h) * 1.5)); --shade: color-mix(in srgb, var(--tone) calc(14% + var(--h) * 86%), var(--panel)); position: absolute; left: calc(var(--s) * (var(--c) + .07)); top: calc(var(--s) * (var(--r) + .07)); width: var(--e); height: var(--e); transform-style: preserve-3d; animation: build .8s cubic-bezier(.2,.9,.25,1) var(--wait) backwards; }
+@keyframes build { from { transform: scaleZ(0); } }
+.side, .roof { position: absolute; transition: transform .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), background-color .3s; }
+.south { left: 0; top: 100%; width: 100%; height: var(--z); transform-origin: 50% 0; transform: rotateX(90deg); background: color-mix(in srgb, var(--shade) 78%, #05060c); }
+.west { left: 0; top: 0; width: var(--z); height: 100%; transform-origin: 0 50%; transform: rotateY(-90deg); background: color-mix(in srgb, var(--shade) 60%, #05060c); }
+.roof { inset: 0; transform: translateZ(var(--z)); background: var(--shade); color: transparent; font-size: 0; }
+.tower[data-on="true"] .roof { box-shadow: inset 0 0 0 3px var(--ink); }
+.tower[data-on="true"] { --shade: color-mix(in srgb, var(--tone) calc(14% + var(--h) * 86%), var(--raise)); }
+
 @media (prefers-reduced-motion: reduce) {
   .word > span { transform: none; }
   .ribbon ul { width: auto; flex-wrap: wrap; padding-inline: 18px; }
