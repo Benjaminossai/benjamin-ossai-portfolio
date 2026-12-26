@@ -25,8 +25,8 @@ export default function MarginLab() {
           return (
             <button key={name} type="button" aria-pressed={on} onClick={() => choose(name)} className={`grid w-full grid-cols-[6.4rem_1fr_3.1rem] items-center gap-2 sm:gap-3 rounded-xl px-2 py-2 text-left transition-colors sm:grid-cols-[8.4rem_1fr_3.6rem] ${on ? 'bg-panel' : 'hover:bg-panel'}`}>
               <span className={`text-[.94rem] leading-tight ${on ? 'font-semibold' : ''}`}>{name}</span>
-              <span className="relative h-6 rounded-md" style={{ width: `${(100 * revenue) / widest}%`, background: 'color-mix(in srgb, var(--data-mid) 55%, transparent)' }}>
-                <span className="bar absolute inset-y-0 left-0 rounded-md bg-data" style={{ width: `${m * 100}%` }} />
+              <span className="solid relative h-6" style={{ width: `${(96 * revenue) / widest}%`, '--bar': 'color-mix(in srgb, var(--data-mid) 55%, var(--raise))' } as CSSProperties}>
+                <span className="bar absolute inset-y-0 left-0 bg-data" style={{ width: `${m * 100}%` }} />
                 {on && <span className="absolute -inset-y-1 w-[3px] -translate-x-1/2 rounded-full bg-alert" style={{ left: `${target}%` }} />}
               </span>
               <span className="text-right text-[.96rem] font-semibold">{pct(m * 100)}</span>

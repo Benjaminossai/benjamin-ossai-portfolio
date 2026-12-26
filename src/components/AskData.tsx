@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { QUESTIONS } from '../lib/questions'
 import { Link } from '../lib/router'
@@ -35,8 +35,8 @@ export default function AskData() {
             {q.bars.map((b, n) => (
               <div key={b.name} className="grid grid-cols-[6.6rem_1fr] items-center gap-3 sm:grid-cols-[8.4rem_1fr]">
                 <span className={`text-[.96rem] leading-tight ${b.hot ? 'font-semibold' : 'text-soft'}`}>{b.name}</span>
-                <span className="flex items-center gap-2.5">
-                  <span className={`bar h-7 min-w-[3px] rounded-md ${b.hot ? 'bg-data' : 'bg-mid'}`} style={{ width: grown ? `${(b.value / top) * 78}%` : '0%', transitionDelay: `${n * 45}ms` }} />
+                <span className="flex items-center gap-4">
+                  <span className={"bar solid h-7 min-w-[3px]"} style={{ '--bar': `var(--${b.hot ? 'data' : 'data-mid'})`, width: grown ? `${(b.value / top) * 78}%` : '0%', transitionDelay: `${n * 45}ms` } as CSSProperties} />
                   <span className="text-[.95rem] font-semibold">{b.show}</span>
                 </span>
               </div>

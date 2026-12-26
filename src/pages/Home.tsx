@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { ArrowRight, Mail } from 'lucide-react'
 import AskData from '../components/AskData'
 import BasketLab from '../components/BasketLab'
@@ -15,7 +15,7 @@ import Story from '../components/Story'
 import { CopyEmail, CvButton, Ext, btn } from '../components/ui'
 import { PROJECTS, type Project } from '../data/projects'
 import { CERTIFICATE, SITE, SKILLS } from '../data/site'
-import { tilt, trackGlow, useReveal } from '../lib/motion'
+import { tilt, trackGlow, useDepth, useReveal } from '../lib/motion'
 import { Link } from '../lib/router'
 
 const band = 'py-[clamp(5rem,10vw,9.5rem)]'
@@ -39,7 +39,7 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
           {p.sheet && <Ext href={p.sheet}>Open in Google Sheets</Ext>}
         </div>
       </div>
-      <div data-morph={p.slug} className="card glow lift-up p-5 shadow-[var(--float)] sm:p-8" onPointerMove={trackGlow}>
+      <div data-morph={p.slug} data-depth="rise" className="card glow p-5 shadow-[var(--float)] sm:p-8" onPointerMove={trackGlow}>
         <p className="mb-6 text-[1.35rem] font-semibold leading-tight tracking-tight">{title}</p>
         {tool}
       </div>
@@ -49,6 +49,7 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
 
 export default function Home() {
   const page = useReveal<HTMLDivElement>()
+  useDepth(page)
   const [mart, swift, food] = PROJECTS
   return (
     <div ref={page} >
@@ -72,7 +73,7 @@ export default function Home() {
         <div className="wrap">
           <h2 className="reveal rise h-section"><Rise>Ask the data</Rise></h2>
           <p className="reveal lead mb-12 mt-6">Questions a manager would ask. Each answer comes with the numbers behind it.</p>
-          <div className="reveal"><AskData /></div>
+          <div data-depth="rise"><AskData /></div>
         </div>
       </section>
 
@@ -80,7 +81,7 @@ export default function Home() {
         <div className="wrap">
           <h2 className="reveal rise h-section max-w-[17ch]"><Rise>The formulas doing the work</Rise></h2>
           <p className="reveal lead mb-12 mt-6">Five formulas from the CityMart workbook, in the order the data passes through them.</p>
-          <div className="reveal"><FormulaLab /></div>
+          <div data-depth="rise"><FormulaLab /></div>
         </div>
       </section>
 
@@ -90,8 +91,8 @@ export default function Home() {
           <h2 className="reveal rise h-section"><Rise>Skills, with evidence</Rise></h2>
           <div className="mt-14 grid gap-4 [perspective:1300px] md:grid-cols-2 lg:grid-cols-6">
             {SKILLS.map((s, i) => (
-              <Link key={s.name} to={s.to} onPointerMove={e => { trackGlow(e); tilt(e) }} style={{ '--d': `${(i % 3) * 80}ms` } as CSSProperties}
-                className={`reveal lift card glow group flex flex-col p-7 lg:p-8 ${i < 3 ? 'min-h-[16.5rem] lg:col-span-2' : 'min-h-[13.5rem] lg:col-span-3'} ${i === 4 ? 'md:col-span-2 lg:col-span-3' : ''}`}>
+              <Link key={s.name} to={s.to} onPointerMove={e => { trackGlow(e); tilt(e) }} onPointerDown={tilt} data-depth={i % 2 ? 'right' : 'left'}
+                className={`lift card glow group flex flex-col p-7 lg:p-8 ${i < 3 ? 'min-h-[16.5rem] lg:col-span-2' : 'min-h-[13.5rem] lg:col-span-3'} ${i === 4 ? 'md:col-span-2 lg:col-span-3' : ''}`}>
                 <SkillArt kind={i} />
                 <h3 className="text-[1.6rem]">{s.name}</h3>
                 <p className="mt-3 text-soft">{s.items.join(', ')}</p>
@@ -143,7 +144,7 @@ export default function Home() {
           </div>
           <div className="reveal mt-12 flex gap-8 text-[1.15rem] font-medium"><Ext href={SITE.linkedin}>LinkedIn</Ext><Ext href={SITE.github}>GitHub</Ext></div>
           </div>
-          <div className="reveal"><MessageForm /></div>
+          <div data-depth="door"><MessageForm /></div>
         </div>
       </section>
     </div>

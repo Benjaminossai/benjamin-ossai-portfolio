@@ -10,9 +10,9 @@ const METRICS = [['onTimeRate', 'On time'], ['failedRate', 'Failed'], ['orders',
 const FLIP = { data: [75, 67], alert: [101, 69] }
 
 /** Zone by month grid. Point at, tap or tab to a cell to read it. */
-export default function Heatmap({ rows = ORDERS }: { rows?: Order[] }) {
+export default function Heatmap({ rows = ORDERS, start = 'city' }: { rows?: Order[]; start?: 'flat' | 'city' }) {
   const [metric, setMetric] = useState<Metric>('onTimeRate')
-  const [view, setView] = useState<'flat' | 'city'>('flat')
+  const [view, setView] = useState(start)
   const [at, setAt] = useState<[number, number]>([1, 0])
   const grid = ZONES.map(z => MONTHS.map((_, m) => summarise(rows.filter(o => o.zone === z && o.month === m + 1))))
   const top = Math.max(1, ...grid.flat().map(c => c[metric]))

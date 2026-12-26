@@ -10,6 +10,7 @@ import Shot from '../components/Shot'
 import SwiftExplorer from '../components/SwiftExplorer'
 import { Ext } from '../components/ui'
 import { PROJECTS } from '../data/projects'
+import { useDepth } from '../lib/motion'
 import { Link } from '../lib/router'
 
 const TOC = [['summary', 'Executive summary'], ['evidence', 'See the work'], ['overview', 'Overview'], ['problem', 'Business problem'], ['objectives', 'Objectives'], ['dataset', 'Dataset'], ['preparation', 'Preparation'], ['method', 'Method'], ['tools', 'Technical toolkit'], ['measures', 'How it is measured'], ['dashboard', 'Dashboard'], ['findings', 'Key findings'], ['results', 'Results in detail'], ['questions', 'Questions answered'], ['recommendations', 'Recommendations'], ['checks', 'Accuracy checks'], ['learned', 'Key takeaways']] as const
@@ -17,7 +18,7 @@ const TOC = [['summary', 'Executive summary'], ['evidence', 'See the work'], ['o
 /** The interactive version on each case study: introduction, dashboard, and a second tool with its title. */
 const TOOLS: Record<string, { intro: string; main: ReactNode; title: string; extra: ReactNode }> = {
   'citymart': { intro: 'This version is rebuilt for the web from the workbook’s summary tables.', main: <CityMartExplorer />, title: 'Change a margin and watch the profit', extra: <MarginLab /> },
-  'swift-dispatch': { intro: 'This version is rebuilt for the web from the 508 orders in the workbook. Use the filters, or select a bar.', main: <SwiftExplorer />, title: 'Where and when deliveries slip', extra: <Heatmap /> },
+  'swift-dispatch': { intro: 'This version is rebuilt for the web from the 508 orders in the workbook. Use the filters, or select a bar.', main: <SwiftExplorer />, title: 'Where and when deliveries slip', extra: <Heatmap start="flat" /> },
   'food-prices': { intro: 'This version is rebuilt for the web from the same NBS prices. Use the filters, or select a food or a zone.', main: <FoodExplorer />, title: 'Build a basket and see what each zone pays', extra: <BasketLab /> },
 }
 
@@ -50,6 +51,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
     TOC.forEach(([id]) => { const el = document.getElementById(id); if (el) spy.observe(el) })
     return () => spy.disconnect()
   }, [slug])
+  const page = useRef<HTMLElement>(null)
+  useDepth(page)
   const meter = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const move = () => { const max = document.documentElement.scrollHeight - innerHeight; if (meter.current) meter.current.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})` }
@@ -59,7 +62,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView()
 
   return (
-    <article>
+    <article ref={page}>
       <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-1"><div ref={meter} className="h-full origin-left scale-x-0 bg-coral" /></div>
 
       <div className="wrap grid gap-x-14 pb-24 pt-16 lg:grid-cols-[12.5rem_minmax(0,1fr)]">

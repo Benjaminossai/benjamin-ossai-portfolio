@@ -56,7 +56,7 @@ export default function Story() {
             <Link to="/#projects" className={`${btn.solid} !bg-white !text-night hover:!bg-white/85`}>Explore my projects</Link>
             <CvButton className="!border-white/50 hover:!border-white hover:!bg-white/10" />
           </div>
-          <p className="mt-8 hidden items-center gap-2 text-white/85 lg:flex"><ArrowDown size={18} aria-hidden />Every dot is a delivery order. Spin the globe, tap a dot, or scroll to sort them.</p>
+          <p className="mt-5 flex items-center gap-2 text-[.95rem] text-white/85 lg:mt-8 lg:text-base"><ArrowDown size={18} aria-hidden className="shrink-0" /><span className="lg:hidden">Drag the globe to spin it</span><span className="max-lg:hidden">Every dot is a delivery order. Spin the globe, tap a dot, or scroll to sort them.</span></p>
         </Step>
         <Step>
           <Big>Four in ten arrive late</Big>

@@ -1,14 +1,22 @@
-import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { MONTHS, ZONES } from '../lib/deliveries'
+import { calm } from '../lib/motion'
 
 interface Cell { size: number; text: string; name: string }
 
-/** The heatmap as a city: every block is a zone in a month, and its height is the value. Drag to turn it. */
+/** The heatmap as a city: every block is a zone in a month, and its height is the value. It turns as the page scrolls, until a visitor drags it. */
 export default function Skyline({ grid, at, pick, tone }: { grid: Cell[][]; at: [number, number]; pick: (z: number, m: number) => void; tone: string }) {
   const [turn, setTurn] = useState(-34), held = useRef<{ x: number; from: number } | null>(null)
-  const move = (e: PointerEvent) => { if (held.current) setTurn(Math.max(-80, Math.min(-10, held.current.from - (e.clientX - held.current.x) * 0.25))) }
+  const box = useRef<HTMLDivElement>(null), taken = useRef(false)
+  useEffect(() => {
+    if (calm()) return
+    const go = () => { const b = box.current!.getBoundingClientRect(); if (!taken.current && b.top < innerHeight && b.bottom > 0) setTurn(Math.round((-72 + 58 * Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight + b.height)))) * 2) / 2) }
+    go(); addEventListener('scroll', go, { passive: true })
+    return () => removeEventListener('scroll', go)
+  }, [])
+  const move = (e: PointerEvent) => { if (!held.current) return; if (Math.abs(e.clientX - held.current.x) > 5) taken.current = true; setTurn(Math.max(-80, Math.min(-10, held.current.from - (e.clientX - held.current.x) * 0.25))) }
   return (
-    <div className="city touch-pan-y cursor-grab active:cursor-grabbing" onPointerDown={e => { held.current = { x: e.clientX, from: turn } }} onPointerMove={move} onPointerUp={() => { held.current = null }} onPointerLeave={() => { held.current = null }}>
+    <div ref={box} className="city touch-pan-y cursor-grab active:cursor-grabbing" onPointerDown={e => { held.current = { x: e.clientX, from: turn } }} onPointerMove={move} onPointerUp={() => { held.current = null }} onPointerLeave={() => { held.current = null }}>
       <div className="ground" style={{ '--turn': `${turn}deg` } as CSSProperties}>
         {ZONES.map((z, r) => <span key={z} aria-hidden className="zone" style={{ '--r': r } as CSSProperties}>{z}</span>)}
         {MONTHS.map((m, c) => <span key={m} aria-hidden className="month" style={{ '--c': c } as CSSProperties}>{m}</span>)}

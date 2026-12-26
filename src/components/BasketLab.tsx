@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Check, RotateCcw } from 'lucide-react'
 import { FOOD_MONTHS, FOOD_ZONES, STAPLES, basket, signed } from '../lib/foods'
 import { naira } from '../lib/format'
@@ -38,7 +38,7 @@ export default function BasketLab() {
         {zones.map((z, i) => (
           <li key={z.name} className="grid grid-cols-[6.4rem_1fr_4.4rem] items-center gap-2 py-1.5 sm:grid-cols-[7.4rem_1fr_4.8rem] sm:gap-3">
             <span className={`text-[.94rem] leading-tight ${i === 0 || i === 5 ? 'font-semibold' : ''}`}>{z.name}</span>
-            <span className="h-6"><span className={`bar block h-full rounded-md ${i === 0 ? 'bg-alert' : i === 5 ? 'bg-data' : 'bg-mid'}`} style={{ width: `${(100 * z.cost) / top.cost}%` }} /></span>
+            <span className="h-6"><span className="bar solid block h-full" style={{ '--bar': `var(--${i === 0 ? 'alert' : i === 5 ? 'data' : 'data-mid'})`, width: `${(96 * z.cost) / top.cost}%` } as CSSProperties} /></span>
             <span className="text-right text-[.96rem] font-semibold">{naira(z.cost)}</span>
           </li>
         ))}

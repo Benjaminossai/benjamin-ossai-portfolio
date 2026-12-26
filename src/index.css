@@ -44,7 +44,7 @@
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
 /* Linked cards answer the pointer. Hover never waits for the entrance delay. */
-.reveal.lift { transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), translate .3s cubic-bezier(.2,.7,.2,1), rotate .25s ease-out, box-shadow .3s, border-color .3s; }
+.lift { transition: translate .3s cubic-bezier(.2,.7,.2,1), rotate .25s ease-out, box-shadow .3s, border-color .3s; }
 .navlink { position: relative; }
 .navlink::after { content: ""; position: absolute; inset: auto 14px 5px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 .navlink[aria-current]::after { transform: scaleX(1); }
@@ -114,16 +114,15 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
 @keyframes art-grow { from { transform: scaleY(0); } }
 @keyframes art-wide { from { transform: scaleX(0); } }
 
-/* Movement tied to the scroll. Browsers without it show the finished state. */
-.ribbon { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-@supports (animation-timeline: view()) {
-  .lift-up { animation: lift-up linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; }
-  .slide, .slide-back { animation: slide linear both; animation-timeline: view(--band); }
-  .ribbon { view-timeline: --band block; }
-  .slide-back { animation-direction: reverse; }
-}
-@keyframes lift-up { from { transform: perspective(1500px) translateY(70px) rotateX(17deg) scale(.93); } to { transform: none; } }
-@keyframes slide { from { transform: translateX(-2%); } to { transform: translateX(-24%); } }
+/* The price sheet lies back in space. */
+.ribbon { perspective: 620px; perspective-origin: 50% 0; padding-block: 1.5rem 1rem; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.plane { transform: rotateX(34deg) rotateZ(-5deg) scale(1.12); transform-origin: 50% 60%; }
+
+/* Bars are solid blocks, with a lit top and a shaded end. */
+.solid { position: relative; background: var(--bar); }
+.solid::before, .solid::after { content: ""; position: absolute; transition: background-color .3s; }
+.solid::before { left: 0; right: 0; bottom: 100%; height: 7px; background: color-mix(in srgb, var(--bar) 68%, #fff); transform: skewX(-45deg); transform-origin: 0 100%; }
+.solid::after { left: 100%; top: 0; bottom: 0; width: 7px; background: color-mix(in srgb, var(--bar) 66%, #05060c); transform: skewY(-45deg); transform-origin: 0 0; }
 
 /* Changing page: the project card opens into the case study. Changing theme: a circle opens from the button. */
 ::view-transition-group(study) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3,.8,.2,1); }
@@ -161,5 +160,6 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
 
 @media (prefers-reduced-motion: reduce) {
   .word > span { transform: none; }
+  .plane { transform: none; }
   .ribbon ul { width: auto; flex-wrap: wrap; padding-inline: 18px; }
 }
