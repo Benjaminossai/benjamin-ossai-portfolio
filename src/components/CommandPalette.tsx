@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Copy, Download, MessageCircleQuestion, Search, SunMoon } from 'lucide-react'
+import { ArrowRight, Copy, FileText, MessageCircleQuestion, Search, SunMoon } from 'lucide-react'
 import { PROJECTS } from '../data/projects'
 import { NAV, SITE } from '../data/site'
 import { QUESTIONS } from '../lib/questions'
@@ -17,7 +17,7 @@ export default function CommandPalette({ open, onClose, toggleTheme }: { open: b
     ...PROJECTS.map(p => ({ label: p.short, hint: 'Case study', icon: ArrowRight, run: () => navigate(`/projects/${p.slug}`) })),
     ...NAV.map(([t, to]) => ({ label: t, hint: 'Go to', icon: ArrowRight, run: () => navigate(to) })),
     ...QUESTIONS.map((q, i) => ({ label: q.q, hint: q.from, icon: MessageCircleQuestion, run: () => { navigate('/#ask'); setTimeout(() => askEvent(i), 80) } })),
-    { label: 'Download my CV', hint: 'PDF', icon: Download, run: () => { const a = document.createElement('a'); a.href = SITE.cv; a.download = ''; a.click() } },
+    { label: 'View my CV', hint: 'Opens here', icon: FileText, run: () => { location.hash = 'cv' } },
     { label: 'Copy email address', hint: SITE.email, icon: Copy, run: () => { navigator.clipboard?.writeText(SITE.email).catch(() => {}) } },
     { label: 'Switch light or dark theme', hint: 'Theme', icon: SunMoon, run: toggleTheme },
   ], [toggleTheme])

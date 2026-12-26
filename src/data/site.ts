@@ -6,7 +6,6 @@ export const SITE = {
   email: 'ossaibenjaminossai@yahoo.com',
   linkedin: 'https://www.linkedin.com/in/benjaminossai',
   github: 'https://github.com/Benjaminossai',
-  cv: `${import.meta.env.BASE_URL}Benjamin_Ossai_Data_Analyst_CV.pdf`,
 }
 
 export const NAV = [

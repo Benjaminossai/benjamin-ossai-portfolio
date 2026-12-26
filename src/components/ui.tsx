@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowUpRight, Check, Copy, Download } from 'lucide-react'
-import { EMBED } from '../lib/router'
+import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react'
 import { SITE } from '../data/site'
 
 const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[1.02rem] font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[.98]'
@@ -18,8 +17,7 @@ export function Ext({ href, children, className = 'textlink' }: { href: string; 
 }
 
 export function CvButton({ kind = 'line', className = '' }: { kind?: keyof typeof btn; className?: string }) {
-  if (EMBED) return <a href="#cv" className={`${btn[kind]} ${className}`}>View my CV</a>
-  return <a href={SITE.cv} download className={`${btn[kind]} ${className}`}><Download size={18} aria-hidden />Download my CV</a>
+  return <a href="#cv" className={`${btn[kind]} ${className}`}><FileText size={18} aria-hidden />View my CV</a>
 }
 
 export function CopyEmail() {

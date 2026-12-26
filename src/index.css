@@ -184,3 +184,7 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
   .plane { transform: none; }
   .ribbon ul { width: auto; flex-wrap: wrap; padding-inline: 18px; }
 }
+
+/* The CV is for reading on screen. */
+.cv img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+@media print { .cv { display: none; } }

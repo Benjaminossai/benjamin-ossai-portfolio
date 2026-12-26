@@ -30,7 +30,7 @@ Import the repository in Vercel or Netlify. The settings are already in `vercel.
 | Case study text and CityMart totals | `src/data/projects.ts` |
 | About, education | `src/pages/Home.tsx` |
 | Where contact messages go | `src/lib/message.ts` |
-| CV | replace `public/Benjamin_Ossai_Data_Analyst_CV.pdf` |
+| CV | replace the picture `public/images/cv.webp` (view only, no file to download) |
 | Colours and type | the tokens at the top of `src/index.css` |
 
 ## Data
