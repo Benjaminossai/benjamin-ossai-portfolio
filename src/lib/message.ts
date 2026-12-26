@@ -23,7 +23,7 @@ export async function send(m: Message, trap: string) {
     const name = m.name.trim().replace(/\s+/g, ' ')
     const r = await fetch(POST_TO, {
       method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ name, email: m.email.trim(), message: m.text.trim(), _subject: `Portfolio message from ${name}`, _template: 'table', _captcha: 'false', _honey: trap }),
+      body: JSON.stringify({ name, email: m.email.trim(), message: m.text.trim(), _subject: `Portfolio message from ${name}`, _cc: SITE.email, _template: 'table', _captcha: 'false', _honey: trap }),
     })
     const answer = await r.json()
     if (!r.ok || String(answer.success) !== 'true') throw new Error(/activat/i.test(String(answer.message)) ? 'unconfirmed' : 'not accepted')
