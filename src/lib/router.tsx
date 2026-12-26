@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from 'react'
+import { turnPage } from './turn'
 
 /**
  * Small router. Normal builds use real paths (/projects/citymart).
@@ -27,6 +28,7 @@ function subscribe(cb: () => void) {
   EVENTS.forEach(e => addEventListener(e, cb))
   return () => EVENTS.forEach(e => removeEventListener(e, cb))
 }
+const slugOf = (path: string) => (path.startsWith('/projects/') ? path.slice(10) : '')
 export const usePath = () => useSyncExternalStore(subscribe, current)
 
 /** After a page change, go to the #section in the address, or to the top. */
@@ -44,13 +46,16 @@ export function useScrollOnNavigate(path: string) {
   }, [path])
 }
 
+/** Shows another page of the site. */
+function open(to: string) {
+  return turnPage(slugOf(to.split('#')[0]), () => { history.pushState(null, '', href(to)); dispatchEvent(new Event('app:navigate')) })
+}
+
 /** Go to a link from code. */
 export function navigate(to: string) {
-  if (EMBED) { location.hash = href(to); return }
-  const [path, hash] = to.split('#'), same = (path || '/') === current()
-  history.pushState(null, '', to)
-  if (same && hash) document.getElementById(hash)?.scrollIntoView()
-  dispatchEvent(new Event('app:navigate'))
+  const [path, hash] = to.split('#')
+  if ((path || '/') === current()) { history.pushState(null, '', href(to)); if (hash) document.getElementById(hash)?.scrollIntoView(); return }
+  open(to)
 }
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }
@@ -58,17 +63,16 @@ export function Link({ to, onClick, ...rest }: Props) {
   const url = href(to)
   function go(e: MouseEvent<HTMLAnchorElement>) {
     onClick?.(e)
-    if (EMBED || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     const [path, hash] = to.split('#')
     if (path === current()) {
       if (hash) return // same page: the browser scrolls
       e.preventDefault()
-      history.pushState(null, '', path)
+      history.pushState(null, '', href(path))
       return scrollTo({ top: 0 })
     }
     e.preventDefault()
-    history.pushState(null, '', to)
-    dispatchEvent(new Event('app:navigate'))
+    open(to)
   }
   return <a href={url} onClick={go} {...rest} />
 }

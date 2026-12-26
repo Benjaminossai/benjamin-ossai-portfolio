@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowDown, ArrowLeft, ArrowRight, Copy, FileSpreadsheet, Images, LayoutDashboard, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, Copy, FileSpreadsheet, Images, LayoutDashboard, type LucideIcon } from 'lucide-react'
 import BasketLab from '../components/BasketLab'
 import CityMartExplorer from '../components/CityMartExplorer'
 import FoodExplorer from '../components/FoodExplorer'
@@ -8,7 +8,7 @@ import MarginLab from '../components/MarginLab'
 import Results from '../components/Results'
 import Shot from '../components/Shot'
 import SwiftExplorer from '../components/SwiftExplorer'
-import { Ext, WorkbookButton, btn } from '../components/ui'
+import { Ext } from '../components/ui'
 import { PROJECTS, ownCopy, workbook } from '../data/projects'
 import { Link } from '../lib/router'
 
@@ -59,21 +59,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView()
 
   return (
-    <article className="page-in">
+    <article>
       <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-1"><div ref={meter} className="h-full origin-left scale-x-0 bg-coral" /></div>
-      <header data-band className="relative -mt-16 overflow-hidden bg-brand pt-16 text-white">
-        <div aria-hidden className="absolute inset-0 opacity-[.16] dots [mask-image:linear-gradient(100deg,transparent_40%,#000)]" />
-        <div className="wrap relative pb-14 pt-8">
-          <Link to="/#projects" className="inline-flex min-h-11 items-center gap-2 text-white/85 transition-colors hover:text-white"><ArrowLeft size={18} aria-hidden />All projects</Link>
-          <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] leading-[.96]">{p.finding}</h1>
-          <p className="mt-7 max-w-[56ch] text-[1.2rem] text-white/85">{p.title}. {p.period}. {p.source}</p>
-          {p.periodNote && <p className="mt-2 max-w-[64ch] text-[1.02rem] text-white/80">{p.periodNote}</p>}
-          <div className="mt-8 flex flex-wrap gap-3"><WorkbookButton href={workbook(p)} className="!bg-white !text-night hover:!bg-white/85" />{p.sheet ? <Ext href={p.sheet} className={`${btn.line} !border-white/50 hover:!border-white`}>Open the live dashboard</Ext> : <button type="button" onClick={() => jump('dashboard')} className={`${btn.line} !border-white/50 hover:!border-white`}>Try the interactive version<ArrowDown size={18} aria-hidden /></button>}</div>
-          <dl className="mt-14 grid grid-cols-2 gap-y-7 border-t border-white/40 pt-7 md:grid-cols-4">
-            {p.facts.map(([k, v]) => <div key={k}><dt className="text-white/80">{k}</dt><dd className="text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-none tracking-tight">{v}</dd></div>)}
-          </dl>
-        </div>
-      </header>
 
       <div className="wrap grid gap-x-14 pb-24 pt-16 lg:grid-cols-[12.5rem_minmax(0,1fr)]">
         <nav aria-label="Case study sections" className="hidden lg:block">

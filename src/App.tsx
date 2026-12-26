@@ -1,13 +1,19 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect, type ComponentType } from 'react'
 import ErrorBoundary from './components/ErrorBoundary'
 import Layout from './components/Layout'
+import StudyHeader from './components/StudyHeader'
 import { PROJECTS } from './data/projects'
 import { usePath, useScrollOnNavigate } from './lib/router'
+import { warm } from './lib/turn'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import CvDialog from './components/CvDialog'
 
-const CaseStudy = lazy(() => import('./pages/CaseStudy')) // charts load only when needed
+// Charts load only when needed. Once loaded, the page is used directly, so it opens without a loading screen.
+let Ready: ComponentType<{ slug: string }> | null = null
+const load = () => import('./pages/CaseStudy').then(m => { Ready = m.default; return m })
+const CaseStudy = lazy(load)
+warm.load = load
 
 function Loading() {
   return (
@@ -20,6 +26,7 @@ function Loading() {
 
 export default function App() {
   const path = usePath()
+  const Study = Ready ?? CaseStudy
   const project = PROJECTS.find(p => path === `/projects/${p.slug}`)
   useScrollOnNavigate(path)
   useEffect(() => {
@@ -29,8 +36,9 @@ export default function App() {
   return (
     <Layout path={path}>
       <ErrorBoundary key={path}>
+        {project && <StudyHeader key={project.slug} p={project} />}
         <Suspense fallback={<Loading />}>
-          {project ? <CaseStudy key={project.slug} slug={project.slug} /> : path === '/' ? <Home /> : <NotFound />}
+          {project ? <Study key={project.slug} slug={project.slug} /> : path === '/' ? <Home /> : <NotFound />}
         </Suspense>
       </ErrorBoundary>
       <CvDialog />

@@ -71,8 +71,6 @@
 .bar { transform-origin: left; transition: width .55s cubic-bezier(.2,.8,.2,1), background-color .3s; }
 .swap { animation: swap .45s cubic-bezier(.2,.7,.2,1); }
 @keyframes swap { from { opacity: 0; transform: translateY(12px); } }
-.page-in { animation: page-in .4s ease-out; }
-@keyframes page-in { from { opacity: 0; } }
 dialog[open] { animation: pop .25s cubic-bezier(.2,.8,.2,1); }
 @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.985); } }
 dialog::backdrop { background: rgb(6 7 12 / .62); }
@@ -92,3 +90,49 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
 /* Heatmap cells carry a readable text colour for each theme. */
 .heat { color: var(--on-light); }
 [data-theme="dark"] .heat { color: var(--on-dark); }
+
+/* Headings come up word by word. */
+.reveal.rise { opacity: 1; transform: none; }
+.word { display: inline-block; overflow: clip; padding: .08em .05em .16em; margin: -.08em -.05em -.16em; vertical-align: top; }
+.word > span { display: inline-block; transform: translateY(118%) rotate(5deg); transform-origin: 0 100%; transition: transform .85s cubic-bezier(.16,1,.3,1) calc(var(--i) * 55ms); }
+.in .word > span { transform: none; }
+.rise-now .word > span { animation: word-up .95s cubic-bezier(.16,1,.3,1) calc(var(--i) * 80ms + 150ms) backwards; transform: none; }
+@keyframes word-up { from { transform: translateY(118%) rotate(5deg); } }
+
+/* Small pictures on the skill cards. */
+.art .a1 { fill: var(--data); }
+.art .a2 { fill: var(--data-mid); }
+.art .gone { opacity: 0; }
+.art.play .move { animation: art-move .9s cubic-bezier(.3,.9,.25,1) calc(var(--i) * 60ms + .25s) backwards; }
+.art.play .gone { animation-name: art-merge; }
+.art .grow { transform-box: fill-box; transform-origin: 50% 100%; }
+.art.play .grow { animation: art-grow .8s cubic-bezier(.2,.9,.2,1) calc(var(--i) * 70ms) backwards; }
+.art .wide { transform-box: fill-box; transform-origin: 0 50%; }
+.art.play .wide { animation: art-wide .9s cubic-bezier(.2,.9,.2,1) calc(var(--i) * 90ms) backwards; }
+@keyframes art-move { from { transform: translate(var(--x), var(--y)); } }
+@keyframes art-merge { from { transform: translate(var(--x), var(--y)); opacity: 1; } 85% { opacity: 1; } }
+@keyframes art-grow { from { transform: scaleY(0); } }
+@keyframes art-wide { from { transform: scaleX(0); } }
+
+/* Movement tied to the scroll. Browsers without it show the finished state. */
+.ribbon { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+@supports (animation-timeline: view()) {
+  .lift-up { animation: lift-up linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; }
+  .slide, .slide-back { animation: slide linear both; animation-timeline: view(--band); }
+  .ribbon { view-timeline: --band block; }
+  .slide-back { animation-direction: reverse; }
+}
+@keyframes lift-up { from { transform: perspective(1500px) translateY(70px) rotateX(17deg) scale(.93); } to { transform: none; } }
+@keyframes slide { from { transform: translateX(-2%); } to { transform: translateX(-24%); } }
+
+/* Changing page: the project card opens into the case study. Changing theme: a circle opens from the button. */
+::view-transition-group(study) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3,.8,.2,1); }
+::view-transition-old(study), ::view-transition-new(study) { height: 100%; object-fit: cover; object-position: 0 0; overflow: clip; border-radius: 26px; }
+::view-transition-old(study) { animation-duration: .2s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .38s; }
+.theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theming *, .theming *::before { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .word > span { transform: none; }
+  .ribbon ul { width: auto; flex-wrap: wrap; padding-inline: 18px; }
+}

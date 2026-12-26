@@ -2,17 +2,19 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { Link } from '../lib/router'
 import { NAV, SITE } from '../data/site'
+import { turnTheme } from '../lib/turn'
 import CommandPalette from './CommandPalette'
 import { Ext } from './ui'
 
 function useTheme() {
   const [theme, set] = useState(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
-  const toggle = useCallback(() => set(t => {
-    const next = t === 'dark' ? 'light' : 'dark'
+  const toggle = useCallback((e?: { clientX: number; clientY: number }) => turnTheme(() => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
     try { localStorage.setItem('theme', next) } catch { /* private mode: applies to this visit only */ }
-    return next
-  }), [])
+    set(next)
+  }, e?.clientX || undefined, e?.clientY || undefined), [])
   return [theme, toggle] as const
 }
 
@@ -88,7 +90,7 @@ export default function Layout({ children, path }: { children: ReactNode; path: 
           <div className="flex gap-6"><Ext href={SITE.linkedin}>LinkedIn</Ext><Ext href={SITE.github}>GitHub</Ext></div>
         </div>
       </footer>
-      <CommandPalette open={find} onClose={() => setFind(false)} toggleTheme={toggle} />
+      <CommandPalette open={find} onClose={() => setFind(false)} toggleTheme={() => toggle()} />
     </div>
   )
 }

@@ -3,7 +3,7 @@ import { Link } from '../lib/router'
 
 export default function NotFound() {
   return (
-    <section className="wrap page-in py-[clamp(5rem,14vw,10rem)]">
+    <section className="wrap py-[clamp(5rem,14vw,10rem)]">
       <div aria-hidden className="mb-10 flex max-w-[17rem] flex-wrap gap-2.5">
         {Array.from({ length: 40 }, (_, i) => <span key={i} className={`size-3.5 rounded-full ${i === 27 ? 'border-2 border-alert' : 'bg-mid'}`} />)}
       </div>

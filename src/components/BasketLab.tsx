@@ -46,7 +46,7 @@ export default function BasketLab() {
       <div aria-live="polite" className="mt-5 border-t border-line pt-5">
         <dl className="grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-panel px-4 py-3"><dt className="text-[.92rem] text-soft">Cheapest, {low.name}</dt><dd className="mt-0.5 text-[1.5rem] font-semibold leading-tight tracking-tight sm:text-[1.8rem]">{naira(cheapest)}</dd></div>
-          <div className="rounded-xl bg-panel px-4 py-3"><dt className="text-[.92rem] text-soft">Extra paid in {top.name}</dt><dd className="mt-0.5 text-[1.5rem] font-semibold leading-tight tracking-tight sm:text-[1.8rem]">{naira(gap)}<span className="block text-[1rem] text-alert sm:ml-2 sm:inline">{signed(100 * (top.cost / low.cost - 1))}</span></dd></div>
+          <div className="rounded-xl bg-panel px-4 py-3"><dt className="text-[.92rem] text-soft">Extra paid in {top.name}</dt><dd className="mt-0.5 text-[1.5rem] font-semibold leading-tight tracking-tight sm:text-[1.8rem]">{naira(gap)}<span className="block text-[1rem] text-[color-mix(in_srgb,var(--alert)_72%,var(--ink))] sm:ml-2 sm:inline">{signed(100 * (top.cost / low.cost - 1))}</span></dd></div>
         </dl>
         <p className="mt-3 text-[.92rem] text-soft">{m ? `Since December this basket has changed by ${signed(top.since)} in ${top.name} and ${signed(low.since)} in ${low.name}. ` : ''}One of each item, at NBS average prices. Transport and quality are not included.</p>
       </div>

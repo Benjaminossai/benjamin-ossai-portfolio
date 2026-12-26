@@ -1,6 +1,6 @@
 // Writes one HTML file per page, so every address loads directly, returns the
 // right status code, and has its own title and social preview. Runs after the build.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.URL || ''
 const origin = host && (host.startsWith('http') ? host : `https://${host}`).replace(/\/$/, '')
@@ -12,6 +12,8 @@ const PAGES = [
   { path: '/projects/food-prices', file: 'projects/food-prices', title: 'Nigeria Food Price Watch case study | Benjamin Ossai', text: 'Price analysis of 42 foods across six Nigerian zones, December 2025 to May 2026, built in Microsoft Excel from official NBS data.' },
   { file: '404', title: 'Page not found | Benjamin Ossai', text: 'This page does not exist.' },
 ]
+// The main font loads early, so headings never change shape after they appear.
+const font = readdirSync('dist/assets').find(f => /^schibsted-grotesk-latin-wght.*\.woff2$/.test(f))
 mkdirSync('dist/projects', { recursive: true })
 for (const p of PAGES) {
   let html = template
@@ -22,6 +24,7 @@ for (const p of PAGES) {
       .replace(/(property="og:description" content=")[^"]*/, `$1${p.text}`)
   }
   let head = p.path ? '' : '    <meta name="robots" content="noindex" />\n'
+  if (font) head += `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${font}" />\n`
   if (origin) {
     html = html.replace('content="/og.png"', `content="${origin}/og.png"`)
     if (p.path) head += `    <link rel="canonical" href="${origin}${p.path}" />\n    <meta property="og:url" content="${origin}${p.path}" />\n`

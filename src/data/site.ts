@@ -16,7 +16,7 @@ export const NAV = [
 export const SKILLS = [
   { name: 'Spreadsheet analysis', items: ['Microsoft Excel', 'Google Sheets', 'pivot tables', 'XLOOKUP and INDEX/MATCH', 'QUERY, FILTER and UNIQUE'], proof: 'Joined sales, product and store tables for 990 sales lines', to: '/projects/citymart' },
   { name: 'Data cleaning', items: ['Standardizing labels', 'flagging out-of-period dates', 'handling partial periods', 'documenting changes'], proof: 'Merged six payment labels into three methods', to: '/projects/citymart' },
-  { name: 'Data visualization', items: ['Bar and line charts', 'KPI scorecards', 'one‑page layout'], proof: 'Four scorecards and four charts on one page', to: '/projects/swift-dispatch' },
+  { name: 'Data visualization', items: ['Bar and line charts', 'KPI scorecards', 'one‑page layout'], proof: 'Built an interactive dashboard of official food prices', to: '/projects/food-prices' },
   { name: 'Business analytics', items: ['Sales and margin analysis', 'trend comparison', 'business performance analysis'], proof: 'Showed that equal sales can hide very different margins', to: '/projects/citymart' },
   { name: 'Reporting and dashboards', items: ['KPI reporting', 'slicers and drop-down filters', 'written recommendations'], proof: 'Built a one-page dashboard for weekly delivery reviews', to: '/projects/swift-dispatch' },
 ]

@@ -33,8 +33,8 @@ export default function Heatmap({ rows = ORDERS }: { rows?: Order[] }) {
             return (
               <button key={z + m} type="button" onPointerEnter={() => setAt([r, m])} onFocus={() => setAt([r, m])} onClick={() => setAt([r, m])}
                 aria-label={`${z}, ${MONTHS[m]}: ${cell.orders ? text : 'no orders'}`}
-                className={`heat h-12 rounded-lg text-[.86rem] font-semibold transition-[background-color,transform,box-shadow] duration-300 sm:h-14 sm:rounded-xl sm:text-[.98rem] ${on ? 'z-10 scale-[1.07] shadow-[0_0_0_2.5px_var(--ink)]' : ''}`}
-                style={{ background: `color-mix(in srgb, var(--${tone}) ${mix}%, var(--panel))`, '--on-light': mix > FLIP[tone][0] ? '#fff' : '#000', '--on-dark': mix > FLIP[tone][1] ? '#000' : '#fff' } as CSSProperties}>
+                className={`heat h-12 rounded-lg text-[.86rem] font-semibold sm:h-14 sm:rounded-xl sm:text-[.98rem] ${on ? 'z-10 scale-[1.07] shadow-[0_0_0_2.5px_var(--ink)]' : ''}`}
+                style={{ background: `color-mix(in srgb, var(--${tone}) ${mix}%, var(--panel))`, transition: `background-color .4s ${(r + m) * 26}ms, transform .3s, box-shadow .3s`, '--on-light': mix > FLIP[tone][0] ? '#fff' : '#000', '--on-dark': mix > FLIP[tone][1] ? '#000' : '#fff' } as CSSProperties}>
                 {cell.orders ? text : ''}
               </button>
             )
