@@ -1,4 +1,5 @@
 import sql from '../data/sql.json'
+import mart from '../data/mart-sql.json'
 import { CITYMART, CITYMART_PROFIT } from '../data/projects'
 import { FOODS, FOOD_CATEGORIES, FOOD_ZONES, STAPLES, basket, change, food, mean, price, signed } from '../lib/foods'
 import { MONTHS, ORDERS, SERVICES, ZONES, summarise } from '../lib/deliveries'
@@ -89,7 +90,15 @@ function delivery(): Data[] {
   return [by(3, 'By rider', 'Rider'), by(2, 'By city', 'City'), by(4, 'By item', 'Item'), by(7, 'By month', 'Month')]
 }
 
-const TABLES: Record<string, () => Data[]> = { 'citymart': cityMart, 'swift-dispatch': swift, 'food-prices': foodPrices, 'sql-practice': delivery }
+function martSql(): Data[] {
+  const total = mart.items[0].rows[0][0] as number
+  return [
+    { title: 'By category', note: 'Lowest margin first.', head: ['Category', 'Revenue', 'Profit', 'Margin'], rows: mart.categories.map(c => [c.name, naira(c.revenue), naira(c.profit), pct(c.margin)]), total: ['Total', naira(total), naira(mart.items[0].rows[0][1] as number), pct(mart.items[0].rows[0][2] as number)] },
+    { title: 'By store', note: 'Revenue from joining all three tables.', narrow: true, head: ['Store', 'Revenue', 'Share'], rows: mart.items[1].rows.map(r => [String(r[0]), naira(r[1] as number), pct((100 * (r[1] as number)) / total)]), total: ['Total', naira(total), '100%'] },
+  ]
+}
+
+const TABLES: Record<string, () => Data[]> = { 'citymart': cityMart, 'swift-dispatch': swift, 'food-prices': foodPrices, 'sql-practice': delivery, 'citymart-sql': martSql }
 
 /** Full breakdown tables for a case study. */
 export default function Results({ slug }: { slug: string }) {

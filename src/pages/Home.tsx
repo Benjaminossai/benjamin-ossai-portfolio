@@ -7,6 +7,7 @@ import FormulaLab from '../components/FormulaLab'
 import Heatmap from '../components/Heatmap'
 import Layers from '../components/Layers'
 import MarginLab from '../components/MarginLab'
+import MartLab from '../components/MartLab'
 import MessageForm from '../components/MessageForm'
 import QueryLab from '../components/QueryLab'
 import PriceRibbon from '../components/PriceRibbon'
@@ -52,7 +53,7 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
 export default function Home() {
   const page = useReveal<HTMLDivElement>()
   useDepth(page)
-  const [mart, swift, food, sql] = PROJECTS
+  const [mart, swift, food, sql, martSql] = PROJECTS
   return (
     <div ref={page} >
       <div data-band><Story /><PriceRibbon /></div>
@@ -60,7 +61,7 @@ export default function Home() {
       <section id="projects" className={band}>
         <div className="wrap">
           <div className="max-w-[52rem]">
-            <h2 className="reveal rise h-section"><Rise>Four projects you can try, not just read</Rise></h2>
+            <h2 className="reveal rise h-section"><Rise>Five projects you can try, not just read</Rise></h2>
             <p className="reveal lead mt-6">Each one goes from raw table to recommendation. Try the tools below, or open a case study for the full story.</p>
           </div>
           <div className="mt-[clamp(3.5rem,7vw,6rem)] space-y-[clamp(5rem,10vw,9rem)]">
@@ -68,6 +69,7 @@ export default function Home() {
             <Feature p={mart} title="Change a margin and watch the profit" tool={<MarginLab />} flip />
             <Feature p={swift} title="Where and when deliveries slip" tool={<Heatmap />} />
             <Feature p={sql} title="Ask a question, watch the query answer" tool={<QueryLab />} flip />
+            <Feature p={martSql} title="Join three tables and question them" tool={<MartLab />} />
           </div>
         </div>
       </section>
@@ -126,7 +128,7 @@ export default function Home() {
               {[
                 ['National Diploma, Chemical Engineering', 'Delta State Polytechnic, Ogwashi-Uku. 2021 – 2023. Upper Credit', true],
                 ['Higher National Diploma, Chemical Engineering', 'Federal Polytechnic Nekede, Owerri. 2024 – 2026. Upper Credit', true],
-                ['Four portfolio projects completed', 'Retail sales, delivery operations, national food prices and SQL practice', true],
+                ['Five portfolio projects completed', 'Retail sales, delivery operations, national food prices and SQL practice', true],
                 ['Foundations: Data, Data, Everywhere', 'Google, through Coursera. Completed January 2026', true, CERTIFICATE],
               ].map(([t, d, done, link]) => (
                 <li key={t as string} className="relative"><span className={`absolute -left-[41px] top-1 size-4 rounded-full border-[3px] ${done ? 'border-data bg-data' : 'border-soft bg-panel'}`} />

@@ -9,7 +9,7 @@ export const SITE = {
 }
 
 export const NAV = [
-  ['Projects', '/#projects'], ['SQL', '/projects/sql-practice'], ['Ask the data', '/#ask'], ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact'],
+  ['Projects', '/#projects'], ['SQL', '/projects/citymart-sql'], ['Ask the data', '/#ask'], ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact'],
 ] as const
 
 export const SKILLS = [

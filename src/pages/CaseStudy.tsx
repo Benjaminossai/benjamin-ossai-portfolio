@@ -5,6 +5,7 @@ import CityMartExplorer from '../components/CityMartExplorer'
 import FoodExplorer from '../components/FoodExplorer'
 import Heatmap from '../components/Heatmap'
 import MarginLab from '../components/MarginLab'
+import { HavingLab, JoinLab, MartQueries } from '../components/MartLab'
 import SqlPractice from '../components/SqlPractice'
 import Results from '../components/Results'
 import Shot from '../components/Shot'
@@ -21,6 +22,7 @@ const TOOLS: Record<string, { intro: string; main: ReactNode; title: string; ext
   'citymart': { intro: 'This version is rebuilt for the web from the workbook’s summary tables.', main: <CityMartExplorer />, title: 'Change a margin and watch the profit', extra: <MarginLab /> },
   'swift-dispatch': { intro: 'This version is rebuilt for the web from the 508 orders in the workbook. Use the filters, or select a bar.', main: <SwiftExplorer />, title: 'Where and when deliveries slip', extra: <Heatmap start="flat" /> },
   'food-prices': { intro: 'This version is rebuilt for the web from the same NBS prices. Use the filters, or select a food or a zone.', main: <FoodExplorer />, title: 'Build a basket and see what each zone pays', extra: <BasketLab /> },
+  'citymart-sql': { intro: 'Choose a question to see the query and explore its answer.', main: <div className="card p-5 sm:p-8"><MartQueries /></div>, title: 'Join the tables, then filter the groups', extra: <div className="grid gap-12 xl:grid-cols-2 *:min-w-0"><JoinLab /><HavingLab /></div> },
   'sql-practice': { intro: 'Open any question to see the query, how it works and what it returns.', main: <div className="card p-5 sm:p-8"><SqlPractice set={1} /></div>, title: 'Earlier practice: exploring a movie table', extra: <SqlPractice set={0} /> },
 }
 

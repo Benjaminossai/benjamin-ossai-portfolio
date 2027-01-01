@@ -1,6 +1,6 @@
 # Benjamin Ossai: data analyst portfolio
 
-Personal portfolio with four case studies. Food prices use official data; the others use simulated data.
+Personal portfolio with five case studies. Food prices use official data; the others use simulated data.
 
 - CityMart Supermarket: retail sales analysis (Google Sheets)
 - Swift Dispatch Lagos: delivery operations dashboard (Google Sheets)

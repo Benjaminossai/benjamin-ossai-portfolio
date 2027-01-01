@@ -11,6 +11,7 @@ const PAGES = [
   { path: '/projects/swift-dispatch', file: 'projects/swift-dispatch', title: 'Swift Dispatch Lagos case study | Benjamin Ossai', text: 'Delivery operations dashboard for 508 orders across six Lagos zones, built in Google Sheets. Simulated data.' },
   { path: '/projects/food-prices', file: 'projects/food-prices', title: 'Nigeria Food Price Watch case study | Benjamin Ossai', text: 'Price analysis of 42 foods across six Nigerian zones, December 2025 to May 2026, built in Microsoft Excel from official NBS data.' },
   { path: '/projects/sql-practice', file: 'projects/sql-practice', title: 'Delivery SQL Analysis case study | Benjamin Ossai', text: 'Beginner SQL practice project answering questions about delivery orders. Simulated data.' },
+  { path: '/projects/citymart-sql', file: 'projects/citymart-sql', title: 'CityMart in SQL case study | Benjamin Ossai', text: 'CityMart sales analysed in SQL across three joined tables. Simulated data.' },
   { file: '404', title: 'Page not found | Benjamin Ossai', text: 'This page does not exist.' },
 ]
 // The main font loads early, so headings never change shape after they appear.

@@ -595,6 +595,226 @@ export const PROJECTS: Project[] = [
       "Brackets matter when AND and OR are used together."
     ]
   },
+  {
+    "slug": "citymart-sql",
+    "title": "CityMart in SQL: sales analysis across three tables",
+    "short": "CityMart in SQL",
+    "category": "SQL, multi-table analysis",
+    "finding": "SQL matches the dashboard to the naira",
+    "summary": "The CityMart analysis rebuilt in SQL. I’m learning JOIN and HAVING with this project, and checking every total against my Google Sheets dashboard.",
+    "tools": [
+      "SQL",
+      "SQLite",
+      "JOIN",
+      "HAVING",
+      "CASE"
+    ],
+    "period": "1 July to 14 December 2026",
+    "periodNote": "Totals include three rows dated February and March (₦12,270, 0.2% of revenue).",
+    "source": "Fictional company, simulated data.",
+    "builtIn": "SQL",
+    "brief": {
+      "problem": "Sales, products and stores sit in three separate tables, so no single table says what was sold, where, or what it earned.",
+      "discovery": "Only two categories keep less than 20% as profit: Fresh Produce at 8.6% and Dairy & Frozen at 17.9%.",
+      "value": "The same answers reached two ways. SQL and the spreadsheet agree on ₦5.11M revenue and a 25.2% margin, which is a useful check on both."
+    },
+    "evidence": {
+      "dashboard": "Join the tables, run through the questions and move the HAVING line.",
+      "shots": ""
+    },
+    "cover": "",
+    "coverSize": [
+      1,
+      1
+    ],
+    "coverAlt": "",
+    "shots": [],
+    "facts": [
+      [
+        "Sales lines",
+        "990"
+      ],
+      [
+        "Tables joined",
+        "3"
+      ],
+      [
+        "Revenue",
+        "₦5.11M"
+      ],
+      [
+        "Margin",
+        "25.2%"
+      ]
+    ],
+    "overview": [
+      "I had already analysed CityMart in Google Sheets. Here the same data is loaded into a database as three tables and questioned with SQL.",
+      "It is a learning project: JOIN, HAVING and CASE are new to me."
+    ],
+    "problem": [
+      "The sales table holds IDs, quantities and discounts. Prices, costs and product names live in the products table, and store names in the stores table. The tables have to be joined before any money can be worked out."
+    ],
+    "objectives": [
+      "Join sales to products and stores.",
+      "Match the revenue, profit and margin on the dashboard.",
+      "Compare stores, products, categories, months, days and payment methods."
+    ],
+    "dataset": [
+      "Three tables from the CityMart workbook: 990 sales lines, 42 products and 5 stores. The company and its sales are simulated."
+    ],
+    "columns": [
+      [
+        "sales",
+        "Receipt, line, date, store ID, product ID, quantity, discount, payment method and customer type"
+      ],
+      [
+        "products",
+        "Product ID, name, category, unit cost, unit price and supplier"
+      ],
+      [
+        "stores",
+        "Store ID, name, area, manager, opening date and size"
+      ]
+    ],
+    "preparation": [
+      "Loaded the three tables into SQLite.",
+      "Merged the different payment labels inside the query with CASE.",
+      "Left December out of the monthly trend because it stops on the 14th."
+    ],
+    "method": [
+      {
+        "step": "Join",
+        "detail": "Match product and store IDs across the tables."
+      },
+      {
+        "step": "Calculate",
+        "detail": "Work out revenue and profit for each sales line."
+      },
+      {
+        "step": "Group",
+        "detail": "Total by store, product, category or month."
+      },
+      {
+        "step": "Filter",
+        "detail": "Use WHERE for rows and HAVING for groups."
+      },
+      {
+        "step": "Check",
+        "detail": "Compare the totals with the dashboard."
+      }
+    ],
+    "techniques": [
+      [
+        "JOIN",
+        "Brought prices, costs and store names onto each sale",
+        "JOIN products p ON p.product_id = s.product_id"
+      ],
+      [
+        "HAVING",
+        "Kept only the groups that met a condition",
+        "HAVING margin_pct < 20"
+      ],
+      [
+        "CASE",
+        "Merged labels and marked weekends",
+        "CASE WHEN s.payment_method LIKE '%Transfer' THEN 'Bank Transfer' ... END"
+      ],
+      [
+        "strftime",
+        "Took the month and weekday from each date",
+        "strftime('%m', s.sale_date)"
+      ]
+    ],
+    "measures": [
+      [
+        "Revenue",
+        "Quantity × unit price × (1 − discount)",
+        "₦5,112,790",
+        "Money taken after discounts."
+      ],
+      [
+        "Profit",
+        "Revenue − quantity × unit cost",
+        "₦1,287,790",
+        "What is left after the cost of the goods."
+      ],
+      [
+        "Margin",
+        "Profit ÷ revenue",
+        "25.2%",
+        "About 25 kobo kept from every naira."
+      ]
+    ],
+    "findings": [
+      {
+        "figure": "32%",
+        "title": "Ikeja leads the stores",
+        "detail": "Ikeja made ₦1,635,060. Only Ikeja and Lekki passed ₦1 million.",
+        "matters": "Stock or staffing problems there would cost the most."
+      },
+      {
+        "figure": "8.6%",
+        "title": "Fresh Produce keeps very little",
+        "detail": "It is one of two categories under a 20% margin, with Dairy & Frozen at 17.9%.",
+        "matters": "Its prices and costs are the first to review."
+      },
+      {
+        "figure": "44%",
+        "title": "Weekends carry the business",
+        "detail": "Saturday and Sunday brought in ₦2,260,793.",
+        "matters": "Two days in seven need more stock and staff."
+      },
+      {
+        "figure": "₦1.02M",
+        "title": "November was the best full month",
+        "detail": "September was the lowest at ₦720,950.",
+        "matters": "Five months is too short to call it a season."
+      }
+    ],
+    "questions": [
+      [
+        "Which store makes the most?",
+        "Ikeja, with ₦1,635,060."
+      ],
+      [
+        "Which product brings in the most profit?",
+        "Household Product 6, with ₦145,540."
+      ],
+      [
+        "Which categories are below a 20% margin?",
+        "Fresh Produce and Dairy & Frozen."
+      ],
+      [
+        "Do the SQL totals match the dashboard?",
+        "Yes: ₦5,112,790 revenue and ₦1,287,790 profit."
+      ]
+    ],
+    "recommendations": [
+      {
+        "action": "Review Fresh Produce pricing and costs",
+        "because": "It has the lowest margin of the six categories.",
+        "track": "Category margin each month."
+      },
+      {
+        "action": "Plan stock and staff around weekends",
+        "because": "They bring in 44% of revenue.",
+        "track": "Weekend sales and stock-outs."
+      }
+    ],
+    "checks": [
+      "Revenue, profit and margin match the Google Sheets dashboard.",
+      "All 990 sales lines find a product and a store."
+    ],
+    "limits": [
+      "The data is simulated, so the findings are practice and not business advice.",
+      "Five full months cannot show a yearly pattern."
+    ],
+    "learned": [
+      "JOIN matches rows from different tables on a shared ID.",
+      "WHERE filters rows before grouping; HAVING filters after.",
+      "Two methods giving the same total is a good sign the logic is right."
+    ]
+  },
 ]
 
 /** Gross profit by category, from the CityMart workbook. */
