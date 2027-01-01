@@ -99,7 +99,7 @@ export default function Home() {
           <div className="mt-14 grid gap-4 [perspective:1300px] md:grid-cols-2 lg:grid-cols-6">
             {SKILLS.map((s, i) => (
               <Link key={s.name} to={s.to} onPointerMove={e => { trackGlow(e); tilt(e) }} onPointerDown={tilt} data-depth={i % 2 ? 'right' : 'left'}
-                className={`lift card glow group flex flex-col p-7 lg:p-8 ${i < 3 ? 'min-h-[16.5rem] lg:col-span-2' : 'min-h-[13.5rem] lg:col-span-3'} ${i === 4 ? 'md:col-span-2 lg:col-span-3' : ''}`}>
+                className={`lift card glow group flex flex-col p-7 lg:p-8 min-h-[16.5rem] lg:col-span-2`}>
                 <SkillArt kind={i} />
                 <h3 className="text-[1.6rem]">{s.name}</h3>
                 <p className="mt-3 text-soft">{s.items.join(', ')}</p>

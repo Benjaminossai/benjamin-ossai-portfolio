@@ -18,6 +18,7 @@ export const SKILLS = [
   { name: 'Data visualization', items: ['Bar and line charts', 'KPI scorecards', 'one‑page layout'], proof: 'Built an interactive dashboard of official food prices', to: '/projects/food-prices' },
   { name: 'Business analytics', items: ['Sales and margin analysis', 'trend comparison', 'business performance analysis'], proof: 'Showed that equal sales can hide very different margins', to: '/projects/citymart' },
   { name: 'Reporting and dashboards', items: ['KPI reporting', 'slicers and drop-down filters', 'written recommendations'], proof: 'Built a one-page dashboard for weekly delivery reviews', to: '/projects/swift-dispatch' },
+  { name: 'SQL querying (beginner)', items: ['SELECT and WHERE', 'GROUP BY', 'COUNT, SUM and AVG', 'learning JOIN and HAVING'], proof: 'Matched dashboard totals by joining three CityMart tables', to: '/projects/citymart-sql' },
 ]
 export const CERTIFICATE = 'https://coursera.org/verify/TDIULVHK6717'
 

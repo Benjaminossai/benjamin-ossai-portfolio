@@ -17,7 +17,10 @@ const Margins = () => <>{['Fresh Produce', 'Personal Care'].map((n, i) => <g key
 /** A dashboard puts itself together. */
 const Board = () => <>{[[28, 4, 42, 22], [75, 4, 42, 22], [122, 4, 42, 22], [169, 4, 42, 22], [28, 32, 113, 46], [147, 32, 64, 46]].map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} rx={5} className={`move ${i === 0 || i === 4 ? 'a1' : 'a2'}`} style={at(i, (i % 2 ? 1 : -1) * 16, 30)} />)}</>
 
-const ART = [Join, Merge, Bars, Margins, Board]
+/** A query filters rows down to the ones it asks for. */
+const Query = () => <>{[0, 1, 2, 3].map(r => <rect key={r} x={28} y={4 + r * 20} width={r % 2 ? 184 : 132} height={14} rx={4} className={`wide ${r % 2 ? 'a1' : 'a2'}`} style={at(r)} />)}</>
+
+const ART = [Join, Merge, Bars, Margins, Board, Query]
 
 /** Small moving picture of what the skill does. Plays when it comes into view, and again on hover. */
 export default function SkillArt({ kind }: { kind: number }) {
