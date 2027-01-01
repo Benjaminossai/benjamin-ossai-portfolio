@@ -86,7 +86,7 @@ export default function Layout({ children, path }: { children: ReactNode; path: 
       <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
       <footer className="border-t border-line">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8 text-[.96rem] text-soft">
-          <p>© {new Date().getFullYear()} {SITE.name}. CityMart and Swift Dispatch use simulated data. Food prices come from NBS.</p>
+          <p>© {new Date().getFullYear()} {SITE.name}. CityMart, Swift Dispatch and the SQL practice use simulated data. Food prices come from NBS.</p>
           <div className="flex gap-6"><Ext href={SITE.linkedin}>LinkedIn</Ext><Ext href={SITE.github}>GitHub</Ext></div>
         </div>
       </footer>

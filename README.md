@@ -1,6 +1,6 @@
 # Benjamin Ossai: data analyst portfolio
 
-Personal portfolio with three case studies. The first two use simulated data, the third uses official data.
+Personal portfolio with four case studies. Food prices use official data; the others use simulated data.
 
 - CityMart Supermarket: retail sales analysis (Google Sheets)
 - Swift Dispatch Lagos: delivery operations dashboard (Google Sheets)
@@ -26,6 +26,7 @@ Import the repository in Vercel or Netlify. The settings are already in `vercel.
 | To change | Open |
 | --- | --- |
 | Contact links, skills | `src/data/site.ts` |
+| SQL questions, queries and outputs | `src/data/sql.json` |
 | Skill percentages and levels | `TRACKER` and `LEVELS` in `src/data/site.ts` |
 | Case study text and CityMart totals | `src/data/projects.ts` |
 | About, education | `src/pages/Home.tsx` |

@@ -8,6 +8,7 @@ import Heatmap from '../components/Heatmap'
 import Layers from '../components/Layers'
 import MarginLab from '../components/MarginLab'
 import MessageForm from '../components/MessageForm'
+import QueryLab from '../components/QueryLab'
 import PriceRibbon from '../components/PriceRibbon'
 import Rise from '../components/Rise'
 import SkillArt from '../components/SkillArt'
@@ -23,7 +24,7 @@ const band = 'py-[clamp(5rem,10vw,9.5rem)]'
 
 function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title: string; flip?: boolean }) {
   return (
-    <article className={`grid items-center gap-x-16 gap-y-9 ${flip ? 'lg:grid-cols-[1.25fr_1fr]' : 'lg:grid-cols-[1fr_1.25fr]'}`}>
+    <article className={`grid items-center gap-x-16 gap-y-9 *:min-w-0 ${flip ? 'lg:grid-cols-[1.25fr_1fr]' : 'lg:grid-cols-[1fr_1.25fr]'}`}>
       <div className={`reveal ${flip ? 'lg:order-2' : ''}`}>
         <p className="text-lg text-soft">{p.category}</p>
         <h3 className="mt-2 text-[clamp(2rem,3.8vw,3.3rem)]">{p.short}</h3>
@@ -51,7 +52,7 @@ function Feature({ p, tool, title, flip }: { p: Project; tool: ReactNode; title:
 export default function Home() {
   const page = useReveal<HTMLDivElement>()
   useDepth(page)
-  const [mart, swift, food] = PROJECTS
+  const [mart, swift, food, sql] = PROJECTS
   return (
     <div ref={page} >
       <div data-band><Story /><PriceRibbon /></div>
@@ -59,13 +60,14 @@ export default function Home() {
       <section id="projects" className={band}>
         <div className="wrap">
           <div className="max-w-[52rem]">
-            <h2 className="reveal rise h-section"><Rise>Three projects you can try, not just read</Rise></h2>
+            <h2 className="reveal rise h-section"><Rise>Four projects you can try, not just read</Rise></h2>
             <p className="reveal lead mt-6">Each one goes from raw table to recommendation. Try the tools below, or open a case study for the full story.</p>
           </div>
           <div className="mt-[clamp(3.5rem,7vw,6rem)] space-y-[clamp(5rem,10vw,9rem)]">
             <Feature p={food} title="Build a basket and see what each zone pays" tool={<BasketLab />} />
             <Feature p={mart} title="Change a margin and watch the profit" tool={<MarginLab />} flip />
             <Feature p={swift} title="Where and when deliveries slip" tool={<Heatmap />} />
+            <Feature p={sql} title="Ask a question, watch the query answer" tool={<QueryLab />} flip />
           </div>
         </div>
       </section>
@@ -91,6 +93,7 @@ export default function Home() {
       <section id="skills" className={band}>
         <div className="wrap">
           <h2 className="reveal rise h-section"><Rise>Skills, with evidence</Rise></h2>
+          <p className="reveal lead mt-6">I’m an aspiring data analyst building practical ability through spreadsheet analysis, data cleaning and exploration, SQL query writing, dashboards and work with simulated datasets.</p>
           <div className="mt-14 grid gap-4 [perspective:1300px] md:grid-cols-2 lg:grid-cols-6">
             {SKILLS.map((s, i) => (
               <Link key={s.name} to={s.to} onPointerMove={e => { trackGlow(e); tilt(e) }} onPointerDown={tilt} data-depth={i % 2 ? 'right' : 'left'}
@@ -114,7 +117,7 @@ export default function Home() {
             <div className="reveal mt-9 max-w-[58ch] space-y-5 text-[1.18rem] leading-relaxed">
               <p>I hold a Higher National Diploma in Chemical Engineering. Engineering is built on measurement: define the quantity, check the units, and question a result that looks wrong. I’m bringing that same discipline to data analytics.</p>
               <p>I’m drawn to business intelligence because the question is always practical. Which store needs attention? Which delivery zone is letting customers down? A good analysis gives someone a clear answer and shows how reliable it is.</p>
-              <p>I’m at the start of this career. My strongest tools are Google Sheets and Excel, and I’m now learning SQL, Power BI and Python. I’m looking for an entry-level or junior data analyst role, and my engineering background suits teams in manufacturing, energy and consumer goods especially well.</p>
+              <p>I’m at the start of this career. My strongest tool is Excel, backed by hands-on Google Sheets work. I’m practising SQL at beginner level, and Power BI and Python come next. I’m looking for an entry-level or junior data analyst role, and my engineering background suits teams in manufacturing, energy and consumer goods especially well.</p>
             </div>
           </div>
           <div id="education" className="reveal lg:pt-3">
@@ -123,7 +126,7 @@ export default function Home() {
               {[
                 ['National Diploma, Chemical Engineering', 'Delta State Polytechnic, Ogwashi-Uku. 2021 – 2023. Upper Credit', true],
                 ['Higher National Diploma, Chemical Engineering', 'Federal Polytechnic Nekede, Owerri. 2024 – 2026. Upper Credit', true],
-                ['Three portfolio projects completed', 'Retail sales, delivery operations and national food prices', true],
+                ['Four portfolio projects completed', 'Retail sales, delivery operations, national food prices and SQL practice', true],
                 ['Foundations: Data, Data, Everywhere', 'Google, through Coursera. Completed January 2026', true, CERTIFICATE],
               ].map(([t, d, done, link]) => (
                 <li key={t as string} className="relative"><span className={`absolute -left-[41px] top-1 size-4 rounded-full border-[3px] ${done ? 'border-data bg-data' : 'border-soft bg-panel'}`} />

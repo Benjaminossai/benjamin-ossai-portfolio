@@ -9,7 +9,7 @@ export const SITE = {
 }
 
 export const NAV = [
-  ['Projects', '/#projects'], ['Ask the data', '/#ask'], ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact'],
+  ['Projects', '/#projects'], ['SQL', '/projects/sql-practice'], ['Ask the data', '/#ask'], ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact'],
 ] as const
 
 export const SKILLS = [
@@ -38,14 +38,14 @@ export interface TrackedSkill { name: string; percent: number; icon: SkillIcon }
 
 export const TRACKER: { title: string; intro: string; note: string; groups: { name: string; skills: TrackedSkill[] }[] } = {
   title: 'My learning journey',
-  intro: 'I’m continuously developing my analytical skills and expanding my technical toolkit. SQL, Power BI and Python are still in progress, so they are not used in the projects above.',
+  intro: 'I’m continuously developing my analytical skills and expanding my technical toolkit. SQL is at beginner level, with hands-on query practice. Power BI and Python are future learning.',
   note: 'Percentages are my own estimate of my progress.',
   groups: [
     { name: 'Spreadsheet and data analysis', skills: [
-      { name: 'Microsoft Excel', percent: 80, icon: 'sheet' },
-      { name: 'Google Sheets', percent: 90, icon: 'table' },
+      { name: 'Microsoft Excel', percent: 90, icon: 'sheet' },
+      { name: 'Google Sheets', percent: 80, icon: 'table' },
     ] },
-    { name: 'Data querying', skills: [{ name: 'SQL', percent: 25, icon: 'database' }] },
+    { name: 'Data querying', skills: [{ name: 'SQL', percent: 35, icon: 'database' }] },
     { name: 'Data visualization', skills: [{ name: 'Power BI', percent: 15, icon: 'chart' }] },
     { name: 'Programming and analytics', skills: [{ name: 'Python', percent: 10, icon: 'code' }] },
   ],

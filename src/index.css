@@ -188,3 +188,9 @@ dialog::backdrop { background: rgb(6 7 12 / .62); }
 /* The CV is for reading on screen. */
 .cv img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 @media print { .cv { display: none; } }
+
+/* A query writes itself line by line, then its bars grow. */
+.code-line { white-space: pre; animation: code-line .45s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes code-line { from { opacity: 0; transform: translateX(-14px); } }
+.grow-x { transform-origin: left; animation: grow-x .9s cubic-bezier(.2,.9,.2,1) backwards; }
+@keyframes grow-x { from { transform: scaleX(0); } }

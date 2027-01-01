@@ -5,7 +5,7 @@ export interface Project {
   sheet?: string
   /** Where the data comes from, for the case study header. */
   source: string
-  builtIn: 'Google Sheets' | 'Microsoft Excel'
+  builtIn: 'Google Sheets' | 'Microsoft Excel' | 'SQL'
   /** Executive summary at the top of the case study */
   brief: { problem: string; discovery: string; value: string }
   /** What a visitor finds behind each link. locked: the filters are cells, so a visitor who can only view cannot use them. */
@@ -351,6 +351,249 @@ export const PROJECTS: Project[] = [
       'The baseline changes the story, so a price report needs more than one.',
       'An unusual figure should be flagged and kept, not quietly removed.',
     ],
+  },
+  {
+    "slug": "sql-practice",
+    "title": "Delivery orders: SQL practice analysis",
+    "short": "Delivery SQL Analysis",
+    "category": "SQL practice",
+    "finding": "One cancelled laptop is most of the money lost",
+    "summary": "A beginner SQL practice project that answers a manager’s questions about 20 delivery orders: what was delivered, who delivered it and what it was worth.",
+    "tools": [
+      "SQL",
+      "DB Browser for SQLite",
+      "GROUP BY",
+      "Aggregate functions"
+    ],
+    "period": "January to March",
+    "source": "Practice exercise, simulated data.",
+    "builtIn": "SQL",
+    "brief": {
+      "problem": "A manager wants to know how much money the deliveries really made, who delivered the most and what was lost.",
+      "discovery": "Of ₦357,000 lost to cancelled and returned orders, one cancelled laptop accounts for ₦310,000.",
+      "value": "Confirming large orders before dispatch is a sensible first step, because one cancellation can outweigh many small sales."
+    },
+    "evidence": {
+      "dashboard": "Queries you can run through by question, each with its output.",
+      "shots": ""
+    },
+    "cover": "",
+    "coverSize": [
+      1,
+      1
+    ],
+    "coverAlt": "",
+    "shots": [],
+    "facts": [
+      [
+        "Orders",
+        "20"
+      ],
+      [
+        "Money made",
+        "₦1.34M"
+      ],
+      [
+        "Delivered",
+        "15"
+      ],
+      [
+        "Money lost",
+        "₦357K"
+      ]
+    ],
+    "overview": [
+      "This is a practice project from my first weeks of learning SQL. I worked through a manager’s questions on a small table of delivery orders, using DB Browser.",
+      "It is deliberately small. The aim is to turn a plain question into the right query."
+    ],
+    "problem": [
+      "A list of orders does not say how much money came in. Cancelled and returned orders sit beside delivered ones, so adding up every amount would overstate sales."
+    ],
+    "objectives": [
+      "Separate delivered orders from cancelled and returned ones.",
+      "Find the money made and the money lost.",
+      "Compare riders, cities, items and months."
+    ],
+    "dataset": [
+      "One table called deliveries with 20 simulated orders from January to March. Amounts are in naira."
+    ],
+    "columns": [
+      [
+        "id",
+        "Order number"
+      ],
+      [
+        "customer",
+        "Who ordered"
+      ],
+      [
+        "city",
+        "Lagos, Abuja, Enugu or Ibadan"
+      ],
+      [
+        "rider",
+        "Who carried the order"
+      ],
+      [
+        "item",
+        "Phone, shoe, bag, laptop or watch"
+      ],
+      [
+        "amount",
+        "Order value in naira"
+      ],
+      [
+        "status",
+        "Delivered, Cancelled or Returned"
+      ],
+      [
+        "month",
+        "January, February or March"
+      ]
+    ],
+    "preparation": [
+      "Created the table and inserted the 20 orders.",
+      "Decided that only delivered orders count as money made."
+    ],
+    "method": [
+      {
+        "step": "Read",
+        "detail": "Work out what the question is really asking."
+      },
+      {
+        "step": "Filter",
+        "detail": "Keep the rows that count with WHERE."
+      },
+      {
+        "step": "Group",
+        "detail": "Use GROUP BY when the answer is needed per rider, city or month."
+      },
+      {
+        "step": "Sort",
+        "detail": "Put the answer on top with ORDER BY and LIMIT."
+      },
+      {
+        "step": "Check",
+        "detail": "Compare the result with the rows in the table."
+      }
+    ],
+    "techniques": [
+      [
+        "WHERE with AND / OR",
+        "Chose which orders count",
+        "WHERE status = 'Delivered' AND city = 'Lagos'"
+      ],
+      [
+        "GROUP BY",
+        "Made one total per rider, city, item or month",
+        "SELECT city, SUM(amount) FROM deliveries GROUP BY city"
+      ],
+      [
+        "COUNT, SUM and AVG",
+        "Counted, added and averaged orders",
+        "SELECT COUNT(*), SUM(amount), AVG(amount) FROM deliveries"
+      ],
+      [
+        "ORDER BY and LIMIT",
+        "Ranked results and kept the top ones",
+        "ORDER BY amount DESC LIMIT 3"
+      ]
+    ],
+    "measures": [
+      [
+        "Money made",
+        "Sum of amount for delivered orders",
+        "₦1,338,000",
+        "Cancelled and returned orders are left out."
+      ],
+      [
+        "Money lost",
+        "Sum of amount for cancelled and returned orders",
+        "₦357,000",
+        "Value that was ordered but not earned."
+      ],
+      [
+        "Delivered orders",
+        "Count of rows marked Delivered",
+        "15 of 20",
+        "Five orders were cancelled or returned."
+      ],
+      [
+        "Average delivered order",
+        "Money made ÷ delivered orders",
+        "₦89,200",
+        "What a completed order is worth on average."
+      ]
+    ],
+    "findings": [
+      {
+        "figure": "₦310K",
+        "title": "One cancellation dominates the loss",
+        "detail": "A single cancelled laptop in Lagos is ₦310,000 of the ₦357,000 lost.",
+        "matters": "High-value orders deserve a confirmation step."
+      },
+      {
+        "figure": "56%",
+        "title": "Laptops earn the most",
+        "detail": "Delivered laptops brought in ₦755,000 of ₦1,338,000.",
+        "matters": "A few large items drive most of the money."
+      },
+      {
+        "figure": "₦762K",
+        "title": "March beat January",
+        "detail": "Delivered sales were ₦762,000 in March and ₦362,000 in January.",
+        "matters": "Three months is too short to call it a trend, but it is worth tracking."
+      },
+      {
+        "figure": "₦568K",
+        "title": "Lagos brings in the most",
+        "detail": "Lagos also had 7 delivered orders, more than any other city.",
+        "matters": "It is the city where service problems would cost the most."
+      }
+    ],
+    "questions": [
+      [
+        "Which rider completed the most deliveries?",
+        "Musa, with 5."
+      ],
+      [
+        "How much money did we actually make?",
+        "₦1,338,000 from 15 delivered orders."
+      ],
+      [
+        "Which city brings the most money?",
+        "Lagos, with ₦568,000."
+      ],
+      [
+        "Was March better than January?",
+        "Yes, ₦762,000 against ₦362,000."
+      ]
+    ],
+    "recommendations": [
+      {
+        "action": "Confirm large orders before dispatch",
+        "because": "One cancelled order made up most of the loss.",
+        "track": "Value of cancelled orders each month."
+      },
+      {
+        "action": "Record why orders are cancelled or returned",
+        "because": "The table shows what was lost, but not why.",
+        "track": "Share of lost orders with a reason."
+      }
+    ],
+    "checks": [
+      "Money made plus money lost equals the total of all 20 orders: ₦1,695,000.",
+      "Delivered orders by month (4, 5 and 6) add up to 15."
+    ],
+    "limits": [
+      "Only 20 simulated orders, so the patterns are for practice and not business conclusions.",
+      "The data has no reason for cancellations and no delivery times."
+    ],
+    "learned": [
+      "Decide which orders count before adding anything up.",
+      "GROUP BY answers “per rider” and “per city” questions.",
+      "Brackets matter when AND and OR are used together."
+    ]
   },
 ]
 

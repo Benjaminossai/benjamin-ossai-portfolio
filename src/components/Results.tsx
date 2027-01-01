@@ -1,3 +1,4 @@
+import sql from '../data/sql.json'
 import { CITYMART, CITYMART_PROFIT } from '../data/projects'
 import { FOODS, FOOD_CATEGORIES, FOOD_ZONES, STAPLES, basket, change, food, mean, price, signed } from '../lib/foods'
 import { MONTHS, ORDERS, SERVICES, ZONES, summarise } from '../lib/deliveries'
@@ -77,7 +78,18 @@ function foodPrices(): Data[] {
   ]
 }
 
-const TABLES: Record<string, () => Data[]> = { 'citymart': cityMart, 'swift-dispatch': swift, 'food-prices': foodPrices }
+function delivery(): Data[] {
+  const rows = (sql[1] as unknown as { table: { rows: (string | number)[][] } }).table.rows
+  const done = rows.filter(r => r[6] === 'Delivered')
+  const by = (col: number, title: string, head: string): Data => ({
+    title, note: 'Delivered orders only.', head: [head, 'Orders', 'Money made'], narrow: true,
+    rows: [...new Set(done.map(r => r[col] as string))].map(k => { const g = done.filter(r => r[col] === k); return [k, `${g.length}`, naira(g.reduce((t, r) => t + (r[5] as number), 0))] }),
+    total: ['Total', `${done.length}`, naira(done.reduce((t, r) => t + (r[5] as number), 0))],
+  })
+  return [by(3, 'By rider', 'Rider'), by(2, 'By city', 'City'), by(4, 'By item', 'Item'), by(7, 'By month', 'Month')]
+}
+
+const TABLES: Record<string, () => Data[]> = { 'citymart': cityMart, 'swift-dispatch': swift, 'food-prices': foodPrices, 'sql-practice': delivery }
 
 /** Full breakdown tables for a case study. */
 export default function Results({ slug }: { slug: string }) {

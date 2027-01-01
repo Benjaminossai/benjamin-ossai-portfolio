@@ -5,6 +5,7 @@ import CityMartExplorer from '../components/CityMartExplorer'
 import FoodExplorer from '../components/FoodExplorer'
 import Heatmap from '../components/Heatmap'
 import MarginLab from '../components/MarginLab'
+import SqlPractice from '../components/SqlPractice'
 import Results from '../components/Results'
 import Shot from '../components/Shot'
 import SwiftExplorer from '../components/SwiftExplorer'
@@ -20,6 +21,7 @@ const TOOLS: Record<string, { intro: string; main: ReactNode; title: string; ext
   'citymart': { intro: 'This version is rebuilt for the web from the workbook’s summary tables.', main: <CityMartExplorer />, title: 'Change a margin and watch the profit', extra: <MarginLab /> },
   'swift-dispatch': { intro: 'This version is rebuilt for the web from the 508 orders in the workbook. Use the filters, or select a bar.', main: <SwiftExplorer />, title: 'Where and when deliveries slip', extra: <Heatmap start="flat" /> },
   'food-prices': { intro: 'This version is rebuilt for the web from the same NBS prices. Use the filters, or select a food or a zone.', main: <FoodExplorer />, title: 'Build a basket and see what each zone pays', extra: <BasketLab /> },
+  'sql-practice': { intro: 'Open any question to see the query, how it works and what it returns.', main: <div className="card p-5 sm:p-8"><SqlPractice set={1} /></div>, title: 'Earlier practice: exploring a movie table', extra: <SqlPractice set={0} /> },
 }
 
 function Section({ id, title, children }: { id: string; title?: string; children: ReactNode }) {
@@ -82,15 +84,15 @@ export default function CaseStudy({ slug }: { slug: string }) {
             </dl>
           </Section>
           <Section id="evidence">
-            <p className="mb-6 max-w-[66ch] text-[1.07rem]">Everything on this page comes from one workbook. {p.sheet ? 'You can open its dashboard or look at pictures of it.' : 'You can try its interactive version or look at pictures of the original.'}</p>
+            <p className="mb-6 max-w-[66ch] text-[1.07rem]">Everything on this page comes from {p.builtIn === 'SQL' ? 'practice queries' : 'one workbook'}. {p.sheet ? 'You can open its dashboard or look at pictures of it.' : p.shots.length ? 'You can try its interactive version or look at pictures of the original.' : 'You can try them below.'}</p>
             <ul className="grid gap-4 md:grid-cols-2">
               <Proof icon={LayoutDashboard} title={p.sheet ? 'Live dashboard' : 'Interactive version'} text={p.evidence.dashboard} kind={p.sheet ? 'Opens Google Sheets in a new tab, view only' : 'Further down this page'}>
                 {p.sheet ? <Ext href={p.sheet} className="textlink font-semibold">Open the dashboard</Ext> : <button type="button" onClick={() => jump('dashboard')} className="textlink inline-flex items-center gap-1.5 font-semibold">Try it<ArrowDown size={17} aria-hidden /></button>}
                 {p.evidence.locked && <p className="mt-4 text-[.95rem] text-soft">The drop-down filters are locked in view-only mode. The interactive version on this page is open to everyone.</p>}
               </Proof>
-              <Proof icon={Images} title="Dashboard screenshots" text={p.evidence.shots} kind="Further down this page">
+              {p.shots.length > 0 && <Proof icon={Images} title="Dashboard screenshots" text={p.evidence.shots} kind="Further down this page">
                 <button type="button" onClick={() => jump('screenshots')} className="textlink inline-flex items-center gap-1.5 font-semibold">See the screenshots<ArrowDown size={17} aria-hidden /></button>
-              </Proof>
+              </Proof>}
             </ul>
           </Section>
           <Section id="overview"><Text items={p.overview} /></Section>
@@ -107,7 +109,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
             </ol>
           </Section>
           <Section id="tools">
-            <p className="mb-6 max-w-[66ch] text-[1.07rem]">Built in {p.builtIn}. Each skill below is shown with the job it did{p.techniques.some(t => t[2]) ? ', and with the formula from the workbook where there is one' : ' in this project'}.</p>
+            <p className="mb-6 max-w-[66ch] text-[1.07rem]">Built in {p.builtIn}. Each skill below is shown with the job it did{p.techniques.some(t => t[2]) ? `, and with the ${p.builtIn === 'SQL' ? 'query' : 'formula from the workbook'} where there is one` : ' in this project'}.</p>
             <dl className="grid gap-4 md:grid-cols-2">{p.techniques.map(([k, v, code]) => (
               <div key={k} className={`card flex flex-col p-6 ${code && code.length > 90 ? 'md:col-span-2' : ''}`}>
                 <dt className="text-[1.3rem] font-semibold leading-tight tracking-tight">{k}</dt><dd className="mt-1.5 text-[1.04rem] text-soft">{v}</dd>
@@ -123,13 +125,13 @@ export default function CaseStudy({ slug }: { slug: string }) {
               </div>))}</dl>
           </Section>
           <Section id="dashboard">
-            <p className="mb-6 max-w-[66ch] text-[1.07rem]">{TOOLS[slug].intro} Screenshots of the original follow.</p>
+            <p className="mb-6 max-w-[66ch] text-[1.07rem]">{TOOLS[slug].intro}{p.shots.length > 0 && ' Screenshots of the original follow.'}</p>
             {TOOLS[slug].main}
             <div className="card mt-4 p-5 sm:p-8">
               <h3 className="mb-6 text-[1.35rem]">{TOOLS[slug].title}</h3>
               {TOOLS[slug].extra}
             </div>
-            <p className="mt-8 max-w-[66ch] text-[1.07rem]">These are pictures of the original.{p.sheet && <> The live dashboard is linked under <button type="button" onClick={() => jump('evidence')} className="textlink font-medium">See the work</button>.</>}</p>
+            {p.shots.length > 0 && <p className="mt-8 max-w-[66ch] text-[1.07rem]">These are pictures of the original.{p.sheet && <> The live dashboard is linked under <button type="button" onClick={() => jump('evidence')} className="textlink font-medium">See the work</button>.</>}</p>}
             <div id="screenshots" className="mt-8 space-y-8">
               {p.shots.map(s => (
                 <Shot key={s.src} {...s} />
